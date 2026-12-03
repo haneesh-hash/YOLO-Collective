@@ -66,6 +66,7 @@ section.tight{padding-top:0}
 .sheet .x{width:48px;height:48px;font-size:32px;font-weight:300;line-height:1;text-align:right}
 .sheet nav{display:flex;flex-direction:column;margin:12px 0 24px}
 .sheet nav a{font:600 28px/1.1 Outfit;letter-spacing:-.03em;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+.sheet nav a[aria-current]{color:var(--sky)}
 .sheet nav small{display:block;font:300 15px Outfit;letter-spacing:0;color:var(--faint);margin-top:4px}
 .sheet .foot{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 

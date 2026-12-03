@@ -1,7 +1,7 @@
 import os,re,json,shutil,html
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(S));A=R+'/assets/images'
-PROD=os.environ.get('PROD')=='1';VER='4'
+PROD=os.environ.get('PROD')=='1';VER='5'
 if PROD:O=os.environ.get('OUT',R);IMGREL='assets/images/v2';FONTREL='assets/fonts';CSS='v2.css?v='+VER;JS='v2.js?v='+VER;TRK='v2-track.js?v='+VER;ACSS='v2-app.css?v='+VER;AJS='v2-app.js?v='+VER
 else:O=R+'/.claude/v2-sample/site';IMGREL='img';FONTREL='fonts';CSS='site.css';JS='site.js';TRK='';ACSS='app.css';AJS='app.js'
 os.makedirs(O+'/'+IMGREL,exist_ok=True)
@@ -72,10 +72,15 @@ def header(active,book):
         else:
             on=' class="on"' if h.startswith(active) else ''
             items+=f'<a href="{h}"{on}>{t}</a>'
-    sheet=''.join(f'<a href="{u}">{n}<small>{d}</small></a>' for u,n,d in NAV[0][2])+''.join(f'<a href="{h}">{t}</a>' for h,t,s in NAV[1:])
+    # the phone menu only opens below 1000px, where the bottom tab bar already has Home, Stays, Book, Explore and Chat,
+    # so it carries only what the tab bar does not
+    MORE=[('blog','blog.html','Journal','Stories and road notes'),('about','about.html','About','Who we are, since 2017'),('contact','contact.html','Contact','Call, WhatsApp or email us'),
+          ('franchise','franchise.html','Franchise','Open a mountain stay with us'),('work','work-with-us.html','Work with us','Open roles in Jispa and Manali')]
+    cur=' aria-current="page"'
+    sheet=''.join(f'<a href="{u}"{cur if k==active else ""}>{n}<small>{d}</small></a>' for k,u,n,d in MORE)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top"><div class="row"><a href="index.html" aria-label="The YOLO Collective, home">{LOGO}</a><nav aria-label="Main">{items}</nav><a class="btn" href="{book}">Book a stay</a><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="sheet"><i></i>Menu</button></div></header>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="hd">{LOGO}<button class="x" id="closeBtn" aria-label="Close menu">×</button></div><nav>{sheet}</nav><div class="foot"><a class="btn ghost" href="{WA}">WhatsApp</a><a class="btn" href="{book}">Book a stay</a></div></div>'''
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="hd">{LOGO}<button class="x" id="closeBtn" aria-label="Close menu">×</button></div><nav>{sheet}</nav><div class="foot"><a class="btn ghost" href="tel:+919816152788">Call us</a><a class="btn ghost" href="mailto:hello@theyolocollective.com">Email us</a></div></div>'''
 
 def _biglogo():
     s=re.sub(r'<\?xml.*?\?>|<!--.*?-->','',open(R+'/logo.svg').read(),flags=re.S)
