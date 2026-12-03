@@ -212,7 +212,32 @@ section.tight{padding-top:0}
 .fbar button[aria-pressed=true]{background:var(--sky);color:#000;box-shadow:none}
 .fbar select{min-height:42px;padding:0 14px;background:#000;box-shadow:inset 0 0 0 1px var(--line2);border:0;color-scheme:dark;font-size:15px}
 .fbar .sp{flex:1}
+.fbar .chips{display:contents}
+/* filtered-out cards: their own display rule would otherwise beat the hidden attribute */
+[hidden]{display:none!important}
 .cnt{color:var(--faint);font-size:15px;margin-bottom:18px}
+.emp{padding:40px 20px;text-align:center;box-shadow:inset 0 0 0 1px var(--line2)}.emp p{margin:0 0 16px;color:var(--faint)}
+.emp button{min-height:44px;padding:0 18px;background:var(--sky);color:#000;font-size:15px}
+/* phones: type chips scroll sideways in one row, the month picker gets its own full-width row */
+@media(max-width:699px){
+ .fbar{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 calc(-1*var(--g)) 28px;padding:0 var(--g);scroll-padding:0 var(--g)}
+ .fbar::-webkit-scrollbar{display:none}
+ .fbar button{flex:none;white-space:nowrap}
+ .fbar .sp{display:none}
+ .fbar:has(.chips){display:block;overflow:visible;margin:0 0 28px;padding:0}
+ .fbar .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--g)) 10px;padding:0 var(--g);scroll-padding:0 var(--g)}
+ .fbar .chips::-webkit-scrollbar{display:none}
+ .fbar label,.fbar select{display:block;width:100%}
+}
+/* guides and journal, reached from the Explore tab */
+.pl{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.pl{grid-template-columns:repeat(4,1fr)}}
+.pl a{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;color:#fff;text-decoration:none}
+.pl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.pl a:hover img{transform:scale(1.04)}
+.pl a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.8))}
+.pl span{position:absolute;left:14px;right:14px;bottom:14px;z-index:1}
+.pl b{display:block;font:600 19px/1.2 Outfit,system-ui,sans-serif}.pl small{display:block;margin-top:4px;font-size:13px;color:rgba(255,255,255,.75)}
 
 /* lists */
 .ticks{list-style:none;padding:0;display:grid;gap:12px}

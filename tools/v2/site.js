@@ -55,8 +55,12 @@ $$('form.bk').forEach(f=>{const w=f.querySelector('select'),ci=f.querySelector('
 $$('[data-filter]').forEach(bar=>{const list=$('#'+bar.dataset.filter),items=[...list.children],cnt=$('#'+bar.dataset.count),ms=bar.querySelector('select');let cat='all';
  const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  const runs=(s,m)=>!s||/year|evening/i.test(s)||s.split('&').some(p=>{const[a,b]=p.split(/[–-]/).map(x=>M.indexOf(x.trim().slice(0,3)));if(a<0||b<0)return true;return a<=b?m>=a&&m<=b:m>=a||m<=b});
- const apply=()=>{let n=0;const m=ms?+ms.value:-1;items.forEach(i=>{const ok=(cat==='all'||i.dataset.cat===cat)&&(m<0||runs(i.dataset.season,m));i.hidden=!ok;if(ok)n++});if(cnt)cnt.textContent=`${n} ${n===1?bar.dataset.one:bar.dataset.many}`};
- bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.c;bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}));
+ /* when a type and month leave nothing, say so and offer a way back instead of a blank list */
+ const emp=document.createElement('div');emp.className='emp';emp.hidden=true;emp.innerHTML=`<p>No ${bar.dataset.many} match that.</p><button type="button">Show all ${bar.dataset.many}</button>`;list.after(emp);
+ const apply=()=>{let n=0;const m=ms?+ms.value:-1;items.forEach(i=>{const ok=(cat==='all'||i.dataset.cat===cat)&&(m<0||runs(i.dataset.season,m));i.hidden=!ok;if(ok)n++});if(cnt)cnt.textContent=`${n} ${n===1?bar.dataset.one:bar.dataset.many}`;emp.hidden=n>0};
+ const pick=b=>{cat=b.dataset.c;bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));b.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})};
+ bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{pick(b);apply()}));
+ emp.querySelector('button').addEventListener('click',()=>{if(ms)ms.value='-1';pick(bar.querySelector('button'));apply()});
  if(ms)ms.addEventListener('change',apply);apply()});
 
 /* forms: contact and job applications go to the same Notion endpoint as before */
