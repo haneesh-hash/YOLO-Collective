@@ -2,7 +2,7 @@ from urllib.parse import quote
 import os,re,json,shutil,html
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(S));A=R+'/assets/images'
-PROD=os.environ.get('PROD')=='1';VER='6'
+PROD=os.environ.get('PROD')=='1';VER='7'
 if PROD:O=os.environ.get('OUT',R);IMGREL='assets/images/v2';FONTREL='assets/fonts';CSS='v2.css?v='+VER;JS='v2.js?v='+VER;TRK='v2-track.js?v='+VER;ACSS='v2-app.css?v='+VER;AJS='v2-app.js?v='+VER
 else:O=R+'/.claude/v2-sample/site';IMGREL='img';FONTREL='fonts';CSS='site.css';JS='site.js';TRK='';ACSS='app.css';AJS='app.js'
 os.makedirs(O+'/'+IMGREL,exist_ok=True)
@@ -101,7 +101,8 @@ FOOT=f'''<footer><div class="wrap">
   <div><b>Stays</b><a href="outdoors.html">Outdoors, Jispa</a><a href="social.html">Social, Old Manali</a><a href="homes-hub.html">Homes</a><a href="homes-manali.html">Homes, Manali</a></div>
   <div><b>Explore</b><a href="experience.html">Experiences</a><a href="experience-stargazing.html">Stargazing</a><a href="jispa.html">Jispa guide</a><a href="blog.html">Journal</a></div>
   <div><b>Company</b><a href="about.html">About us</a><a href="franchise.html">Franchise</a><a href="work-with-us.html">Work with us</a></div>
-  <div><b>Talk to us</b><a href="tel:+919816152788">+91 98161 52788</a><a href="mailto:hello@theyolocollective.com">hello@theyolocollective.com</a><a href="https://www.instagram.com/theyolocollective">Instagram</a></div>
+  <div><b>Talk to us</b><a href="tel:+919816152788">+91 98161 52788</a><a href="mailto:hello@theyolocollective.com">hello@theyolocollective.com</a><a href="https://www.instagram.com/theyolocollective">Instagram</a><a href="https://www.instagram.com/yolo.outdoors/">Instagram, Outdoors</a></div>
+  <div><b>Reviews on Google</b><a href="https://maps.google.com/?cid=3920631386342378305" target="_blank" rel="noopener">YOLO Outdoors, Jispa</a><a href="https://maps.google.com/?cid=14817072646108475311" target="_blank" rel="noopener">YOLO Social, Old Manali</a></div>
  </div>
  <div class="big" aria-hidden="true">{BIGLOGO}</div>
 </div></footer>'''
@@ -150,7 +151,55 @@ def oldhead(fn,title,desc):
     if not any('og:image' in x for x in out):out.append('<meta property="og:image" content="https://theyolocollective.com/assets/images/v2/dusk.jpg" />')
     # 98161 52788 is the primary number; 70185 91758 stays only as a second call button on contact.html
     out=[x.replace('+91-7018591758','+919816152788') for x in out]
+    # Search snippet rewrites aimed at the queries Search Console shows for each page (growth log: docs/growth-log.md)
+    if fn in SEO:
+        t,d=SEO[fn];te,de=E(t),E(d)
+        out=[f'<title>{te}</title>' if x.startswith('<title') else
+             re.sub(r'content="[^"]*"',lambda _:f'content="{te}"',x) if re.search(r'(?:og|twitter):title"',x) else
+             re.sub(r'content="[^"]*"',lambda _:f'content="{de}"',x) if re.search(r'(?:name="description"|(?:og|twitter):description")',x) else x for x in out]
+    if fn in LD_PATCH:
+        def patch(x):
+            m=re.match(r'(?s)(<script type="application/ld\+json">)(.*)(</script>)$',x)
+            if not m:return x
+            try:d=json.loads(m.group(2))
+            except ValueError:return x
+            for o in (d if isinstance(d,list) else [d]):
+                if isinstance(o,dict) and o.get('@type') in LD_PATCH[fn]:
+                    for k,v in LD_PATCH[fn][o['@type']].items():
+                        old=o.get(k);old=old if isinstance(old,list) else [old] if old else []
+                        o[k]=old+[i for i in v if i not in old]
+            return m.group(1)+json.dumps(d,ensure_ascii=False)+m.group(3)
+        out=[patch(x) for x in out]
+    if fn in EXTRA_LD:out.append('<script type="application/ld+json">'+json.dumps(EXTRA_LD[fn],ensure_ascii=False)+'</script>')
     return '\n'.join(dict.fromkeys(out))  # old pages repeated some tags (e.g. two canonicals on about/blog)
+SEO={
+ 'experience-gompa.html':('Gumbok Rangan (Gonbo Rangjon): Height, Location & Day Trip from Jispa | YOLO',
+  "Gumbok Rangan (Gonbo Rangjon) is a lone sacred peak of around 5,000m in Zanskar's Lungnak Valley, about 63 km from Jispa. Where it is, how to get there, best season (Jun–Oct) and our guided full-day trip."),
+ 'experience-stargazing.html':('Stargazing in Jispa: Milky Way Night Sky from a Dome at 3,200m | YOLO Outdoors',
+  'See the Milky Way from your dome in Jispa, Lahaul: dark skies at 3,200m, no light pollution, by the Bhaga river. Included with every stay: best months, what you will see and tips for photographing it.'),
+ 'kasol.html':('Workation in Kasol: Riverside Stay with Fast WiFi | YOLO Homes Kasol',
+  'Plan a workation in Kasol at YOLO Homes: a riverside stay with fast WiFi, farm-to-table food and cedar forests, about five minutes from the main market.'),
+}
+SEO['social.html']=('YOLO Social Old Manali (formerly YOLO Backpackers) | Hostel, Café & Co-working',
+  'YOLO Social, formerly YOLO Backpackers Manali, is a social stay in Old Manali: balcony rooms, a café, a rooftop and a co-working room, two minutes from the old market. From ₹799 a night.')
+EXTRA_LD={}
+# Google Maps listings (Google Business Profiles) found on 2026-12-04. Neither YOLO Homes had a listing then.
+GMAPS={'outdoors':'https://maps.google.com/?cid=3920631386342378305','social':'https://maps.google.com/?cid=14817072646108475311'}
+IG_OUT='https://www.instagram.com/yolo.outdoors/'
+# Structured data additions, merged into the page's existing JSON-LD blocks by @type (list values are appended)
+LD_PATCH={
+ 'outdoors.html':{t:{'sameAs':[GMAPS['outdoors'],IG_OUT]} for t in ('LodgingBusiness','Campground')},
+ 'social.html':{t:{'sameAs':[GMAPS['social']],'alternateName':['YOLO Backpackers Manali','YOLO Backpackers']} for t in ('LodgingBusiness','Hostel')},
+}
+def gmaps(k,label='Read our reviews on Google'):
+    return f'<p style="margin-top:18px"><a class="tl" href="{GMAPS[k]}" target="_blank" rel="noopener" data-gmaps="{k}">{label}</a></p>'
+# Instagram reels in a rail. Instagram's embed.js loads only when the rail scrolls near view; until then each card is a plain link.
+def reels(i,ids,handle):
+    c=''.join(f'<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/{r}/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/{r}/" target="_blank" rel="noopener">Watch this reel on Instagram</a></blockquote></div>' for r in ids)
+    js=("<script>(function(){var r=document.getElementById('%s');if(!r)return;var done=false;function go(){if(done)return;done=true;"
+        "if(window.yoloTrack)window.yoloTrack('reels_view',{list:'%s'});var s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';document.body.appendChild(s)}"
+        "if(!('IntersectionObserver' in window))return go();var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go()}},{rootMargin:'400px'});o.observe(r)})();</script>")%(i,handle)
+    return f'<div class="rail reels" id="{i}">{c}</div>{js}'
 def page(fn,title,desc,active,body,book='index.html#book',cls='',plan=None):
     if PROD:
         body=re.sub(r'(?s)<p class="note">.*?</p>','',body)

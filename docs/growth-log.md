@@ -1,0 +1,85 @@
+# Traffic growth log: goal is 2× real traffic, ₹0 budget
+
+Every change goes in the log below with its date, so it can be matched to movement in GA4 and Search Console.
+(.htaccess blocks .md files, so this file is not served publicly.)
+
+## How to measure (read this first)
+
+**About 57% of GA4 "users" are bots.** In the 28 days to 3 Dec 2026, Singapore (132 users), the US (97), Brazil, France, the UK, Vietnam and others had ~0% engagement and 0–5 s on the site. They inflate "Direct" (62% of sessions, 16% engagement). Doubling raw sessions would be meaningless, so track these instead:
+
+| KPI (28 days) | Baseline (6 Nov – 3 Dec 2026) | Target |
+|---|---|---|
+| Engaged sessions (GA4) | 260 | 520 |
+| Active users, Country = India (GA4) | 283 | 566 |
+| Key events (bookings, WhatsApp, calls) | 288 | 576 |
+| Google clicks (Search Console, 3 months) | 311 (2 Sep – 1 Dec) | 620 |
+
+Where to read them: GA4 → Reports → Acquisition → Traffic acquisition, metric "Engaged sessions"; add a comparison "Country = India". Search Console → Performance → 3 months.
+
+### Baseline by source (GA4, 6 Nov – 3 Dec 2026)
+
+| Source / medium | Sessions | Engagement rate | Key events |
+|---|---|---|---|
+| (direct) / (none) | 503 | 16% | 58 |
+| whatsapp / social | 132 | 42% | 46 |
+| google / organic | 90 | 69% | 84 |
+| ig / social | 57 | 84% | 74 |
+| chatgpt.com / ai-assistant | 22 | 36% | 20 |
+
+Google and Instagram visitors are the most valuable (42% and 72% of their sessions led to a key event).
+
+### Search Console opportunities (2 Sep – 1 Dec 2026)
+
+| Page / query | Impressions | Clicks | Position | Why it matters |
+|---|---|---|---|---|
+| experience-gompa.html | 9,122 | 12 | 10.8 | Biggest page by far, stuck at the bottom of page 1 |
+| "gumbok rangan" (+ altitude, height, where is, distance) | 6,600+ | 4 | 9–11.5 | People want facts the page did not answer directly |
+| experience-stargazing.html | 954 | 24 | 4.7 | |
+| kasol.html ("kasol workation" variants) | 630 / ~320 | 14 / 5 | 9–14 | |
+| manali.html | 92 | 0 | 22.3 | Page 3: needs real content, not a title tweak |
+| "yolo backpackers manali" | 103 | 3 | 15.6 | Old brand name; social.html never mentions it |
+| "hotels/hostels in jispa", "jispa stays" | ~110 | 0 | 1.5–4 | Already ranking but nobody clicks: Google Maps pack is taking these, so a Google Business Profile matters |
+
+## UTM links (use these everywhere you post the site, so traffic stops landing in "Direct")
+
+| Where | Link |
+|---|---|
+| Instagram bio | `https://theyolocollective.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio_link` |
+| Instagram story link sticker | Instagram adds `ig / social` itself; no change needed |
+| WhatsApp broadcast / status | `https://theyolocollective.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=broadcast_2026_12` (change the month) |
+| Google Business Profile: Outdoors | `https://theyolocollective.com/outdoors.html?utm_source=google&utm_medium=organic&utm_campaign=gbp_outdoors` |
+| Google Business Profile: Social | `https://theyolocollective.com/social.html?utm_source=google&utm_medium=organic&utm_campaign=gbp_social` |
+| Google Business Profile: Homes Manali | `https://theyolocollective.com/homes-manali.html?utm_source=google&utm_medium=organic&utm_campaign=gbp_homes_manali` |
+| Google Business Profile: Homes Kasol | `https://theyolocollective.com/homes.html?utm_source=google&utm_medium=organic&utm_campaign=gbp_homes_kasol` |
+| Hostelworld / Booking.com / Airbnb "website" fields | `https://theyolocollective.com/?utm_source=<site>&utm_medium=referral&utm_campaign=listing` |
+
+GA4 → Traffic acquisition → dimension "Session campaign" shows each one separately.
+
+## Change log
+
+### 2026-12-04: Search snippets, Gumbok Rangan FAQ, FAQ tracking
+- experience-gompa.html: title and description now answer "height", "location" and "from Jispa"; new visible "Questions people ask" section (7 questions) plus FAQPage structured data.
+  Check after 2–4 weeks: GSC clicks and CTR for the page and for "gumbok rangan" queries (baseline 12 clicks / 9,122 impressions / 0.13% CTR).
+- experience-stargazing.html: title/description target "jispa night sky" / "milky way" (baseline 24 clicks / 954 impressions, position 4.7).
+- kasol.html: title/description lead with "Workation in Kasol" (baseline ~5 clicks / ~320 impressions on workation queries).
+- New GA4 event `faq_open` (param `link_text` = the question opened) on every page with an FAQ or itinerary accordion. Shows whether the new answers are read.
+- Assets bumped to ?v=3.
+- Facts confirmed by the owner: Gumbok Rangan is around 5,000 m, about 63 km from Jispa.
+
+### 2026-12-04 (same day, second round)
+- experience-gompa.html: height corrected to ~5,000 m; new FAQ "How far is Gumbok Rangan from Jispa?" (63 km, ~3.5 h each way). Targets "jispa to gumbok rangan distance".
+- social.html: title, description and a FAQ now say "formerly YOLO Backpackers"; schema alternateName "YOLO Backpackers Manali". Baseline: "yolo backpackers manali" 103 impressions, 3 clicks, position 15.6.
+- outdoors.html: "Seen on Instagram" rail with 4 @yolo.outdoors reels (DbFVqB2RkSY, DfBhu3jR49C, DegVGLopRDT, DTs-6JCE7Dn). Instagram's script loads only when the rail scrolls near view, so page speed is unchanged for people who never reach it.
+- Google Maps listings linked: "Read our reviews on Google" on outdoors.html and social.html, a "Reviews on Google" footer column on every page (except the homepage, which has its own footer), and sameAs in the LodgingBusiness/Campground/Hostel schema.
+- New GA4 events: `reels_view` (list = yolo.outdoors) and `map_click` (link_url = the full Maps link, so each listing is separate).
+
+## Google Business Profiles (checked 2026-12-04)
+
+| Property | Listing | Rating | Notes |
+|---|---|---|---|
+| YOLO Outdoors, Jispa | https://maps.google.com/?cid=3920631386342378305 | 4.1 (270) | Website field is http://www.theyolocollective.com/ with no UTM |
+| YOLO Social, Old Manali | https://maps.google.com/?cid=14817072646108475311 | 4.3 (367) | Shows phone 070185 91758. A second, room-only listing "… Double Room, 1 Double Bed" also exists (likely created by an OTA) |
+| YOLO Homes Manali | none found | | Needs a profile |
+| YOLO Homes Kasol | none found | | Needs a profile |
+
+"YOLO Backpackers – Parvati Valley" (Pulga, 4.9, 58 reviews, phone 063932 53662) is a different business.

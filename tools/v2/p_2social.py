@@ -19,6 +19,7 @@ FAQ_S=[("What are the check-in and check-out times?",["Check in from 1:00 PM, ch
  ("Is it safe for women travelling alone?",["Yes. There are women-only dorms and the reception is open 24/7."]),
  ("Can I work remotely from here?",["Yes. There's a co-working room with fast Wi-Fi and power backup."]),
  ("Do you run group activities?",["Treks, bonfire nights and plenty of unplanned adventures. Check the notice board each day."]),
+ ("Is YOLO Social the same place as YOLO Backpackers Manali?",["Yes. YOLO Backpackers Manali is now called YOLO Social. Same house in Old Manali, same team, new name."]),
  ("What are the house rules?",["Quiet after 10 PM, no smoking indoors, and respect for everyone staying."])]
 b=hero('social_hero','The YOLO Social building in Old Manali','YOLO Social · Old Manali','A social house in Old Manali',
  'Balcony rooms, a café, a rooftop and a room to work, two minutes from the old market.',
@@ -28,7 +29,7 @@ b+=sec(sh('Rooms','Three kinds of room, all with an attached bathroom and a balc
 b+=sec(sh('A day at Social','',rnav('days'))+days('days',DAY_S,'#fff','#fff'),cls='tight')
 b+=band('social_wall','A painted wall in Old Manali','Old Manali on your doorstep','Cafés, apple orchards and the river are all a short walk away. The market is two minutes from the door.',tl('Read the Old Manali guide','blog.html'))
 b+=sec(sh('In the house')+amen(AM_S))
-b+=sec(sh('Guest voices','',rnav('qs'))+quotes('qs',Q_S)+QNOTE,cls='tight')
+b+=sec(sh('Guest voices','',rnav('qs'))+quotes('qs',Q_S)+QNOTE+gmaps('social'),cls='tight')
 b+=sec(sh('Getting here','In the heart of Old Manali.')+gh([("From Delhi","About 14 hours"),("From Chandigarh","About 8 hours"),("Airport","Bhuntar, 50 km"),("Old Manali market","2 min walk"),("Mall Road","15 min walk")]),cls='tight')
 b+=sec(sh('Questions')+faq(FAQ_S),cls='tight')
 b+=cta('Find your people','Book a room online, or ask us about longer stays.',btn('Check dates','#book')+btn('Message us',WA,True,True))

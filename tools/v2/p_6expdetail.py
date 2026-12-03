@@ -37,12 +37,25 @@ def exp_detail(fn):
             if bt:inner+=cards([('When to go',E(a),E(b)) for a,b in bt])
         if not se and not sh2 and bt and not paras:inner=sh('Best time to go')+cards([('When to go',E(a),E(b)) for a,b in bt])
         out+=sec(inner,cls='tight' if out.count('<section')>1 else '')
+    if fn in EXFAQ:out+=sec(sh('Questions people ask',eb='FAQ')+faq(EXFAQ[fn]),cls='tight')
     ctah=one(r'(?s)mj-final-cta.*?mj-heading">(.*?)</h2>',s) or 'Plan it with us';ctah=sc(tx(ctah))
     wa=WA+'?text='+re.sub(r'\s','%20',E(f"Hi YOLO, I'd like to plan: {title}").replace('&#x27;','%27'))
     out+=cta(E(ctah),'Tell us your dates and group size. We arrange the guide, the transport and the plan, and reply on WhatsApp within the day.',btn('Plan on WhatsApp',wa,False,True)+btn('Where to stay',dest_u if dest_u!='experience.html' else 'index.html#stays',True))
     desc=re.search(r'<meta\s+name="description"\s+content="([^"]*)"',s)
     page(fn,title,desc.group(1) if desc else sub,'experience',out,'index.html#book',plan=wa)
     return True
+# Extra FAQs answering the questions Search Console shows people typing (growth log: docs/growth-log.md). Facts only from the page itself.
+EXFAQ={'experience-gompa.html':[
+ ('Where is Gumbok Rangan?',['Gumbok Rangan (also spelt Gonbo Rangjon) stands in the Lungnak Valley of Ladakh, part of the greater Zanskar Range. It is reached from Jispa in Lahaul by driving north along the Manali–Leh Highway past Darcha and then turning into the Lungnak Valley.']),
+ ('How high is Gumbok Rangan?',['The peak rises to around 5,000m. It stands alone as a single spire above the flat valley floor, which is why it looks so dramatic: there is no connected ridge around it.']),
+ ('How far is Gumbok Rangan from Jispa?',['About 63 km by road. The drive takes about three and a half hours each way (we leave at 6:00 AM and reach the first viewpoint around 9:30 AM), because parts of the Lungnak Valley road are an unpaved jeep track.']),
+ ('How do you get to Gumbok Rangan from Jispa?',['It is a full-day trip. We leave Jispa at 6:00 AM, drive past Darcha into the Lungnak Valley, see the peak by about 9:30 AM, walk the 3–4 km base circuit, have lunch by the river and are back at the domes by about 5:00 PM.']),
+ ('Can you climb Gumbok Rangan?',['No. The mountain is sacred to the Buddhist communities of the Lungnak and Zanskar valleys. Visitors walk the flat base circuit clockwise past mani walls and prayer flags; climbing is disrespectful and dangerous.']),
+ ('When is the best time to visit Gumbok Rangan?',['June to October, once the snowmelt is complete and the Lungnak Valley road is open. July and August have the most reliable roads; September has the clearest air.']),
+ ('Do you need a permit to see Gumbok Rangan?',['No Inner Line Permit is needed for this section of the Lungnak Valley. Check current road conditions with us before you go.']),
+ ('Where should you stay to visit Gumbok Rangan?',['Stay at least two nights at YOLO Outdoors in Jispa (3,200m) first to acclimatise, then do the trip as a day out from your dome.']),
+]}
+EXTRA_LD.update({fn:{'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':' '.join(a)}} for q,a in F]} for fn,F in EXFAQ.items()})
 EXDONE=[]
 for e in EXD:
     fn=e['link']
