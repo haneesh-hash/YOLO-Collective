@@ -72,6 +72,7 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - outdoors.html: "Seen on Instagram" rail with 4 @yolo.outdoors reels (DbFVqB2RkSY, DfBhu3jR49C, DegVGLopRDT, DTs-6JCE7Dn). Instagram's script loads only when the rail scrolls near view, so page speed is unchanged for people who never reach it.
 - Google Maps listings linked: "Read our reviews on Google" on outdoors.html and social.html, a "Reviews on Google" footer column on every page (except the homepage, which has its own footer), and sameAs in the LodgingBusiness/Campground/Hostel schema.
 - New GA4 events: `reels_view` (list = yolo.outdoors) and `map_click` (link_url = the full Maps link, so each listing is separate).
+- **Live 2026-12-04** (commit adb73f1, assets ?v=7; both rounds went live together). GA4 annotation "Traffic growth round 1+2 live" marks the day. First check: 18 Dec 2026, full check: 1 Jan 2027.
 
 ## Google Business Profiles (checked 2026-12-04)
 
