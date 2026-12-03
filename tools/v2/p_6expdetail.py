@@ -3,6 +3,8 @@ def tx(x):return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x or ''))
 def one(pat,s):
     m=re.search(pat,s,re.S);return tx(m.group(1)) if m else ''
 EXBY={e['link']:e for e in EXD}
+SC={'The Lake Above the Clouds': 'The lake above the clouds', 'Route Breakdown': 'Route breakdown', 'Why This Hike': 'Why this hike', 'Packing Checklist': 'Packing checklist', 'Book Your Bhrigu Lake Hike': 'Book your Bhrigu Lake hike', 'The Mountain the Valley Kept Secret': 'The mountain the valley kept secret', 'Gonbo Rangjon — What You Need to Know': 'Gonbo Rangjon: what you need to know', 'Your Day with the Sacred Peak': 'Your day with the sacred peak', 'What Makes Gumbok Rangan Unmissable': 'What makes Gumbok Rangan unmissable', 'Important Notes': 'Important notes', 'Stand at the Foot of Gonbo Rangjon': 'Stand at the foot of Gonbo Rangjon', 'The Crossing': 'The crossing', 'Trek Facts': 'Trek facts', 'What You Will See': 'What you will see', 'Plan Your Hampta Pass Trek': 'Plan your Hampta Pass trek', 'The Route': 'The route', 'Plan Your Ladakh Circuit': 'Plan your Ladakh circuit', 'Plan Your Ladakh Expedition': 'Plan your Ladakh expedition', 'The Drive': 'The drive', 'Route Guide': 'Route guide', 'Plan Your Drive': 'Plan your drive', 'Feel the Rush': 'Feel the rush', 'Your Rafting Day': 'Your rafting day', 'Why This Experience': 'Why this experience', 'What to Bring': 'What to bring', 'Book Your Rafting Adventure': 'Book your rafting adventure', 'Where Two Worlds Meet': 'Where two worlds meet', 'What Makes It Special': 'What makes it special', 'Plan Your Rohtang Trip': 'Plan your Rohtang trip', 'The Gateway to Zanskar': 'The gateway to Zanskar', 'Plan Your Shinku La Trip': 'Plan your Shinku La trip', 'The Adventure Hub': 'The adventure hub', 'Activity Menu': 'Activity menu', 'Plan Your Solang Valley Day': 'Plan your Solang Valley day', 'Two Lakes, One Day': 'Two lakes, one day', 'Plan Your Twin Lakes Trip': 'Plan your Twin Lakes trip', 'Plan Your Zanskar Expedition': 'Plan your Zanskar expedition', 'Shooting the Milky Way': 'Shooting the Milky Way'}
+def sc(h):return SC.get(h.strip(),h)
 def exp_detail(fn):
     s=mainfile(fn)
     if not s:return False
@@ -15,7 +17,7 @@ def exp_detail(fn):
     secs=re.findall(r'(?s)<section class="mj-section[^"]*">(.*?)(?=<section|<!-- FOOTER|<footer)',s)
     for sx in secs:
         if 'mj-final-cta' in sx[:200]:continue
-        se=one(r'mj-eyebrow">(.*?)</p>',sx);sh2=one(r'mj-heading">(.*?)</h2>',sx)
+        se=one(r'mj-eyebrow">(.*?)</p>',sx);sh2=one(r'mj-heading">(.*?)</h2>',sx);sh2=sc(tx(sh2)) if sh2 else sh2
         paras=[tx(p) for p in re.findall(r'(?s)<p class="mj-body"[^>]*>(.*?)</p>',sx) if tx(p)]
         hl=[tx(x) for x in re.findall(r'(?s)exp-highlight__text">(.*?)</span>',sx)]
         days=[(tx(a),tx(b),tx(c)) for a,b,c in re.findall(r'(?s)exp-day__num">(.*?)</span>\s*<span class="exp-day__name">(.*?)</span>.*?exp-day__body">(.*?)</div>',sx)]
@@ -35,11 +37,11 @@ def exp_detail(fn):
             if bt:inner+=cards([('When to go',E(a),E(b)) for a,b in bt])
         if not se and not sh2 and bt and not paras:inner=sh('Best time to go')+cards([('When to go',E(a),E(b)) for a,b in bt])
         out+=sec(inner,cls='tight' if out.count('<section')>1 else '')
-    ctah=one(r'(?s)mj-final-cta.*?mj-heading">(.*?)</h2>',s) or 'Plan it with us'
+    ctah=one(r'(?s)mj-final-cta.*?mj-heading">(.*?)</h2>',s) or 'Plan it with us';ctah=sc(tx(ctah))
     wa=WA+'?text='+re.sub(r'\s','%20',E(f"Hi YOLO, I'd like to plan: {title}").replace('&#x27;','%27'))
     out+=cta(E(ctah),'Tell us your dates and group size. We arrange the guide, the transport and the plan, and reply on WhatsApp within the day.',btn('Plan on WhatsApp',wa,False,True)+btn('Where to stay',dest_u if dest_u!='experience.html' else 'index.html#stays',True))
     desc=re.search(r'<meta\s+name="description"\s+content="([^"]*)"',s)
-    page(fn,title,desc.group(1) if desc else sub,'experience',out,'index.html#book')
+    page(fn,title,desc.group(1) if desc else sub,'experience',out,'index.html#book',plan=wa)
     return True
 EXDONE=[]
 for e in EXD:

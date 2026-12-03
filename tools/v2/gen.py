@@ -1,7 +1,8 @@
+from urllib.parse import quote
 import os,re,json,shutil,html
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(S));A=R+'/assets/images'
-PROD=os.environ.get('PROD')=='1';VER='5'
+PROD=os.environ.get('PROD')=='1';VER='6'
 if PROD:O=os.environ.get('OUT',R);IMGREL='assets/images/v2';FONTREL='assets/fonts';CSS='v2.css?v='+VER;JS='v2.js?v='+VER;TRK='v2-track.js?v='+VER;ACSS='v2-app.css?v='+VER;AJS='v2-app.js?v='+VER
 else:O=R+'/.claude/v2-sample/site';IMGREL='img';FONTREL='fonts';CSS='site.css';JS='site.js';TRK='';ACSS='app.css';AJS='app.js'
 os.makedirs(O+'/'+IMGREL,exist_ok=True)
@@ -109,20 +110,25 @@ ICO=dict(home='<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M1
  stays='<path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>',
  book='<rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/>',
  explore='<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
- chat='<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/>')
+ chat='<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/>',
+ call='<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')
 def _ic(k):return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+'</svg>'
 STAYS=[('outdoors.html','dusk','YOLO Outdoors','Glass domes · Jispa','₹10,000'),('social.html','social_hero','YOLO Social','Social stay · Old Manali','₹799'),
  ('homes-manali.html','homes_chairs','YOLO Homes Manali','Orchard rooms · Manali','₹3,500'),('homes.html','kasol','YOLO Homes Kasol','By the river · Kasol','₹2,500')]
-def tabbar(active,book,home='index.html'):
+CHATAB=dict(outdoors='YOLO Outdoors in Jispa',social='YOLO Social in Old Manali',homes='YOLO Homes',jispa='a trip to Jispa',manali='a trip to Manali',kasol='a trip to Kasol',experience='an experience')
+def wtext(t):return WA+'?text='+quote(t,safe='')
+def tabbar(active,book,home='index.html',plan=None):
     t=lambda on:' class="on" aria-current="page"' if on else ''
     st=active in ('outdoors','social','homes')
     ex=active in ('experience','jispa','kasol','manali','blog')  # guides and the journal live under Explore
     exa=t(True) if active=='experience' else (' class="on"' if ex else '')  # aria-current only on the Experiences page itself
     bar=(f'<nav class="tabbar" aria-label="Quick menu"><a href="{home}"{t(active=="index")}>{_ic("home")}<span>Home</span></a>'
      f'<button type="button" id="staysBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ssheet"'+(' class="on"' if st else '')+f'>{_ic("stays")}<span>Stays</span></button>'
-     f'<a class="bk2" href="{book}"><i>{_ic("book")}</i><span>Book</span></a>'
-     f'<a href="experience.html"{exa}>{_ic("explore")}<span>Explore</span></a>'
-     f'<a href="{WA}" target="_blank" rel="noopener">{_ic("chat")}<span>Chat</span></a></nav>')
+     +(f'<a class="bk2" href="{plan}" target="_blank" rel="noopener"><i>{_ic("chat")}</i><span>Plan</span></a>' if plan else f'<a class="bk2" href="{book}"><i>{_ic("book")}</i><span>Book</span></a>')
+     +f'<a href="experience.html"{exa}>{_ic("explore")}<span>Explore</span></a>'
+     # with Plan already on WhatsApp, the last tab becomes a phone call
+     +(f'<a href="tel:+919816152788">{_ic("call")}<span>Call</span></a></nav>' if plan else
+       f'<a href="{wtext("Hi YOLO, I have a question about "+CHATAB[active]+"." if active in CHATAB else "Hi YOLO, I have a question.")}" target="_blank" rel="noopener">{_ic("chat")}<span>Chat</span></a></nav>'))
     sh=('<div class="ssheet" id="ssheet" role="dialog" aria-modal="true" aria-label="Choose a stay" aria-hidden="true"><div class="scrim"></div><div class="panel"><span class="grab" aria-hidden="true"></span><h2>Where would you like to stay?</h2>'
      +''.join(f'<a class="st" href="{u}"><img src="{IMGREL}/{k}.jpg" srcset="{srcset(k)}" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>{n}</b><small>{d}</small></span><em>from {p}</em></a>' for u,k,n,d,p in STAYS)
      +f'<div class="row2"><a class="g" href="homes-hub.html">All homes</a><a href="{book}">Book a stay</a></div></div></div>')
@@ -145,7 +151,7 @@ def oldhead(fn,title,desc):
     # 98161 52788 is the primary number; 70185 91758 stays only as a second call button on contact.html
     out=[x.replace('+91-7018591758','+919816152788') for x in out]
     return '\n'.join(dict.fromkeys(out))  # old pages repeated some tags (e.g. two canonicals on about/blog)
-def page(fn,title,desc,active,body,book='index.html#book',cls=''):
+def page(fn,title,desc,active,body,book='index.html#book',cls='',plan=None):
     if PROD:
         body=re.sub(r'(?s)<p class="note">.*?</p>','',body)
         head=GA+'\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">\n'+oldhead(fn,title,desc)
@@ -156,7 +162,7 @@ def page(fn,title,desc,active,body,book='index.html#book',cls=''):
     h=f'''<!doctype html><html lang="en"><head>{head}
 <link rel="stylesheet" href="{CSS}"><link rel="stylesheet" href="{ACSS}">{APPHEAD if PROD else ""}<noscript><style>.rv,.pre .ph .in>*{{opacity:1!important;transform:none!important}}</style></noscript></head>
 <body class="pre {cls}">{header(active,book)}<main id="main">{body}</main>{FOOT}
-{tabbar(active,book)}
+{tabbar(active,book,plan=plan)}
 {scripts}<script src="{AJS}" defer></script></body></html>'''
     open(f'{O}/{fn}','w').write(h)
 
@@ -169,16 +175,18 @@ def facts(*f):return '<div class="facts">'+''.join(f'<div><span>{a}</span><b>{b}
 def bk(hotel=None):
     sel='' if hotel else '<label>Where<select><option value="28012">YOLO Outdoors, Jispa</option><option value="28180">YOLO Social, Old Manali</option><option value="homes">YOLO Homes, Manali or Kasol</option></select></label>'
     w3='' if hotel else ' w3';dh=(' data-hotel="%s"'%hotel) if hotel else ''
-    return f'<form class="bk{w3}" id="book" aria-label="Check availability"{dh}>{sel}<div class="dates"><label>Check in<input type="date" name="ci" required></label><label><span>Check out<em></em></span><input type="date" name="co" required></label></div><a class="btn" href="#" target="_blank" rel="noopener">See rooms and prices</a></form><p class="msg" role="status"></p>'
+    return f'<form class="bk{w3}" id="book" aria-label="Check availability"{dh}>{sel}<div class="dates"><label>Check in<input type="date" name="ci" required></label><label><span>Check out<em></em></span><input type="date" name="co" required></label></div><a class="btn" href="#">See rooms and prices</a></form><p class="msg" role="status"></p>'
 def sh(h,lede='',right='',eb=''):
     e=('<p class="eyebrow">%s</p>'%eb) if eb else '';l=('<p class="lede">%s</p>'%lede) if lede else ''
     return f'<div class="sh rv"><div>{e}<h2><span class="gt">{h}</span></h2>{l}</div>{right}</div>'
 def rnav(i):return f'<div class="rnav" data-rail="{i}"><button data-d="0" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div>'
 def rooms(i,R,book,label='Check dates'):
     c=''
-    for n,d,g,u,k,ch in R:
+    for r in R:
+        n,d,g,u,k,ch=r[:6];pr=r[6] if len(r)>6 else ''
         chip=('<span class="chip">%s</span>'%ch) if ch else ''
-        c+=f'<article class="room"><div class="im">{img(k,n+" room")}{chip}</div><div class="bd"><h3>{n}</h3><p>{d}</p><div class="meta"><span>{g}</span><span>{u}</span></div><div class="ft"><span style="color:var(--faint);font-size:14px">{ROOMTAG}</span><a class="btn" href="{book}">{label}</a></div></div></article>'
+        tag=f'<span class="rp">From <b>₹{pr}</b><small>a night + taxes</small></span>' if pr else f'<span style="color:var(--faint);font-size:14px">{ROOMTAG}</span>'
+        c+=f'<article class="room"><div class="im">{img(k,n+" room")}{chip}</div><div class="bd"><h3>{n}</h3><p>{d}</p><div class="meta"><span>{g}</span><span>{u}</span></div><div class="ft">{tag}<a class="btn" href="{book}">{label}</a></div></div></article>'
     return f'<div class="rail" id="{i}">{c}</div>'
 ROOMTAG='Heated'
 

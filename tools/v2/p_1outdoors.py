@@ -1,8 +1,8 @@
 BK_O='#book'
-DOMES=[("Couples' Retreat","King bed, a clear ceiling panel and a heated interior, facing the river. Made for two.","2 guests","2 domes","d_couples","Most booked"),
- ("Riverside Vista","Our premium dome, right on the bank, with floor-to-ceiling glass and luxury bedding.","2 guests","1 dome","d_vista","On the river"),
- ("Dome Loft","Two levels: a sleeping loft, a reading nook and a skylight for late-night stars.","2 guests","1 dome","j_loft",""),
- ("Family & Friends","A double and single beds, with wide mountain views. Room for a small group.","4 guests","2 domes","d_family",""),
+DOMES=[("Couples' Retreat","King bed, a clear ceiling panel and a heated interior, facing the river. Made for two.","2 guests","2 domes","d_couples","Most booked","10,500"),
+ ("Riverside Vista","Our premium dome, right on the bank, with floor-to-ceiling glass and luxury bedding.","2 guests","1 dome","d_vista","On the river","12,000"),
+ ("Dome Loft","Two levels: a sleeping loft, a reading nook and a skylight for late-night stars.","2 guests","1 dome","j_loft","","15,000"),
+ ("Family & Friends","A double and single beds, with wide mountain views. Room for a small group.","4 guests","2 domes","d_family","","14,000"),
  ("Friends & Family Cottage","Wooden interiors, several beds and a private deck, for groups who want more space.","4 guests","1 cottage","d_cottage","")]
 GAL_O=[('j_autumn','White domes on the bank of the glacier-blue Bhaga in autumn, with golden willows and a shaft of sunlight','Autumn on the Bhaga','w'),
  ('j_snowfall','Domes in falling snow beside the river','First snow','t'),

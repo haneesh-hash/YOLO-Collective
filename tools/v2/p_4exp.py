@@ -14,7 +14,7 @@ b+=sec(sh('Find your experience','Filter by type, or pick the month you are trav
 PL=[('jispa.html','jispa_hero','Jispa','Guide · Lahaul'),('manali.html','hadimba','Manali','Guide · Kullu valley'),('kasol.html','kasol_river','Kasol','Guide · Parvati valley'),('blog.html','blog_hero','Journal','Stories and road notes')]
 b+=sec(sh('Places and stories','Guides to the valleys we know best, and notes from the road.')+'<div class="pl rv">'+''.join(f'<a href="{u}">{img(k,"",sizes="(min-width:900px) 25vw, 50vw")}<span><b>{n}</b><small>{d}</small></span></a>' for u,k,n,d in PL)+'</div>',cls='tight')
 b+=cta('Tell us what calls to you','Share your dates and what excites you. We handle guides, transport and the plan.',btn('Plan on WhatsApp',WA+'?text=Hi%20YOLO%2C%20I%27d%20like%20help%20planning%20an%20experience.',False,True)+btn('Where to stay','index.html#stays',True))
-page('experience.html','Experiences: treks, passes and expeditions from Manali and Jispa','Day trips, treks, rafting and Ladakh expeditions, led by local guides.','experience',b)
+page('experience.html','Experiences: treks, passes and expeditions from Manali and Jispa','Day trips, treks, rafting and Ladakh expeditions, led by local guides.','experience',b,plan=wtext("Hi YOLO, I'd like help planning an experience."))
 
 # ---------------- STARGAZING ----------------
 b=hero('night','The Milky Way over a mountain ridge','Experience · Jispa','Under the Bhaga sky',

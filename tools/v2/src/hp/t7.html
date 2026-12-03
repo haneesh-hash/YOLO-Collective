@@ -8,7 +8,7 @@
 <title>YOLO Collective hospitality sample</title>
 <style>
 {{fonts}}
-:root{--sky:#74ACDF;--sky-d:#5A95C4;--sky-l:#A3CAEA;--glow:rgba(116,172,223,.35);--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.4);--glass:rgba(255,255,255,.045);--g:20px;--max:1280px;--ease:cubic-bezier(.16,1,.3,1)}
+:root{--sky:#74ACDF;--sky-d:#5A95C4;--sky-l:#A3CAEA;--glow:rgba(116,172,223,.35);--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.55);--glass:rgba(255,255,255,.045);--g:20px;--max:1280px;--ease:cubic-bezier(.16,1,.3,1)}
 @media(min-width:900px){:root{--g:clamp(40px,5vw,80px)}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;background:#000}
@@ -80,7 +80,7 @@ section{position:relative;padding:clamp(96px,12vw,170px) var(--g)}
 .bk>*{background:rgba(10,14,20,.72)}
 .bk label{display:grid;gap:2px;padding:12px 16px 10px;font-size:12px;font-weight:400;color:var(--faint);min-width:0;cursor:pointer}
 .bk label:focus-within{background:rgba(116,172,223,.12)}
-.bk select,.bk input{border:0;background:transparent;padding:0;min-height:30px;font:500 16px Inter,sans-serif;color:#fff;width:100%;min-width:0;-webkit-appearance:none;appearance:none;outline:0;color-scheme:dark}
+.bk select,.bk input{border:0;background:transparent;padding:0;min-height:44px;font:500 16px Inter,sans-serif;color:#fff;width:100%;min-width:0;-webkit-appearance:none;appearance:none;outline:0;color-scheme:dark}
 .bk select option{background:#111;color:#fff}
 .bk .dates{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
 .bk .dates label{background:rgba(10,14,20,.72)}
@@ -305,7 +305,7 @@ footer .coords{margin-top:10px;font:400 13px Inter,sans-serif;color:var(--faint)
   <form class="bk" id="book" aria-label="Check availability">
    <label>Where<select id="w"><option value="28012">YOLO Outdoors, Jispa</option><option value="28180">YOLO Social, Old Manali</option><option value="homes">YOLO Homes, Manali or Kasol</option></select></label>
    <div class="dates"><label>Check in<input type="date" id="ci" required></label><label><span>Check out<em id="nn"></em></span><input type="date" id="co" required></label></div>
-   <a class="btn" id="go" href="#" target="_blank" rel="noopener">See rooms and prices</a>
+   <a class="btn" id="go" href="#">See rooms and prices</a>
   </form>
   <p class="msg" id="msg" role="status"></p>
   <div class="proof">
@@ -316,15 +316,6 @@ footer .coords{margin-top:10px;font:400 13px Inter,sans-serif;color:var(--faint)
   </div>
  </div>
 </section>
-
-<section class="hs" id="hs" aria-labelledby="dh">
- <div class="pin">
-  <div class="hd2"><div><h2 id="dh" class="grad">Choose your dome</h2><p class="lede">Five ways to stay on the riverbank in Jispa. Every dome is heated, with a private bathroom.</p><a class="tl" href="https://theyolocollective.com/outdoors.html">See rooms and prices<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div><div class="bar2" aria-hidden="true"><i></i></div></div>
-  <div class="track" id="track"></div>
- </div>
-</section>
-
-<div class="mq" aria-hidden="true"><div id="mq1"></div><div id="mq2"></div></div>
 
 <section id="stays" aria-labelledby="sh"><div class="wrap">
  <div class="sh"><div><h2 id="sh" class="grad">Three ways to stay</h2><p class="lede">Riverside domes in Lahaul, a social house in Old Manali and private homes in the valleys.</p></div></div>
@@ -338,6 +329,17 @@ footer .coords{margin-top:10px;font:400 13px Inter,sans-serif;color:var(--faint)
   <div class="t stat g"><div class="in"><span class="k">From Manali</span><div><div class="v num">3–4<small>hours</small></div><svg class="rt" viewBox="0 0 200 34" aria-hidden="true"><path d="M6 17H194" stroke="rgba(255,255,255,.18)" stroke-width="1"/><path d="M70 17H112" stroke="#74ACDF" stroke-width="3"/><circle cx="6" cy="17" r="4" fill="#fff"/><circle cx="91" cy="17" r="4" fill="#74ACDF"/><circle cx="194" cy="17" r="4" fill="#fff"/></svg><span class="d">Through the Atal Tunnel, open all year</span></div></div></div>
  </div>
 </div></section>
+
+<section class="hs" id="hs" aria-labelledby="dh">
+ <div class="pin">
+  <div class="hd2"><div><h2 id="dh" class="grad">Choose your dome</h2><p class="lede">Five ways to stay on the riverbank in Jispa. Every dome is heated, with a private bathroom.</p><a class="tl" href="https://theyolocollective.com/outdoors.html">See rooms and prices<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div><div class="bar2" aria-hidden="true"><i></i></div></div>
+  <div class="track" id="track"></div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mq1"></div><div id="mq2"></div></div>
+
+
 
 
 <section class="night" aria-labelledby="nh">
@@ -454,12 +456,12 @@ const EX={{exp}};const names=EX.map(e=>e[0].split(' — ')[0]);const mqh=names.m
 if(fine&&!calm){const bt=$$('#bento .t');$('#bento').addEventListener('pointermove',e=>{for(const t of bt){const r=t.getBoundingClientRect();t.style.setProperty('--x',e.clientX-r.left+'px');t.style.setProperty('--y',e.clientY-r.top+'px')}});$('#bento').addEventListener('pointerleave',()=>bt.forEach(t=>{t.style.setProperty('--x','-500px');t.style.setProperty('--y','-500px')}))}
 
 /* domes: horizontal track driven by vertical scroll, cards turn in 3D */
-const DM=[['Couples’ Retreat','King bed and a clear ceiling panel over the river.','d_couples'],['Riverside Vista','Floor-to-ceiling glass on the riverbank.','d_vista'],['Dome Loft','Two levels, a sleeping loft and a skylight.','d_loft'],['Family & Friends','Double and single beds with mountain views.','d_family'],['Friends & Family Cottage','Wooden interiors and a private deck.','d_cottage']];
-const track=$('#track'),hs=$('#hs');track.innerHTML=DM.map(d=>`<figure class="dc"><div class="im"><img src="${IMG[d[2]]}" alt="${d[0].replace('&','&amp;')} dome interior"></div><figcaption><div><b>${d[0].replace('&','&amp;')}</b><span>${d[1]}</span></div><div class="dp"><em>Heated · river view</em><a class="tl" href="#book" data-w="28012">Check dates</a></div></figcaption></figure>`).join('');
+const DM=[['Couples’ Retreat','King bed and a clear ceiling panel over the river.','d_couples','10,500'],['Riverside Vista','Floor-to-ceiling glass on the riverbank.','d_vista','12,000'],['Dome Loft','Two levels, a sleeping loft and a skylight.','d_loft','15,000'],['Family & Friends','Double and single beds with mountain views.','d_family','14,000'],['Friends & Family Cottage','Wooden interiors and a private deck.','d_cottage','']];
+const track=$('#track'),hs=$('#hs');track.innerHTML=DM.map(d=>`<figure class="dc"><div class="im"><img src="${IMG[d[2]]}" alt="${d[0].replace('&','&amp;')} dome interior"></div><figcaption><div><b>${d[0].replace('&','&amp;')}</b><span>${d[1]}</span></div><div class="dp"><em>${d[3]?`From <b>₹${d[3]}</b> a night + taxes`:'Heated · river view'}</em><a class="tl" href="#book" data-w="28012">Check dates</a></div></figcaption></figure>`).join('');
 const DC=$$('.dc');let span=0;
 function hsSize(){span=Math.max(0,track.scrollWidth-innerWidth);hs.style.height=calc?'auto':`calc(100svh + ${span}px)`}
-const calc=calm;hsSize();addEventListener('resize',()=>{hsSize();kick()});
-if(calm){$('.hs .pin').style.position='static';track.style.overflowX='auto';$('.hs .pin').style.height='auto';$('.hs .pin').style.padding='96px 0'}
+const flat=calm||matchMedia('(max-width:999px)').matches,calc=flat;hsSize();addEventListener('resize',()=>{hsSize();kick()});
+if(flat){const pn=$('.hs .pin');pn.style.position='static';pn.style.height='auto';pn.style.padding=calm?'96px 0':'64px 0';pn.style.gap='28px';track.style.overflowX='auto';track.style.scrollSnapType='x mandatory';track.style.scrollPadding='0 var(--g)';track.style.scrollbarWidth='none';DC.forEach(c=>c.style.scrollSnapAlign='start')}
 
 /* night parallax, route profile */
 const nbg=$('#nbg'),night=$('.night');
@@ -473,7 +475,7 @@ const route=$('#route'),pcr=$('#pcr'),pdot=$('#pdot'),pring=$('#pring');let last
 
 let raf=0;const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 function frame(){raf=0;const vh=innerHeight,y=scrollY;top_.classList.toggle('solid',y>40);
- if(!calm){
+ if(!flat){
   let r=hs.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=Math.max(0,Math.min(1,-r.top/(r.height-vh||1)));track.style.transform=`translate3d(${(-p*span).toFixed(1)}px,0,0)`;hs.style.setProperty('--p',p.toFixed(3));$('.bar2').style.setProperty('--p',p.toFixed(3));
    for(const c of DC){const b=c.getBoundingClientRect(),o=(b.left+b.width/2-innerWidth/2)/innerWidth;c.style.transform=`rotateY(${(-o*28).toFixed(2)}deg) translateZ(${(-Math.abs(o)*120).toFixed(1)}px)`}}
   r=night.getBoundingClientRect();if(r.bottom>0&&r.top<vh)nbg.style.transform=`translate3d(0,${((r.top+r.height/2-vh/2)*-.12).toFixed(1)}px,0) scale(1.05)`;

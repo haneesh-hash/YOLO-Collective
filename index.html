@@ -72,7 +72,7 @@
         </script>
 <style>
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-400-latin.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(assets/fonts/inter-500-latin.woff2) format('woff2')}@font-face{font-family:Outfit;font-weight:300;font-display:swap;src:url(assets/fonts/outfit-300-latin.woff2) format('woff2')}@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(assets/fonts/outfit-600-latin.woff2) format('woff2')}@font-face{font-family:Outfit;font-weight:800;font-display:swap;src:url(assets/fonts/outfit-800-latin.woff2) format('woff2')}
-:root{--sky:#74ACDF;--sky-d:#5A95C4;--sky-l:#A3CAEA;--glow:rgba(116,172,223,.35);--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.4);--glass:rgba(255,255,255,.045);--g:20px;--max:1280px;--ease:cubic-bezier(.16,1,.3,1)}
+:root{--sky:#74ACDF;--sky-d:#5A95C4;--sky-l:#A3CAEA;--glow:rgba(116,172,223,.35);--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.55);--glass:rgba(255,255,255,.045);--g:20px;--max:1280px;--ease:cubic-bezier(.16,1,.3,1)}
 @media(min-width:900px){:root{--g:clamp(40px,5vw,80px)}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;background:#000}
@@ -144,7 +144,7 @@ section{position:relative;padding:clamp(96px,12vw,170px) var(--g)}
 .bk>*{background:rgba(10,14,20,.72)}
 .bk label{display:grid;gap:2px;padding:12px 16px 10px;font-size:12px;font-weight:400;color:var(--faint);min-width:0;cursor:pointer}
 .bk label:focus-within{background:rgba(116,172,223,.12)}
-.bk select,.bk input{border:0;background:transparent;padding:0;min-height:30px;font:500 16px Inter,sans-serif;color:#fff;width:100%;min-width:0;-webkit-appearance:none;appearance:none;outline:0;color-scheme:dark}
+.bk select,.bk input{border:0;background:transparent;padding:0;min-height:44px;font:500 16px Inter,sans-serif;color:#fff;width:100%;min-width:0;-webkit-appearance:none;appearance:none;outline:0;color-scheme:dark}
 .bk select option{background:#111;color:#fff}
 .bk .dates{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
 .bk .dates label{background:rgba(10,14,20,.72)}
@@ -373,7 +373,7 @@ footer .coords{margin-top:10px;font:400 13px Inter,sans-serif;color:var(--faint)
 .menu-sec h3 small{font:400 14px Inter,sans-serif;color:var(--faint);letter-spacing:0}
 .top nav{color:rgba(255,255,255,.66)}
 </style>
-<link rel="stylesheet" href="v2-app.css?v=5"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/images/v2/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="YOLO"><style>/* heading in the closing call-to-action: keep the gradient clipped to the letters */
+<link rel="stylesheet" href="v2-app.css?v=6"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/images/v2/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="YOLO"><style>/* heading in the closing call-to-action: keep the gradient clipped to the letters */
 .cta h2 .gt{-webkit-background-clip:text;background-clip:text}
 /* dome carousel: fit heading, photo and caption inside one screen at any height */
 .hs .pin{padding:76px 0 24px;gap:clamp(16px,3svh,40px)}
@@ -460,7 +460,7 @@ b.addEventListener('click',()=>{if(navigator.clipboard&&window.isSecureContext)n
   <form class="bk" id="book" aria-label="Check availability">
    <label>Where<select id="w"><option value="28012">YOLO Outdoors, Jispa</option><option value="28180">YOLO Social, Old Manali</option><option value="homes">YOLO Homes, Manali or Kasol</option></select></label>
    <div class="dates"><label>Check in<input type="date" id="ci" required></label><label><span>Check out<em id="nn"></em></span><input type="date" id="co" required></label></div>
-   <a class="btn" id="go" href="#" target="_blank" rel="noopener">See rooms and prices</a>
+   <a class="btn" id="go" href="#">See rooms and prices</a>
   </form>
   <p class="msg" id="msg" role="status"></p>
   <div class="proof">
@@ -471,15 +471,6 @@ b.addEventListener('click',()=>{if(navigator.clipboard&&window.isSecureContext)n
   </div>
  </div>
 </section>
-
-<section class="hs" id="hs" aria-labelledby="dh">
- <div class="pin">
-  <div class="hd2"><div><h2 id="dh" class="grad">Choose your dome</h2><p class="lede">Five ways to stay on the riverbank in Jispa. Every dome is heated, with a private bathroom.</p><a class="tl" href="outdoors.html">See rooms and prices<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div><div class="bar2" aria-hidden="true"><i></i></div></div>
-  <div class="track" id="track"></div>
- </div>
-</section>
-
-<div class="mq" aria-hidden="true"><div id="mq1"></div><div id="mq2"></div></div>
 
 <section id="stays" aria-labelledby="sh"><div class="wrap">
  <div class="sh"><div><h2 id="sh" class="grad">Three ways to stay</h2><p class="lede">Riverside domes in Lahaul, a social house in Old Manali and private homes in the valleys.</p></div></div>
@@ -493,6 +484,17 @@ b.addEventListener('click',()=>{if(navigator.clipboard&&window.isSecureContext)n
   <div class="t stat g"><div class="in"><span class="k">From Manali</span><div><div class="v num">3–4<small>hours</small></div><svg class="rt" viewBox="0 0 200 34" aria-hidden="true"><path d="M6 17H194" stroke="rgba(255,255,255,.18)" stroke-width="1"/><path d="M70 17H112" stroke="#74ACDF" stroke-width="3"/><circle cx="6" cy="17" r="4" fill="#fff"/><circle cx="91" cy="17" r="4" fill="#74ACDF"/><circle cx="194" cy="17" r="4" fill="#fff"/></svg><span class="d">Through the Atal Tunnel, open all year</span></div></div></div>
  </div>
 </div></section>
+
+<section class="hs" id="hs" aria-labelledby="dh">
+ <div class="pin">
+  <div class="hd2"><div><h2 id="dh" class="grad">Choose your dome</h2><p class="lede">Five ways to stay on the riverbank in Jispa. Every dome is heated, with a private bathroom.</p><a class="tl" href="outdoors.html">See rooms and prices<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div><div class="bar2" aria-hidden="true"><i></i></div></div>
+  <div class="track" id="track"></div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mq1"></div><div id="mq2"></div></div>
+
+
 
 
 <section class="night" aria-labelledby="nh">
@@ -636,12 +638,12 @@ const EX=[["Storm the Peaks — Ladakh & Nubra", "9–10 Days", "Moderate", "Jun
 if(fine&&!calm){const bt=$$('#bento .t');$('#bento').addEventListener('pointermove',e=>{for(const t of bt){const r=t.getBoundingClientRect();t.style.setProperty('--x',e.clientX-r.left+'px');t.style.setProperty('--y',e.clientY-r.top+'px')}});$('#bento').addEventListener('pointerleave',()=>bt.forEach(t=>{t.style.setProperty('--x','-500px');t.style.setProperty('--y','-500px')}))}
 
 /* domes: horizontal track driven by vertical scroll, cards turn in 3D */
-const DM=[['Couples’ Retreat','King bed and a clear ceiling panel over the river.','d_couples'],['Riverside Vista','Floor-to-ceiling glass on the riverbank.','d_vista'],['Dome Loft','Two levels, a sleeping loft and a skylight.','d_loft'],['Family & Friends','Double and single beds with mountain views.','d_family'],['Friends & Family Cottage','Wooden interiors and a private deck.','d_cottage']];
-const track=$('#track'),hs=$('#hs');track.innerHTML=DM.map(d=>`<figure class="dc"><div class="im"><img loading="lazy" decoding="async" src="${IMG[d[2]]}" alt="${d[0].replace('&','&amp;')} dome interior"></div><figcaption><div><b>${d[0].replace('&','&amp;')}</b><span>${d[1]}</span></div><div class="dp"><em>Heated · river view</em><a class="tl" href="#book" data-w="28012">Check dates</a></div></figcaption></figure>`).join('');
+const DM=[['Couples’ Retreat','King bed and a clear ceiling panel over the river.','d_couples','10,500'],['Riverside Vista','Floor-to-ceiling glass on the riverbank.','d_vista','12,000'],['Dome Loft','Two levels, a sleeping loft and a skylight.','d_loft','15,000'],['Family & Friends','Double and single beds with mountain views.','d_family','14,000'],['Friends & Family Cottage','Wooden interiors and a private deck.','d_cottage','']];
+const track=$('#track'),hs=$('#hs');track.innerHTML=DM.map(d=>`<figure class="dc"><div class="im"><img loading="lazy" decoding="async" src="${IMG[d[2]]}" alt="${d[0].replace('&','&amp;')} dome interior"></div><figcaption><div><b>${d[0].replace('&','&amp;')}</b><span>${d[1]}</span></div><div class="dp"><em>${d[3]?`From <b>₹${d[3]}</b> a night + taxes`:'Heated · river view'}</em><a class="tl" href="#book" data-w="28012">Check dates</a></div></figcaption></figure>`).join('');
 const DC=$$('.dc');let span=0;
 function hsSize(){span=Math.max(0,track.scrollWidth-innerWidth);hs.style.height=calc?'auto':`calc(100svh + ${span}px)`}
-const calc=calm;hsSize();addEventListener('resize',()=>{hsSize();kick()});
-if(calm){$('.hs .pin').style.position='static';track.style.overflowX='auto';$('.hs .pin').style.height='auto';$('.hs .pin').style.padding='96px 0'}
+const flat=calm||matchMedia('(max-width:999px)').matches,calc=flat;hsSize();addEventListener('resize',()=>{hsSize();kick()});
+if(flat){const pn=$('.hs .pin');pn.style.position='static';pn.style.height='auto';pn.style.padding=calm?'96px 0':'64px 0';pn.style.gap='28px';track.style.overflowX='auto';track.style.scrollSnapType='x mandatory';track.style.scrollPadding='0 var(--g)';track.style.scrollbarWidth='none';DC.forEach(c=>c.style.scrollSnapAlign='start')}
 
 /* night parallax, route profile */
 const nbg=$('#nbg'),night=$('.night');
@@ -655,7 +657,7 @@ const route=$('#route'),pcr=$('#pcr'),pdot=$('#pdot'),pring=$('#pring');let last
 
 let raf=0;const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 function frame(){raf=0;const vh=innerHeight,y=scrollY;top_.classList.toggle('solid',y>40);
- if(!calm){
+ if(!flat){
   let r=hs.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=Math.max(0,Math.min(1,-r.top/(r.height-vh||1)));track.style.transform=`translate3d(${(-p*span).toFixed(1)}px,0,0)`;hs.style.setProperty('--p',p.toFixed(3));$('.bar2').style.setProperty('--p',p.toFixed(3));
    for(const c of DC){const b=c.getBoundingClientRect(),o=(b.left+b.width/2-innerWidth/2)/innerWidth;c.style.transform=`rotateY(${(-o*28).toFixed(2)}deg) translateZ(${(-Math.abs(o)*120).toFixed(1)}px)`}}
   r=night.getBoundingClientRect();if(r.bottom>0&&r.top<vh)nbg.style.transform=`translate3d(0,${((r.top+r.height/2-vh/2)*-.12).toFixed(1)}px,0) scale(1.05)`;
@@ -674,7 +676,7 @@ function month(k){MB.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const 
  $('#xl').innerHTML=l.map(e=>`<li><a href="${e[4]}"><b>${e[0].split(' — ')[0].replace('&','&amp;')}</b><span>${e[1]}</span></a></li>`).join('')}
 MB.forEach((b,i)=>b.onclick=()=>month(i));month(now.getMonth());$('#ms').scrollLeft=MB[now.getMonth()].offsetLeft-60;
 </script>
-<nav class="tabbar" aria-label="Quick menu"><a href="#top" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><button type="button" id="staysBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ssheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg><span>Stays</span></button><a class="bk2" href="#book"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><span>Book</span></a><a href="experience.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explore</span></a><a href="https://wa.me/919816152788" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></svg><span>Chat</span></a></nav><div class="ssheet" id="ssheet" role="dialog" aria-modal="true" aria-label="Choose a stay" aria-hidden="true"><div class="scrim"></div><div class="panel"><span class="grab" aria-hidden="true"></span><h2>Where would you like to stay?</h2><a class="st" href="outdoors.html"><img src="assets/images/v2/dusk.jpg" srcset="assets/images/v2/dusk-480.webp 480w, assets/images/v2/dusk-800.webp 800w, assets/images/v2/dusk-1200.webp 1200w, assets/images/v2/dusk.webp 2200w" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>YOLO Outdoors</b><small>Glass domes · Jispa</small></span><em>from ₹10,000</em></a><a class="st" href="social.html"><img src="assets/images/v2/social_hero.jpg" srcset="assets/images/v2/social_hero-480.webp 480w, assets/images/v2/social_hero-800.webp 800w, assets/images/v2/social_hero-1200.webp 1200w, assets/images/v2/social_hero.webp 2200w" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>YOLO Social</b><small>Social stay · Old Manali</small></span><em>from ₹799</em></a><a class="st" href="homes-manali.html"><img src="assets/images/v2/homes_chairs.jpg" srcset="assets/images/v2/homes_chairs-480.webp 480w, assets/images/v2/homes_chairs-800.webp 800w, assets/images/v2/homes_chairs-1200.webp 1200w, assets/images/v2/homes_chairs.webp 1400w" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>YOLO Homes Manali</b><small>Orchard rooms · Manali</small></span><em>from ₹3,500</em></a><a class="st" href="homes.html"><img src="assets/images/v2/kasol.jpg" srcset="assets/images/v2/kasol-480.webp 480w, assets/images/v2/kasol-800.webp 800w, assets/images/v2/kasol-1200.webp 1200w, assets/images/v2/kasol.webp 1400w" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>YOLO Homes Kasol</b><small>By the river · Kasol</small></span><em>from ₹2,500</em></a><div class="row2"><a class="g" href="homes-hub.html">All homes</a><a href="#book">Book a stay</a></div></div></div>
-<script src="v2-track.js?v=5" defer></script><script src="v2-app.js?v=5" defer></script>
+<nav class="tabbar" aria-label="Quick menu"><a href="#top" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><button type="button" id="staysBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ssheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg><span>Stays</span></button><a class="bk2" href="#book"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><span>Book</span></a><a href="experience.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explore</span></a><a href="https://wa.me/919816152788?text=Hi%20YOLO%2C%20I%20have%20a%20question." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></svg><span>Chat</span></a></nav><div class="ssheet" id="ssheet" role="dialog" aria-modal="true" aria-label="Choose a stay" aria-hidden="true"><div class="scrim"></div><div class="panel"><span class="grab" aria-hidden="true"></span><h2>Where would you like to stay?</h2><a class="st" href="outdoors.html"><img src="assets/images/v2/dusk.jpg" srcset="assets/images/v2/dusk-480.webp 480w, assets/images/v2/dusk-800.webp 800w, assets/images/v2/dusk-1200.webp 1200w, assets/images/v2/dusk.webp 2200w" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>YOLO Outdoors</b><small>Glass domes · Jispa</small></span><em>from ₹10,000</em></a><a class="st" href="social.html"><img src="assets/images/v2/social_hero.jpg" srcset="assets/images/v2/social_hero-480.webp 480w, assets/images/v2/social_hero-800.webp 800w, assets/images/v2/social_hero-1200.webp 1200w, assets/images/v2/social_hero.webp 2200w" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>YOLO Social</b><small>Social stay · Old Manali</small></span><em>from ₹799</em></a><a class="st" href="homes-manali.html"><img src="assets/images/v2/homes_chairs.jpg" srcset="assets/images/v2/homes_chairs-480.webp 480w, assets/images/v2/homes_chairs-800.webp 800w, assets/images/v2/homes_chairs-1200.webp 1200w, assets/images/v2/homes_chairs.webp 1400w" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>YOLO Homes Manali</b><small>Orchard rooms · Manali</small></span><em>from ₹3,500</em></a><a class="st" href="homes.html"><img src="assets/images/v2/kasol.jpg" srcset="assets/images/v2/kasol-480.webp 480w, assets/images/v2/kasol-800.webp 800w, assets/images/v2/kasol-1200.webp 1200w, assets/images/v2/kasol.webp 1400w" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>YOLO Homes Kasol</b><small>By the river · Kasol</small></span><em>from ₹2,500</em></a><div class="row2"><a class="g" href="homes-hub.html">All homes</a><a href="#book">Book a stay</a></div></div></div>
+<script src="v2-track.js?v=6" defer></script><script src="v2-app.js?v=6" defer></script>
 <script>(()=>{const seen=new Set();['w','ci','co'].forEach(i=>{const x=document.getElementById(i);x&&x.addEventListener('change',()=>setTimeout(()=>{const m=document.getElementById('msg'),w=document.getElementById('w'),c=document.getElementById('ci').value;if(window.yoloTrack&&m&&w&&w.value==='28012'&&/close/.test(m.textContent)&&!seen.has(c)){seen.add(c);yoloTrack('dates_unavailable',{stay:'Outdoors Jispa',checkin:c,checkout:document.getElementById('co').value})}}))})})()</script>
 </body></html>
