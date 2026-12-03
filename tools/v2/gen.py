@@ -1,0 +1,198 @@
+import os,re,json,shutil,html
+from PIL import Image
+S=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(S));A=R+'/assets/images'
+PROD=os.environ.get('PROD')=='1';VER='1'
+if PROD:O=os.environ.get('OUT',R);IMGREL='assets/images/v2';FONTREL='assets/fonts';CSS='v2.css?v='+VER;JS='v2.js?v='+VER;TRK='v2-track.js?v='+VER;ACSS='v2-app.css?v='+VER;AJS='v2-app.js?v='+VER
+else:O=R+'/.claude/v2-sample/site';IMGREL='img';FONTREL='fonts';CSS='site.css';JS='site.js';TRK='';ACSS='app.css';AJS='app.js'
+os.makedirs(O+'/'+IMGREL,exist_ok=True)
+if not PROD:os.makedirs(O+'/fonts',exist_ok=True)
+import subprocess
+def mainfile(fn):
+    # Head tags and some content come from a snapshot of the pre-redesign pages (src/main-pages), so rebuilds after the merge stay stable
+    p=S+'/src/main-pages/'+fn
+    return open(p).read() if os.path.exists(p) else ''
+E=html.escape
+
+# ---------- images ----------
+IM={'jispa_hero':('JispaHero.JPG',2200),'dusk':('IMG_9978 2.JPG',2200),'night':('darksky.jpg',2200),'exp_hero':('heroexperience.JPG',2000),
+ 'social_hero':('manalisocialhero.JPG',2200),'oldmanali':('oldmanali.jpg',1400),'social_wall':('yolowall2.jpeg',1400),'social_hood':('threepane_homes.JPG',1400),
+ 'homes_nook':('manali/manali1.JPG',2200),'homes_balcony':('manali12.JPG',1600),'homes_chairs':('manali/manali11.JPG',1400),'homes_valley':('manali/IMG_1720-1771927294398.jpg',1600),
+ 'kasol':('kasol/kasol-1771671362722.jpg',1400),'blog_hero':('blogheronew.JPG',2200),'winter':('winterlahaul.JPG',1200),'malana':('malana.jpg',1200),'tech':('technologyblog.jpg',1200),
+ 'valley':('IMG_3692.webp',1600),'interior':('IMG_3690.webp',1200),'landscape':('IMG_3229.webp',1400),'deck':('IMG_3686.webp',1400),'camp':('jispa/IMG_3691.webp',1200),
+ 'warm1':('jispa/IMG_6621.JPG',1400),'warm2':('jispa/IMG_6655.jpg',1200),'domecover':('domecover.JPG',1024),'lake':('IMG_3238.webp',1200),'ridge':('IMG_3230.webp',1400),'wall9':('yolowall9.jpeg',1400),
+ 'nubra':('nubra.webp',1200),'zanskar':('zanskar.JPG',1200),'yolo2':('yolo--2.jpg',1200),'shinku':('IMG_3241.webp',1200),'rohtang':('IMG_3684.webp',1200),'rafting':('raftingblog.jpg',1200),
+ 'solang':('IMG_3221.webp',1200),'hampta':('hampta.webp',1200),'bhrigu':('IMG_3682.webp',1200),
+ 'kasol_river':(S+'/src/pv/kasol_big.jpg',1800),'winter_domes':('franshisehero.JPG',2000),'hadimba':('manalihero.jpg',1800),'ladakh':('workwithushero.JPG',2000),'ladakh2':('wwuhero.jpg',1600),'common':('IMG_3237.webp',1200)}
+# real photos of YOLO Outdoors, Jispa (sent by Haneesh)
+for _k in ['snowriver','loft','window','autumn','snowfall','deck','deckview','campus','campus_sun','swing','cottage','terrace']:IM['j_'+_k]=(S+'/src/pv/jispa/j_'+_k+'.jpg',2000)
+for k,(f,w) in IM.items():
+    o=f'{O}/{IMGREL}/{k}.jpg'
+    if os.path.exists(o):continue
+    im=Image.open(f if f.startswith('/') else f'{A}/{f}').convert('RGB');im.thumbnail((w,w*2));im.save(o,quality=78,optimize=True,progressive=True)
+for k in ['d_couples','d_vista','d_loft','d_family','d_cottage']:shutil.copy(f'{S}/src/hp/i2/{k}.jpg',f'{O}/{IMGREL}/{k}.jpg')
+for k in ['hero','outdoors','social','homes','night']:shutil.copy(f'{S}/src/hp/i4/{k}.jpg',f'{O}/{IMGREL}/home_{k}.jpg')
+css=open(S+'/site.css').read().replace('url(fonts/','url('+FONTREL+'/')
+if PROD:
+    open(O+'/v2.css','w').write(css);shutil.copy(S+'/site.js',O+'/v2.js');shutil.copy(S+'/track.js',O+'/v2-track.js');shutil.copy(S+'/app.css',O+'/v2-app.css');shutil.copy(S+'/app.js',O+'/v2-app.js')
+else:
+    for n,w in [('inter',400),('inter',500),('outfit',300),('outfit',600),('outfit',800)]:shutil.copy(f'{R}/assets/fonts/{n}-{w}-latin.woff2',f'{O}/fonts/')
+    open(O+'/site.css','w').write(css);shutil.copy(S+'/site.js',O+'/site.js');shutil.copy(S+'/app.css',O+'/app.css');shutil.copy(S+'/app.js',O+'/app.js')
+LOGO=re.sub(r'<!--.*?-->','',open(R+'/logo.svg').read(),flags=re.S).replace('#FFFFFF','currentColor').replace('<svg ','<svg class="logo" aria-hidden="true" ',1).replace('viewBox="0 0 600 300"','viewBox="70 60 480 250"')
+LOGO=re.sub(r'<\?xml.*?\?>','',LOGO).strip()
+
+WA='https://wa.me/919816152788';SF='https://bookingengine.stayflexi.com/?hotel_id='
+_SS={}
+def srcset(k):
+    """WebP copies of IMGREL/k.jpg at 480/800/1200 px and full width; returns the srcset string.
+    The .jpg stays as src for any browser without srcset/WebP support."""
+    if k in _SS:return _SS[k]
+    src=f'{O}/{IMGREL}/{k}.jpg';im=Image.open(src).convert('RGB');W,H=im.size;out=[]
+    for w in [w for w in (480,800,1200) if w<W*.9]+[W]:
+        name=f'{k}.webp' if w==W else f'{k}-{w}.webp';p=f'{O}/{IMGREL}/{name}'
+        if not os.path.exists(p) or os.path.getmtime(p)<os.path.getmtime(src):
+            (im if w==W else im.resize((w,round(H*w/W)),Image.LANCZOS)).save(p,'WEBP',quality=74,method=6)
+        out.append(f'{IMGREL}/{name} {w}w')
+    _SS[k]=', '.join(out);return _SS[k]
+def gallery(items):
+    out='<div class="gal rv" data-gal>'
+    for k,alt,cap,sz in items:
+        out+=f'<figure class="{sz}"><button type="button" class="gz" aria-label="View larger: {E(cap)}">'+img(k,alt,sizes='(max-width:759px) 84vw, '+('50vw' if sz=='w' else '25vw'))+f'</button><figcaption>{E(cap)}</figcaption></figure>'
+    return out+'</div>'
+def img(k,alt,eager=False,sizes='100vw'):
+    lz=' fetchpriority="high"' if eager else ' loading="lazy"'
+    return f'<img src="{IMGREL}/{k}.jpg" srcset="{srcset(k)}" sizes="{sizes}" alt="{E(alt)}"{lz} decoding="async">'
+
+# ---------- layout ----------
+NAV=[('stays','Stays',[('outdoors.html','YOLO Outdoors','Glass domes on the river, Jispa'),('social.html','YOLO Social','Social stay, Old Manali'),('homes-hub.html','YOLO Homes','Private homes, Manali and Kasol')]),
+     ('experience.html','Experiences',None),('blog.html','Journal',None),('about.html','About',None),('contact.html','Contact',None)]
+def header(active,book):
+    items=''
+    for h,t,sub in NAV:
+        if sub:items+=f'<div class="dd{" on" if active in ("outdoors","social","homes") else ""}"><button aria-haspopup="true">{t}</button><div class="pop">'+''.join(f'<a href="{u}">{n}<small>{d}</small></a>' for u,n,d in sub)+'</div></div>'
+        else:
+            on=' class="on"' if h.startswith(active) else ''
+            items+=f'<a href="{h}"{on}>{t}</a>'
+    sheet=''.join(f'<a href="{u}">{n}<small>{d}</small></a>' for u,n,d in NAV[0][2])+''.join(f'<a href="{h}">{t}</a>' for h,t,s in NAV[1:])
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"><div class="row"><a href="index.html" aria-label="The YOLO Collective, home">{LOGO}</a><nav aria-label="Main">{items}</nav><a class="btn" href="{book}">Book a stay</a><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="sheet"><i></i>Menu</button></div></header>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="hd">{LOGO}<button class="x" id="closeBtn" aria-label="Close menu">×</button></div><nav>{sheet}</nav><div class="foot"><a class="btn ghost" href="{WA}">WhatsApp</a><a class="btn" href="{book}">Book a stay</a></div></div>'''
+
+def _biglogo():
+    s=re.sub(r'<\?xml.*?\?>|<!--.*?-->','',open(R+'/logo.svg').read(),flags=re.S)
+    s=s.replace('viewBox="0 0 600 300"','viewBox="70 60 480 250" preserveAspectRatio="xMidYMax meet"')
+    s=re.sub(r'<rect[^>]*/>','',s,1)
+    s=s.replace('fill="#74ACDF"','fill="url(#bgs)" class="l"')
+    s=re.sub(r'fill="#[0-9A-Fa-f]{3,6}"','fill="url(#bgf)"',s)
+    s=re.sub(r'\sopacity="[^"]*"','',s)
+    s=s.replace('stroke="#FFFFFF" stroke-width="2"','stroke="rgba(255,255,255,.2)" stroke-width="2"')
+    d='<defs><linearGradient id="bgf" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="300"><stop offset="0" stop-color="rgba(255,255,255,.2)"/><stop offset="1" stop-color="rgba(255,255,255,.04)"/></linearGradient><linearGradient id="bgs" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="300"><stop offset="0" stop-color="rgba(116,172,223,.75)"/><stop offset="1" stop-color="rgba(116,172,223,.22)"/></linearGradient></defs>'
+    s=re.sub(r'<svg ([^>]*)>',lambda m:'<svg class="biglogo" aria-hidden="true" focusable="false" '+m.group(1)+'>'+d,s,1)
+    return s.strip()
+BIGLOGO=_biglogo()
+FOOT=f'''<footer><div class="wrap">
+ <div>{LOGO}<p style="margin-top:18px;max-width:22em">Stays and experiences in Himachal Pradesh.</p><p class="coords">Jispa, Lahaul · 32.64° N, 77.18° E · 3,200 m</p></div>
+ <div class="cols">
+  <div><b>Stays</b><a href="outdoors.html">Outdoors, Jispa</a><a href="social.html">Social, Old Manali</a><a href="homes-hub.html">Homes</a><a href="homes-manali.html">Homes, Manali</a></div>
+  <div><b>Explore</b><a href="experience.html">Experiences</a><a href="experience-stargazing.html">Stargazing</a><a href="jispa.html">Jispa guide</a><a href="blog.html">Journal</a></div>
+  <div><b>Company</b><a href="about.html">About us</a><a href="franchise.html">Franchise</a><a href="work-with-us.html">Work with us</a></div>
+  <div><b>Talk to us</b><a href="tel:+919816152788">+91 98161 52788</a><a href="mailto:hello@theyolocollective.com">hello@theyolocollective.com</a><a href="https://www.instagram.com/theyolocollective">Instagram</a></div>
+ </div>
+ <div class="big" aria-hidden="true">{BIGLOGO}</div>
+</div></footer>'''
+
+ICO=dict(home='<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/>',
+ stays='<path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>',
+ book='<rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ explore='<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+ chat='<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/>')
+def _ic(k):return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+'</svg>'
+STAYS=[('outdoors.html','dusk','YOLO Outdoors','Glass domes · Jispa','₹10,000'),('social.html','social_hero','YOLO Social','Social stay · Old Manali','₹799'),
+ ('homes-manali.html','homes_chairs','YOLO Homes Manali','Orchard rooms · Manali','₹3,500'),('homes.html','kasol','YOLO Homes Kasol','By the river · Kasol','₹2,500')]
+def tabbar(active,book,home='index.html'):
+    t=lambda on:' class="on" aria-current="page"' if on else ''
+    st=active in ('outdoors','social','homes')
+    bar=(f'<nav class="tabbar" aria-label="Quick menu"><a href="{home}"{t(active=="index")}>{_ic("home")}<span>Home</span></a>'
+     f'<button type="button" id="staysBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ssheet"'+(' class="on"' if st else '')+f'>{_ic("stays")}<span>Stays</span></button>'
+     f'<a class="bk2" href="{book}"><i>{_ic("book")}</i><span>Book</span></a>'
+     f'<a href="experience.html"{t(active=="experience")}>{_ic("explore")}<span>Explore</span></a>'
+     f'<a href="{WA}" target="_blank" rel="noopener">{_ic("chat")}<span>Chat</span></a></nav>')
+    sh=('<div class="ssheet" id="ssheet" role="dialog" aria-modal="true" aria-label="Choose a stay" aria-hidden="true"><div class="scrim"></div><div class="panel"><span class="grab" aria-hidden="true"></span><h2>Where would you like to stay?</h2>'
+     +''.join(f'<a class="st" href="{u}"><img src="{IMGREL}/{k}.jpg" srcset="{srcset(k)}" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>{n}</b><small>{d}</small></span><em>from {p}</em></a>' for u,k,n,d,p in STAYS)
+     +f'<div class="row2"><a class="g" href="homes-hub.html">All homes</a><a href="{book}">Book a stay</a></div></div></div>')
+    return bar+sh
+APPHEAD='<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/images/v2/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="YOLO">'
+GA="""<script async src="https://www.googletagmanager.com/gtag/js?id=G-6RE836G3BX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6RE836G3BX');</script>"""
+def oldhead(fn,title,desc):
+    """Keep the live page's SEO: title, description, social tags, canonical, structured data."""
+    s=mainfile(fn)
+    if not s:return f'<title>{E(title)}</title><meta name="description" content="{E(desc)}">'
+    hd=s[:s.find('</head>')] if '</head>' in s else s
+    out=[]
+    m=re.search(r'(?s)<title>.*?</title>',hd);out.append(m.group(0).strip() if m else f'<title>{E(title)}</title>')
+    for m in re.finditer(r'(?s)<meta\s+[^>]*?(?:name|property)="(?:description|og:[^"]+|twitter:[^"]+|keywords|author)"[^>]*>',hd):out.append(re.sub(r'\s+',' ',m.group(0)))
+    for m in re.finditer(r'<link[^>]+rel="(?:canonical|icon|apple-touch-icon)"[^>]*>',hd):out.append(m.group(0))
+    for m in re.finditer(r'(?s)<script type="application/ld\+json">.*?</script>',s):out.append(m.group(0).strip())
+    if not any('name="description"' in x for x in out):out.append(f'<meta name="description" content="{E(desc)}">')
+    if not any('og:image' in x for x in out):out.append('<meta property="og:image" content="https://theyolocollective.com/assets/images/v2/dusk.jpg" />')
+    # 98161 52788 is the primary number; 70185 91758 stays only as a second call button on contact.html
+    out=[x.replace('+91-7018591758','+919816152788') for x in out]
+    return '\n'.join(dict.fromkeys(out))  # old pages repeated some tags (e.g. two canonicals on about/blog)
+def page(fn,title,desc,active,body,book='index.html#book',cls=''):
+    if PROD:
+        body=re.sub(r'(?s)<p class="note">.*?</p>','',body)
+        head=GA+'\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">\n'+oldhead(fn,title,desc)
+        scripts=f'<script src="{TRK}" defer></script><script src="{JS}" defer></script>'
+    else:
+        head=f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>{E(title)}</title><meta name="description" content="{E(desc)}">'
+        scripts=f'<script src="{JS}" defer></script>'
+    h=f'''<!doctype html><html lang="en"><head>{head}
+<link rel="stylesheet" href="{CSS}"><link rel="stylesheet" href="{ACSS}">{APPHEAD if PROD else ""}</head>
+<body class="pre {cls}">{header(active,book)}<main id="main">{body}</main>{FOOT}
+{tabbar(active,book)}
+{scripts}<script src="{AJS}" defer></script></body></html>'''
+    open(f'{O}/{fn}','w').write(h)
+
+# ---------- components ----------
+def hero(k,alt,eyebrow,h1,sub,extra='',short=False,crumb='',wx=None):
+    st=f' style="--wx:{wx[0]};--wy:{wx[1]}"' if wx else ''
+    return f'<section class="ph{" short" if short else ""}"{st} aria-labelledby="h1"><div class="bg" data-par>{img(k,alt,True)}</div><div class="in">{crumb}<p class="eyebrow">{eyebrow}</p><h1 id="h1"><span class="gt">{h1}</span></h1><p class="sub">{sub}</p>{extra}</div></section>'
+def crumb(*p):return '<p class="crumb">'+' / '.join(f'<a href="{u}">{t}</a>' if u else t for t,u in p)+'</p>'
+def facts(*f):return '<div class="facts">'+''.join(f'<div><span>{a}</span><b>{b}</b></div>' for a,b in f)+'</div>'
+def bk(hotel=None):
+    sel='' if hotel else '<label>Where<select><option value="28012">YOLO Outdoors, Jispa</option><option value="28180">YOLO Social, Old Manali</option><option value="homes">YOLO Homes, Manali or Kasol</option></select></label>'
+    w3='' if hotel else ' w3';dh=(' data-hotel="%s"'%hotel) if hotel else ''
+    return f'<form class="bk{w3}" id="book" aria-label="Check availability"{dh}>{sel}<div class="dates"><label>Check in<input type="date" name="ci" required></label><label><span>Check out<em></em></span><input type="date" name="co" required></label></div><a class="btn" href="#" target="_blank" rel="noopener">See rooms and prices</a></form><p class="msg" role="status"></p>'
+def sh(h,lede='',right='',eb=''):
+    e=('<p class="eyebrow">%s</p>'%eb) if eb else '';l=('<p class="lede">%s</p>'%lede) if lede else ''
+    return f'<div class="sh rv"><div>{e}<h2><span class="gt">{h}</span></h2>{l}</div>{right}</div>'
+def rnav(i):return f'<div class="rnav" data-rail="{i}"><button data-d="0" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div>'
+def rooms(i,R,book,label='Check dates'):
+    c=''
+    for n,d,g,u,k,ch in R:
+        chip=('<span class="chip">%s</span>'%ch) if ch else ''
+        c+=f'<article class="room"><div class="im">{img(k,n+" room")}{chip}</div><div class="bd"><h3>{n}</h3><p>{d}</p><div class="meta"><span>{g}</span><span>{u}</span></div><div class="ft"><span style="color:var(--faint);font-size:14px">{ROOMTAG}</span><a class="btn" href="{book}">{label}</a></div></div></article>'
+    return f'<div class="rail" id="{i}">{c}</div>'
+ROOMTAG='Heated'
+
+def days(i,D,c1='var(--warm)',c2='var(--sky)'):
+    return f'<div class="rail" id="{i}">'+''.join(f'<div class="day" style="--h1:{c1};--h2:{c2}"><span class="t num">{t}</span><h4>{h}</h4><p>{p}</p></div>' for t,h,p in D)+'</div>'
+def amen(G):return '<div class="am rv">'+''.join(f'<div><h4>{g}</h4><ul>'+''.join(f'<li>{x}</li>' for x in xs)+'</ul></div>' for g,xs in G)+'</div>'
+def quotes(i,Q):return f'<div class="rail" id="{i}">'+''.join(f'<figure class="q"><span class="s" aria-label="5 stars">★★★★★</span><p>{q}</p></figure>' for q in Q)+'</div>'
+def gh(G):return '<div class="gh rv">'+''.join(f'<div><span>{a}</span><b>{b}</b></div>' for a,b in G)+'</div>'
+def faq(F):return '<div class="faq rv">'+''.join(f'<details><summary>{q}</summary><div class="a">'+''.join(f'<p>{p}</p>' for p in a)+'</div></details>' for q,a in F)+'</div>'
+def cards(C,cls='c3'):return f'<div class="cards {cls} rv">'+''.join(f'<div><span class="k">{k}</span><h3>{h}</h3><p>{p}</p></div>' for k,h,p in C)+'</div>'
+def band(k,alt,h,p,acts):return f'<section class="band" aria-label="{E(h)}"><div class="bg" data-par>{img(k,alt)}</div><div class="wrap" style="padding:0 var(--g)"><div class="rv" style="max-width:640px"><h2><span class="gt">{h}</span></h2><p class="lede">{p}</p><div class="acts">{acts}</div></div></div></section>'
+def cta(h,p,acts,alt=True):return f'<section class="cta"><div class="wrap rv"><h2><span class="gt">{h}</span></h2><p class="lede">{p}</p><div class="acts">{acts}</div>'+('<p class="alt">or call <a href="tel:+919816152788">+91 98161 52788</a>, or email <a href="mailto:hello@theyolocollective.com">hello@theyolocollective.com</a></p>' if alt else '')+'</div></section>'
+def sec(inner,cls='',style=''):
+    st=(' style="%s"'%style) if style else ''
+    return f'<section class="{cls}"{st}><div class="wrap">{inner}</div></section>'
+def btn(t,u,g=False,blank=False):
+    gg=' ghost' if g else '';bl=' target="_blank" rel="noopener"' if blank else ''
+    return f'<a class="btn{gg}" href="{u}"{bl}>{t}</a>'
+def tl(t,u):return f'<a class="tl" href="{u}">{t}</a>'
+QNOTE='<p class="note">These lines are copied from the current site and have no names or source. Swap in real Google or Booking.com reviews before launch.</p>'
+
+import glob
+for f in sorted(glob.glob(S+'/p_*.py')):exec(open(f).read())
+print('built',sorted(os.listdir(O)))

@@ -7,3 +7,8 @@ __pycache__/
 *.pyc
 server.js
 package-lock.json
+
+# local drafts and agent worktrees (never deploy)
+.claude/hero-draft/
+.claude/v2-sample/
+.claude/worktrees/

@@ -1,0 +1,101 @@
+# ---------------- production homepage from the approved hospitality template ----------------
+DOMEFIX='''<style>/* heading in the closing call-to-action: keep the gradient clipped to the letters */
+.cta h2 .gt{-webkit-background-clip:text;background-clip:text}
+/* dome carousel: fit heading, photo and caption inside one screen at any height */
+.hs .pin{padding:76px 0 24px;gap:clamp(16px,3svh,40px)}
+.dc .im{aspect-ratio:auto;height:min(calc(min(72vw,380px)*1.25),max(170px,calc(100svh - 500px)))}
+@media(max-width:999px){.hs .pin{padding:72px 0 calc(80px + env(safe-area-inset-bottom))}.dc .im{height:min(calc(min(72vw,380px)*1.25),max(150px,calc(100svh - 560px - env(safe-area-inset-bottom))))}}
+@media(max-width:999px) and (max-height:760px){.hs .hd2 .lede{display:none}.dc .im{height:max(150px,calc(100svh - 470px - env(safe-area-inset-bottom)))}}
+</style>'''
+if PROD:
+    h=open(S+'/src/hp/t7.html').read()
+    fonts=''.join(f"@font-face{{font-family:{n};font-weight:{w};font-display:swap;src:url({FONTREL}/{n.lower()}-{w}-latin.woff2) format('woff2')}}" for n,w in [('Inter',400),('Inter',500),('Outfit',300),('Outfit',600),('Outfit',800)])
+    imgs={k:f'{IMGREL}/home_{k}.jpg' for k in ['hero','outdoors','social','homes','night']}
+    for k in ['d_couples','d_vista','d_loft','d_family','d_cottage']:srcset(k);imgs[k]=f'{IMGREL}/{k}.webp'
+    srcset('j_loft');imgs['d_loft']=f'{IMGREL}/j_loft.webp'
+    HIMG={'outdoors':'j_autumn'}  # card photo overrides (real photos)
+    for k,v in HIMG.items():imgs[k]=f'{IMGREL}/{v}.jpg'
+    dd=json.load(open(R+'/data/experiences.json'));dd=dd if isinstance(dd,list) else list(dd.values())[0]
+    ex=[[e['title'],e['duration'],e['difficulty'],e['season'],e['link']] for e in dd]
+    lg=LOGO
+    for k,v in dict(fonts=fonts,logo=lg,imgs=json.dumps(imgs),exp=json.dumps(ex,ensure_ascii=False)).items():h=h.replace('{{%s}}'%k,v)
+    a=h.index('<meta charset="utf-8">');b=h.index('<style>')
+    h=h[:a]+GA+'\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">\n'+oldhead('index.html','The YOLO Collective','Stays and experiences in Himachal Pradesh.')+'\n'+h[b:]
+    h=re.sub(r'https://theyolocollective\.com/([a-z-]+\.html)',r'\1',h)
+    # same top bar and phone menu as every other page, so nothing shifts when moving between pages
+    a=h.index('<header class="top"');z=h.index('<main id="main">',a)
+    h=h[:a]+header('index','#book')+'\n\n'+h[z:]
+    css=open(S+'/site.css').read();keep=[];pos=0
+    import re as _re
+    def _want(sel):return _re.search(r'(^|[\s,>])\.(top|dd|sheet|menu|skip)\b',sel)
+    while True:
+        m=_re.compile(r'\s*([^{}]+)\{').match(css,pos)
+        if not m:break
+        sel=m.group(1).strip();depth=1;i=m.end()
+        while depth:
+            depth+={'{':1,'}':-1}.get(css[i],0);i+=1
+        body=css[m.end():i-1]
+        if sel.startswith('@media'):
+            inner=''.join(r.group(0) for r in _re.finditer(r'([^{}]+)\{[^{}]*\}',body) if _want(r.group(1)))
+            if inner:keep.append(sel+'{'+inner+'}')
+        elif _want(sel):keep.append(sel+'{'+body+'}')
+        pos=i
+    shared='.top nav a:after{content:none;transform:none;transition:none}\n'+'\n'.join(keep)+'\n.top nav{color:rgba(255,255,255,.66)}'
+    h=h.replace('</style>','\n/* shared top bar (same as inner pages) */\n'+shared+'\n</style>',1)
+    h=re.sub(r'<div class="mbar" id="mbar">.*?</div>\n?','',h,1)
+    h=re.sub(r"new IntersectionObserver\(\(\[e\]\)=>\$\('#mbar'\).*?observe\(\$\('#book'\)\);\n?",'',h,1)
+    assert 'mbar' not in h.split('<body',1)[1].split('<script',1)[0] and "$('#mbar')" not in h
+    assert '<div class="big" aria-hidden="true">YOLO</div>' in h
+    h=h.replace('<div class="big" aria-hidden="true">YOLO</div>','<div class="big" aria-hidden="true" >'+BIGLOGO+'</div>')
+    h,nq=re.subn(r'<section aria-labelledby="gh"[^>]*>.*?</section>\n*','',h,count=1,flags=re.S)
+    assert nq==1 and 'Sample only' not in h
+    h=h.replace('</head>',f'<link rel="stylesheet" href="{ACSS}">{APPHEAD}'+DOMEFIX+'</head>',1)
+    # log dates guests wanted while the domes are closed (runs after the page's own change handlers)
+    DATESEEN="""<script>(()=>{const seen=new Set();['w','ci','co'].forEach(i=>{const x=document.getElementById(i);x&&x.addEventListener('change',()=>setTimeout(()=>{const m=document.getElementById('msg'),w=document.getElementById('w'),c=document.getElementById('ci').value;if(window.yoloTrack&&m&&w&&w.value==='28012'&&/close/.test(m.textContent)&&!seen.has(c)){seen.add(c);yoloTrack('dates_unavailable',{stay:'Outdoors Jispa',checkin:c,checkout:document.getElementById('co').value})}}))})})()</script>"""
+    assert 'id="msg"' in h and 'id="w"' in h
+    h=h.replace('</body>',tabbar('index','#book','#top')+f'\n<script src="{TRK}" defer></script><script src="{AJS}" defer></script>\n{DATESEEN}\n</body>',1)
+    # real src/srcset in the HTML so the browser starts the hero download before any script runs
+    for k in ['hero','outdoors','social','homes','night']:
+        t=f'<img data-i="{k}"';assert h.count(t)==1,k
+        n=HIMG.get(k,'home_'+k);h=h.replace(t,f'<img src="{IMGREL}/{n}.jpg" srcset="{srcset(n)}" sizes="100vw"'+('' if k=='hero' else ' loading="lazy"')+f' decoding="async" data-i="{k}"')
+    t='<img src="${IMG[d[2]]}"';assert h.count(t)==1;h=h.replace(t,'<img loading="lazy" decoding="async" src="${IMG[d[2]]}"')
+    # ---- WINTERYOLO coupon card above the booking form (display only; the code itself lives in Stayflexi).
+    # Removes itself from 1 Mar 2027 IST before first paint, so it never flashes or shifts the layout.
+    # Wording avoids implying Jispa dome stays during the mid-Jan to end-Feb closure.
+    COUPON_CSS='''<style>
+.wc{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;width:fit-content;max-width:100%;margin-top:26px;padding:8px 8px 8px 16px;background:rgba(10,10,10,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 24px 60px -30px rgba(244,168,94,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font:500 14px/1.3 Inter,sans-serif;color:#fff}
+.wc .k{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--warm-l)}
+.wc .l{color:rgba(255,255,255,.92)}.wc .l2{display:none}
+.wc .s{color:rgba(255,255,255,.62);font-size:12px}
+.wc button{display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:1px dashed rgba(255,215,168,.75);background:rgba(244,168,94,.12);color:#fff;font:600 13px/1 Inter,sans-serif;letter-spacing:.12em;cursor:pointer;transition:background .2s,border-color .2s}
+.wc button:hover{background:rgba(244,168,94,.24);border-color:var(--warm-l)}
+.wc button .c,.wc button .d{grid-area:1/1;text-align:center}.wc button .d{visibility:hidden;letter-spacing:.04em;color:var(--sky-l)}
+.wc button.ok{border-style:solid;border-color:var(--sky);background:rgba(116,172,223,.16)}.wc button.ok .c{visibility:hidden}.wc button.ok .d{visibility:visible}
+.wc button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;grid-area:1/2}
+.wc+.bk{margin-top:14px}
+.pre .wc{opacity:0;transform:translateY(16px)}
+/* quicker entrance: the booking form is usable in under a second instead of ~1.5s */
+.go .hero .sub,.go .bk,.go .proof,.go .eyebrow,.go .hcard,.go .wc{transition-duration:.7s;transition-delay:.15s}.go .wc{transition-property:opacity,transform;transition-timing-function:var(--ease)}
+@media(max-width:999px){.wc{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:10px;margin-top:16px;padding:5px 5px 5px 14px;font-size:14px;white-space:nowrap}.wc .s,.wc .l1,.wc .k{display:none}.wc .l2{display:inline}.wc .l2 b{color:var(--warm-l);font-weight:600}.wc button{min-height:36px;padding:0 10px;font-size:12px;letter-spacing:.08em}.wc+.bk{margin-top:10px}}
+/* phones: size the photo from the screen height so the whole booking form, button included, sits above the tab bar.
+   The text block overlaps the photo by 150px; 479px / 376px = text stack (with / without the subtitle) + tab bar. */
+@media(max-width:899px){.hbg{height:max(220px,calc(100svh - 479px - env(safe-area-inset-bottom)));min-height:0}}
+@media(max-width:899px) and (max-height:899px){.hero .sub{display:none}.hbg{height:max(220px,calc(100svh - 376px - env(safe-area-inset-bottom)))}}
+</style>'''
+    COUPON=('<div class="wc" id="wc"><span class="k">Winter offer</span>'
+     '<span class="l"><span class="l1">10% off when you book direct</span><span class="l2"><b>Winter</b> · 10% off direct</span></span>'
+     '<button type="button" id="wcBtn" aria-label="Copy coupon code WINTERYOLO"><span class="c">WINTERYOLO</span><span class="d" aria-hidden="true">Copied</span>'
+     '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="1"/><path d="M5 15V4a1 1 0 0 1 1-1h11"/></svg></button>'
+     '<span class="s">Enter at checkout · Until 28 Feb 2027</span><span class="sr" id="wcLive" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span></div>'
+     '''<script>(()=>{const c=document.getElementById('wc');if(Date.now()>=Date.parse('2027-03-01T00:00:00+05:30')){c.remove();return}
+const b=document.getElementById('wcBtn'),live=document.getElementById('wcLive'),CODE='WINTERYOLO';let t;
+const done=msg=>{b.classList.add('ok');live.textContent=msg;clearTimeout(t);t=setTimeout(()=>{b.classList.remove('ok');live.textContent=''},1800);if(window.yoloTrack)yoloTrack('coupon_copy',{code:CODE})};
+const select=()=>{const r=document.createRange();r.selectNodeContents(b.querySelector('.c'));const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+ if(ok)done('Code WINTERYOLO copied. Enter it at checkout.');else live.textContent='Code WINTERYOLO selected. Copy it, then enter it at checkout.'};
+b.addEventListener('click',()=>{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(CODE).then(()=>done('Code WINTERYOLO copied. Enter it at checkout.'),select);else select()})})()</script>''')
+    t='<form class="bk" id="book"';assert h.count(t)==1;h=h.replace(t,COUPON+'\n  '+t)
+    h=h.replace('</head>',COUPON_CSS+'</head>',1)
+    # headline reads "Live your adventure" to screen readers and search engines, not "Live youradventure"
+    t='<span>Live your</span></span><span class="ln">';assert h.count(t)==1;h=h.replace(t,'<span>Live your</span></span> <span class="ln">')
+    assert '{{' not in h and 'noindex' not in h
+    open(O+'/index.html','w').write(h)

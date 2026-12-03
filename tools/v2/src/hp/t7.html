@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>YOLO Collective hospitality sample</title>
+<style>
+{{fonts}}
+:root{--sky:#74ACDF;--sky-d:#5A95C4;--sky-l:#A3CAEA;--glow:rgba(116,172,223,.35);--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.4);--glass:rgba(255,255,255,.045);--g:20px;--max:1280px;--ease:cubic-bezier(.16,1,.3,1)}
+@media(min-width:900px){:root{--g:clamp(40px,5vw,80px)}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;background:#000}
+body{font:300 18px/1.6 Outfit,system-ui,sans-serif;color:#fff;background:#000;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+b,strong{font-weight:600}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,76px);line-height:.98;letter-spacing:-.045em}
+h3{font-size:clamp(24px,2.2vw,32px);line-height:1.05;letter-spacing:-.03em}
+:focus-visible{outline:2px solid var(--sky);outline-offset:4px}
+.skip{position:absolute;left:-999px;top:8px}.skip:focus{left:8px;z-index:99;background:#fff;color:#000;padding:10px 14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--max);margin:0 auto}
+section{position:relative;padding:clamp(96px,12vw,170px) var(--g)}
+.lede{font-size:clamp(18px,1.4vw,21px);color:var(--dim);max-width:32em;margin-top:18px}
+.num{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
+.grad{background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* buttons: skyblue with black text, square, with a soft glow */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;background:var(--sky);color:#000;box-shadow:0 0 0 1px var(--sky),0 8px 30px -8px var(--glow);transition:box-shadow .3s,background .2s,transform .2s}
+.btn:hover{background:var(--sky-l);box-shadow:0 0 0 1px var(--sky-l),0 10px 40px -6px rgba(116,172,223,.6)}
+.btn.ghost{background:var(--glass);color:#fff;box-shadow:inset 0 0 0 1px var(--line2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--sky)}
+.btn[aria-disabled=true]{background:#262626;color:#737373;box-shadow:none;pointer-events:none}
+.tl{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:var(--sky);font-weight:400}
+.tl svg{transition:transform .3s var(--ease)}.tl:hover svg{transform:translateX(4px)}
+
+/* header: glass */
+.top{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
+.top.solid{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.top .row{display:flex;align-items:center;gap:32px;height:68px;padding:0 var(--g);max-width:calc(var(--max) + var(--g)*2);margin:0 auto}
+.logo{height:32px;width:auto;display:block;color:#fff}
+.top nav{display:none;gap:30px;margin-left:auto;font-size:15px;font-weight:400;color:var(--dim)}.top nav a{text-decoration:none;transition:color .2s}.top nav a:hover{color:#fff}
+.top .btn{display:none;min-height:40px;padding:0 18px;font-size:14px}
+.menu{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:400}
+.menu i{width:20px;height:1.5px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+@media(min-width:960px){.top nav{display:flex}.top .btn{display:inline-flex}.menu{display:none}}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;flex-direction:column;padding:0 var(--g) 24px;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+.sheet.open{visibility:visible;opacity:1;transition:opacity .3s}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;height:68px}
+.sheet .x{width:48px;height:48px;font-size:32px;font-weight:300;line-height:1;text-align:right}
+.sheet nav{display:flex;flex-direction:column;margin-top:24px}
+.sheet nav a{font:600 34px/1.1 Outfit;letter-spacing:-.035em;text-decoration:none;padding:16px 0;border-bottom:1px solid var(--line)}
+.sheet nav small{display:block;font:300 16px Outfit;letter-spacing:0;color:var(--faint);margin-top:6px}
+.sheet .foot{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* HERO: live star field + wireframe geodesic dome */
+.hero{position:relative;min-height:100svh;padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero:before{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,#000);z-index:1;pointer-events:none}
+.hud{position:absolute;z-index:2;top:92px;left:var(--g);right:var(--g);display:flex;flex-wrap:wrap;gap:8px 28px;font:400 13px/1.4 Inter,sans-serif;color:var(--faint);max-width:var(--max);margin:0 auto}
+.hud span b{display:block;font-weight:500;color:#fff;font-size:14px}
+@media(max-width:600px){.hud .co{display:none}.hud{gap:8px 20px}}
+.hud .live{display:flex;gap:8px;align-items:flex-start}
+.hud .live:before{content:"";width:7px;height:7px;margin-top:5px;background:var(--sky);box-shadow:0 0 12px var(--sky);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero .copy{position:relative;z-index:2;padding:0 var(--g) 40px;max-width:calc(var(--max) + var(--g)*2);margin:0 auto;width:100%}
+.hero h1{font-size:clamp(56px,10vw,150px);line-height:.86;letter-spacing:-.06em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:block}
+.hero .sub{margin-top:22px;font-size:clamp(17px,1.5vw,21px);color:var(--dim);max-width:30em}
+.pre .hero h1 .ln>span{transform:translateY(105%)}.pre .hero .sub,.pre .bk,.pre .proof,.pre .eyebrow,.pre .hcard{opacity:0;transform:translateY(16px)}
+.go .hero h1 .ln>span{transition:transform 1.2s var(--ease)}.go .hero h1 .ln:nth-child(2)>span{transition-delay:.1s}
+.go .hero .sub,.go .bk,.go .proof,.go .eyebrow,.go .hcard{transition:opacity 1s var(--ease) .45s,transform 1s var(--ease) .45s}
+
+/* booking: glass command bar */
+.bk{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr);gap:1px;background:var(--line);box-shadow:0 0 0 1px var(--line2),0 30px 80px -30px rgba(116,172,223,.35);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.bk>*{background:rgba(10,14,20,.72)}
+.bk label{display:grid;gap:2px;padding:12px 16px 10px;font-size:12px;font-weight:400;color:var(--faint);min-width:0;cursor:pointer}
+.bk label:focus-within{background:rgba(116,172,223,.12)}
+.bk select,.bk input{border:0;background:transparent;padding:0;min-height:30px;font:500 16px Inter,sans-serif;color:#fff;width:100%;min-width:0;-webkit-appearance:none;appearance:none;outline:0;color-scheme:dark}
+.bk select option{background:#111;color:#fff}
+.bk .dates{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.bk .dates label{background:rgba(10,14,20,.72)}
+.bk .btn{min-height:58px;box-shadow:none;background:var(--sky);color:#000}.bk .btn:hover{background:var(--sky-l)}.bk .btn[aria-disabled=true]{background:#262626;color:#737373}
+.msg{margin-top:14px;font-size:15px;color:var(--sky-l);font-weight:400}.msg:empty{display:none}
+@media(min-width:900px){.bk{grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;max-width:980px}.bk .btn{padding:0 32px}}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;white-space:nowrap;color:var(--faint);font-size:clamp(18px,2vw,26px);font-weight:300;letter-spacing:-.01em}
+.mq div{display:inline-flex;gap:48px;padding-right:48px;animation:mq 60s linear infinite}
+.mq span:before{content:"";display:inline-block;width:6px;height:6px;background:var(--sky);margin:0 18px .2em 0;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* BENTO with cursor spotlight */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.bento{display:grid;gap:12px;margin-top:56px;grid-template-columns:1fr 1fr}
+.t{position:relative;overflow:hidden;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);min-height:170px;isolation:isolate}
+.t:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(420px circle at var(--x,-500px) var(--y,-500px),rgba(116,172,223,.16),transparent 45%)}
+.t:after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;padding:1px;background:radial-gradient(300px circle at var(--x,-500px) var(--y,-500px),rgba(163,202,234,.9),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.t.ph{grid-column:1/-1;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
+.t.ph>img{position:absolute;inset:0;z-index:-2;transition:transform 1.4s var(--ease)}
+.t.ph:hover>img{transform:scale(1.04)}
+.t.ph:after{}
+.t.ph .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.92))}
+.t.bw>img{filter:grayscale(1) contrast(1.1)}
+.t .in{position:relative;z-index:5;padding:24px}
+.t .tag{display:inline-block;font:500 12px Inter,sans-serif;color:var(--sky-l);margin-bottom:10px}
+.t p{color:var(--dim);font-size:16px;margin-top:8px;max-width:26em}
+.t .acts{display:flex;gap:18px;align-items:center;margin-top:18px;flex-wrap:wrap}.t .acts .btn{min-height:46px;padding:0 18px;font-size:15px}
+.stat .in{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.stat .k{font-size:14px;color:var(--faint)}
+.stat .v{font:600 clamp(34px,3.6vw,52px)/1 Outfit;letter-spacing:-.045em}
+.stat .v small{font:300 16px Outfit;letter-spacing:0;color:var(--faint);margin-left:4px}
+.stat .d{font-size:14px;color:var(--dim)}
+.spark{height:38px;width:100%;display:block}
+.dot{display:inline-block;vertical-align:.3em;width:8px;height:8px;background:var(--sky);box-shadow:0 0 14px var(--sky);margin-right:8px;animation:pulse 2s ease-in-out infinite}
+@media(min-width:900px){
+ .bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(220px,auto)}
+ .t.a{grid-column:1/3;grid-row:1/3;min-height:0}.t.b{grid-column:3;grid-row:1/3;min-height:0}
+ .t.c{grid-column:4;grid-row:1}.t.d{grid-column:4;grid-row:2}
+ .t.e{grid-column:1/3;grid-row:3;min-height:300px}.t.f{grid-column:3;grid-row:3}.t.g{grid-column:4;grid-row:3}
+ .t .in{padding:28px}
+}
+
+/* DOMES: pinned horizontal scroll */
+.hs{padding:0;position:relative}
+.hs .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:44px}
+.hs .hd2{padding:0 var(--g);max-width:calc(var(--max) + var(--g)*2);width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:end;gap:24px}
+.bar2{width:160px;height:2px;background:var(--line);position:relative;flex:none}.bar2 i{position:absolute;inset:0;background:var(--sky);box-shadow:0 0 10px var(--sky);transform-origin:left;transform:scaleX(var(--p,0))}
+.track{display:flex;gap:22px;padding:0 var(--g);will-change:transform;perspective:1400px}
+.dc{flex:0 0 min(72vw,380px);transform-style:preserve-3d;will-change:transform}
+.dc .im{aspect-ratio:4/5;overflow:hidden;box-shadow:0 0 0 1px var(--line2),0 40px 80px -40px rgba(116,172,223,.4)}
+.dc b{display:block;margin-top:16px;font-size:20px;letter-spacing:-.015em}.dc span{color:var(--faint);font-size:15px}
+
+/* NIGHT */
+.night{min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.night .bg{position:absolute;inset:-10% 0;will-change:transform}
+.night .bg img{object-position:50% 80%}
+.night:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 100%,rgba(116,172,223,.18),transparent 60%),linear-gradient(#000,transparent 25%,transparent 55%,#000)}
+.night .wrap{position:relative;z-index:2;width:100%}
+.night h2{max-width:11em}
+
+/* ROUTE: elevation profile */
+.prof{position:relative;margin-top:64px}
+.prof svg{display:block;width:100%;height:auto;overflow:visible}
+.readout{display:flex;gap:40px;align-items:baseline;margin-top:28px;flex-wrap:wrap}
+.readout .v{font:600 clamp(44px,6vw,84px)/1 Outfit;letter-spacing:-.05em}
+.readout .v small{font:300 18px Outfit;color:var(--faint);letter-spacing:0;margin-left:6px}
+.readout .s b{display:block;color:var(--sky);font-size:20px;font-weight:600}.readout .s span{color:var(--dim);font-size:16px}
+
+/* MONTHS */
+.seg{display:flex;gap:2px;overflow-x:auto;margin:44px calc(var(--g)*-1) 0;padding:4px var(--g);scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-width:60px;min-height:46px;padding:0 14px;font-size:15px;font-weight:400;color:var(--dim);background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);transition:color .2s,box-shadow .2s,background .2s}
+.seg button:hover{color:#fff;box-shadow:inset 0 0 0 1px var(--line2)}
+.seg button[aria-pressed=true]{color:#000;background:var(--sky);box-shadow:0 0 24px -4px var(--sky)}
+.cnt{margin-top:26px;color:var(--faint);font-size:15px}
+.xl{list-style:none;padding:0;margin-top:14px;display:grid;gap:1px;background:var(--line);box-shadow:0 0 0 1px var(--line)}
+.xl a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;background:#000;text-decoration:none;transition:background .25s}
+.xl a:hover{background:#0B1118}.xl a:hover b{color:var(--sky-l)}
+.xl b{font-size:18px;font-weight:600;letter-spacing:-.01em;transition:color .2s}.xl span{color:var(--faint);font-size:14px;white-space:nowrap}
+@media(min-width:900px){.xl{grid-template-columns:1fr 1fr}}
+
+/* review placeholder */
+.quote{border:1px dashed rgba(255,255,255,.25);padding:clamp(28px,5vw,60px);margin-top:44px}
+.quote p{font:600 clamp(24px,2.8vw,38px)/1.2 Outfit;letter-spacing:-.03em;color:rgba(255,255,255,.35);max-width:22em}
+.quote small{display:block;margin-top:18px;color:var(--faint);font-size:14px}
+
+/* CTA */
+.cta{text-align:center;overflow:hidden}
+.cta:before{content:"";position:absolute;left:50%;top:55%;width:min(900px,140vw);aspect-ratio:2/1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(116,172,223,.28),transparent);pointer-events:none}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(44px,7vw,108px);line-height:.92}
+.cta .lede{margin:22px auto 0}
+.cta .acts{display:flex;justify-content:center;gap:14px;margin-top:36px;flex-wrap:wrap}
+.cta .alt{margin-top:26px;font-size:15px;color:var(--faint)}.cta .alt a{color:#fff;text-decoration:none}.cta .alt a:hover{color:var(--sky)}
+
+footer{border-top:1px solid var(--line);padding:64px var(--g) calc(110px + env(safe-area-inset-bottom));color:var(--faint);font-size:15px;overflow:hidden}
+footer .wrap{display:grid;gap:36px}
+footer b{color:#fff;display:block;margin-bottom:10px;font-weight:400}footer a{display:block;text-decoration:none;padding:5px 0}footer a:hover{color:#fff}
+footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+footer .big{font:800 clamp(80px,22vw,330px)/.8 Outfit;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);margin-top:24px;user-select:none;white-space:nowrap}
+@media(min-width:900px){footer{padding-bottom:40px}footer .wrap{grid-template-columns:1fr 2fr}footer .cols{grid-template-columns:repeat(3,1fr)}footer .big{grid-column:1/-1}}
+
+.mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:1fr 1.3fr;gap:8px;padding:8px;background:rgba(10,14,20,.7);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 0 0 1px var(--line2);transform:translateY(140%);transition:transform .45s var(--ease)}
+.mbar.on{transform:none}.mbar .btn{min-height:46px}
+@media(min-width:960px){.mbar{display:none}}
+
+
+/* ---- polish ---- */
+.grad{background:none;color:#fff}
+.gt{background:linear-gradient(180deg,#fff 45%,#BCD6EE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gridbg:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 10%,transparent 70%);opacity:.55}
+.gridbg>.wrap{position:relative}
+.top nav a{position:relative}.top nav a:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:1px;background:var(--sky);box-shadow:0 0 8px var(--sky);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.top nav a:hover:after,.top nav a.on:after{transform:scaleX(1)}.top nav a.on{color:#fff}
+.bk label>span{display:flex;justify-content:space-between;gap:8px}.bk label em{font-style:normal;color:var(--sky-l)}
+.t{transition:box-shadow .3s}.t:hover{box-shadow:inset 0 0 0 1px var(--line2)}
+.t .tag{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff}
+.t .tag:before{content:"";width:5px;height:5px;background:var(--sky);box-shadow:0 0 8px var(--sky)}
+.yr{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:16px 0 6px}
+.yr i{height:26px;background:var(--sky);opacity:.85}.yr i.off{background:rgba(255,255,255,.1);opacity:1}.yr i.half{background:linear-gradient(90deg,var(--sky) 50%,rgba(255,255,255,.1) 50%);opacity:1}
+.yr i.now{box-shadow:0 0 0 1px #fff,0 0 14px var(--sky)}
+.yrl{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font:400 10px Inter,sans-serif;color:var(--faint);text-align:center;margin-bottom:10px}
+.rt{display:block;width:100%;height:auto;max-height:40px;margin:12px 0 8px}
+.hd2 .tl{margin-top:10px}
+.seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:58px}
+.seg button i{width:22px;height:2px;background:currentColor;opacity:.55;transform:scaleX(var(--h,0));transform-origin:left}
+.seg button[aria-pressed=true] i{opacity:.8}
+.mag{transition:transform .35s var(--ease),box-shadow .3s,background .2s}
+.quote{position:relative;background:var(--glass)}
+.cta h2 .gt{background:linear-gradient(180deg,#fff 40%,#A3CAEA)}
+footer .big{background:linear-gradient(180deg,rgba(116,172,223,.22),transparent 80%);-webkit-background-clip:text;background-clip:text}
+
+/* ---- hospitality blend ---- */
+:root{--warm:#F4A85E;--warm-l:#FFD7A8}
+.hero{display:block;min-height:100svh;perspective:1200px}
+.hero:before{display:none}
+.hbg{position:absolute;inset:-5% -3%;will-change:transform;z-index:0}
+.hbg img{width:100%;height:100%;object-fit:cover;object-position:62% 58%;transform:scale(1.12);filter:saturate(1.05)}
+.go .hbg img{transform:scale(1);transition:transform 2.6s var(--ease)}
+.hglow{position:absolute;inset:0;z-index:1;pointer-events:none;background:
+ radial-gradient(ellipse 38% 34% at 82% 66%,rgba(244,168,94,.30),transparent 72%),
+ linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 82%,rgba(0,0,0,.9) 100%),
+ linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 40%,rgba(0,0,0,0) 62%)}
+.hero .copy{position:absolute;left:0;right:0;bottom:0;padding-bottom:36px;will-change:transform,opacity}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--warm-l);margin-bottom:18px}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--warm)}
+.hero h1{font-size:clamp(52px,8.4vw,128px);text-shadow:0 10px 60px rgba(0,0,0,.35)}
+.gt{background:linear-gradient(180deg,#fff 50%,#FBE6CF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta h2 .gt{background:linear-gradient(180deg,#fff 40%,#FBE6CF)}
+.hero .sub{color:rgba(255,255,255,.82)}
+.bk{box-shadow:0 0 0 1px var(--line2),0 30px 80px -30px rgba(0,0,0,.8),0 0 120px -40px rgba(244,168,94,.35)}
+.bk>*{background:rgba(12,12,14,.66)}.bk .dates label{background:rgba(12,12,14,.66)}
+@media(min-width:900px){.bk{grid-template-columns:1.25fr 1.6fr auto;max-width:920px}.bk .btn{min-height:auto;padding:0 30px}}
+.proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font:400 14px Inter,sans-serif;color:rgba(255,255,255,.75)}
+.proof .rv{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+.proof .rv i{font-style:normal;color:var(--warm);text-shadow:0 0 12px rgba(244,168,94,.6)}
+.proof .rv b{color:#fff;font-weight:600}.proof small{font-size:13px;color:var(--faint)}
+.proof .pr{white-space:nowrap}.proof .pr b{color:#fff;font-weight:600}
+.tbc{font-style:normal;display:inline-block;padding:0 5px;margin:0 3px;border:1px dashed rgba(255,215,168,.55);line-height:1.25}
+/* the floating card over the domes: depth */
+.hcard{display:none}
+@media(min-width:900px){
+ .hcard{display:grid;gap:4px;position:absolute;z-index:2;right:3.5%;top:31%;width:250px;padding:16px 18px;text-decoration:none;color:#fff;background:rgba(14,12,10,.42);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 30px 60px -20px rgba(0,0,0,.6);will-change:transform;transform-style:preserve-3d}
+ .hcard b{font:600 18px Outfit,sans-serif;letter-spacing:-.01em}.hcard span{font-size:13px;color:rgba(255,255,255,.7)}.hcard em{font-style:normal;font-size:14px;color:var(--warm-l);margin-top:6px}
+ .hcard:after{content:"";position:absolute;left:34px;top:100%;width:1px;height:130px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.1))}
+ .hcard:before{content:"";position:absolute;left:29px;top:calc(100% + 130px);width:11px;height:11px;border-radius:50%;background:var(--warm-l);box-shadow:0 0 0 6px rgba(244,168,94,.25),0 0 24px var(--warm);animation:pulse 2.2s ease-in-out infinite}
+ .hcard:hover{box-shadow:inset 0 0 0 1px var(--warm-l),0 30px 60px -20px rgba(0,0,0,.6)}
+}
+@media(max-width:899px){
+ .hero{min-height:0;padding-top:0}
+ .hbg{position:relative;inset:auto;height:64svh;min-height:420px}
+ .hbg img{object-position:80% 50%}
+ .hglow{background:radial-gradient(ellipse 60% 30% at 78% 52%,rgba(244,168,94,.28),transparent 72%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 44%,rgba(0,0,0,.85) 60%,#000 72%)}
+ .hero .copy{position:relative;margin-top:-150px;padding-bottom:30px}
+ .hs .hd2{flex-direction:column;align-items:flex-start}.hs .hd2 .bar2{width:100%}
+ .proof{gap:8px 16px}.proof small{display:none}
+}
+/* rooms first: warmer cards with price */
+.hs .pin{background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(244,168,94,.07),transparent 70%)}
+.dc .im{box-shadow:0 0 0 1px var(--line2),0 40px 80px -40px rgba(244,168,94,.35)}
+.dc figcaption{display:grid;gap:10px}
+.dc .dp{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:8px}
+.dc .dp em{font-style:normal;font-size:15px;color:var(--warm-l)}.dc .dp .tl{min-height:36px;font-size:15px}
+.t .tag:before,.dot{background:var(--warm);box-shadow:0 0 10px var(--warm)}
+footer .coords{margin-top:10px;font:400 13px Inter,sans-serif;color:var(--faint)}
+@media(prefers-reduced-motion:reduce){.hbg img{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="pre">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+ <div class="row">
+  <a href="#main" aria-label="The YOLO Collective, home">{{logo}}</a>
+  <nav aria-label="Main"><a href="#stays">Stays</a><a href="https://theyolocollective.com/experience.html">Experiences</a><a href="https://theyolocollective.com/blog.html">Journal</a><a href="#talk">Contact</a></nav>
+  <a class="btn" href="#book">Book a stay</a>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="sheet"><i></i>Menu</button>
+ </div>
+</header>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+ <div class="hd">{{logo}}<button class="x" id="closeBtn" aria-label="Close menu">×</button></div>
+ <nav>
+  <a href="#stays" data-close>Stays<small>Domes in Jispa, Social in Old Manali, Homes</small></a>
+  <a href="https://theyolocollective.com/experience.html">Experiences<small>Treks, passes and drives</small></a>
+  <a href="https://theyolocollective.com/blog.html">Journal<small>Guides and stories</small></a>
+  <a href="#talk" data-close>Contact<small>WhatsApp, call or email</small></a>
+ </nav>
+ <div class="foot"><a class="btn ghost" href="https://wa.me/919816152788">WhatsApp</a><a class="btn" href="#book" data-close>Book a stay</a></div>
+</div>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+ <div class="hbg" id="hbg"><img data-i="hero" alt="Glass domes on the bank of the Bhaga River at sunset, Jispa" fetchpriority="high"></div>
+ <div class="hglow" aria-hidden="true"></div>
+ <a class="hcard" id="hcard" href="#hs"><b>Riverside domes</b><span>Heated, on the Bhaga, stargazing included</span><em>From ₹10,000 a night</em></a>
+ <div class="copy">
+  <p class="eyebrow">Boutique stays in Himachal Pradesh</p>
+  <h1 id="h1" class="grad"><span class="ln"><span>Live your</span></span><span class="ln"><span>adventure</span></span></h1>
+  <p class="sub">Heated glass domes on the river in Jispa, a social house in Old Manali, and quiet homes in the valleys.</p>
+  <form class="bk" id="book" aria-label="Check availability">
+   <label>Where<select id="w"><option value="28012">YOLO Outdoors, Jispa</option><option value="28180">YOLO Social, Old Manali</option><option value="homes">YOLO Homes, Manali or Kasol</option></select></label>
+   <div class="dates"><label>Check in<input type="date" id="ci" required></label><label><span>Check out<em id="nn"></em></span><input type="date" id="co" required></label></div>
+   <a class="btn" id="go" href="#" target="_blank" rel="noopener">See rooms and prices</a>
+  </form>
+  <p class="msg" id="msg" role="status"></p>
+  <div class="proof">
+   <span class="rv"><i aria-hidden="true">★</i><b>4.9</b>YOLO Outdoors<small>64 reviews</small></span>
+   <span class="rv"><i aria-hidden="true">★</i><b>4.7</b>YOLO Social<small>312 reviews</small></span>
+   <span class="rv"><i aria-hidden="true">★</i><b>4.9</b>YOLO Homes<small>87 reviews</small></span>
+   <span class="pr">Domes from <b>₹10,000</b> a night</span>
+  </div>
+ </div>
+</section>
+
+<section class="hs" id="hs" aria-labelledby="dh">
+ <div class="pin">
+  <div class="hd2"><div><h2 id="dh" class="grad">Choose your dome</h2><p class="lede">Five ways to stay on the riverbank in Jispa. Every dome is heated, with a private bathroom.</p><a class="tl" href="https://theyolocollective.com/outdoors.html">See rooms and prices<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div><div class="bar2" aria-hidden="true"><i></i></div></div>
+  <div class="track" id="track"></div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mq1"></div><div id="mq2"></div></div>
+
+<section id="stays" aria-labelledby="sh"><div class="wrap">
+ <div class="sh"><div><h2 id="sh" class="grad">Three ways to stay</h2><p class="lede">Riverside domes in Lahaul, a social house in Old Manali and private homes in the valleys.</p></div></div>
+ <div class="bento" id="bento">
+  <article class="t ph a"><img data-i="outdoors" alt="Geodesic domes on the bank of the Bhaga River, Jispa"><div class="shade"></div><div class="in"><span class="tag">Jispa, Lahaul</span><h3>YOLO Outdoors</h3><p>Heated geodesic domes on the bank of the Bhaga. Fall asleep to the river, wake up to the mountains.</p><div class="acts"><a class="btn" href="#book" data-w="28012">Check dates</a><a class="tl" href="https://theyolocollective.com/outdoors.html">Explore<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div></article>
+  <article class="t ph b bw"><img data-i="social" alt="The YOLO Social building in Old Manali"><div class="shade"></div><div class="in"><span class="tag">Old Manali</span><h3>YOLO Social</h3><p>Balcony rooms, a café and space to work.</p><div class="acts"><a class="btn" href="#book" data-w="28180">Check dates</a><a class="tl" href="https://theyolocollective.com/social.html">Explore<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div></article>
+  <div class="t stat c"><div class="in"><span class="k">Altitude at the domes</span><div><div class="v num">3,200<small>m</small></div><svg class="spark" viewBox="0 0 200 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36C40 34 50 20 80 14S120 8 140 9 180 4 200 2" fill="none" stroke="#74ACDF" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="d">Up from 2,050 m in Manali</span></div></div></div>
+  <div class="t stat d"><div class="in"><span class="k">Night sky</span><div><div class="v">Bortle 1–2</div><span class="d">Dark enough to see the Milky Way with your own eyes</span></div></div></div>
+  <article class="t ph e"><img data-i="homes" alt="A guest on a wooden balcony looking over the Manali valley"><div class="shade"></div><div class="in"><span class="tag">Manali and Kasol</span><h3>YOLO Homes</h3><p>Private homes for couples and families who want their own space.</p><div class="acts"><a class="btn" href="#book" data-w="homes">Ask about dates</a><a class="tl" href="https://theyolocollective.com/homes-hub.html">Explore<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div></article>
+  <div class="t stat f"><div class="in"><span class="k">Season</span><div><div class="v" style="font-size:clamp(28px,2.6vw,38px)"><span class="dot" aria-hidden="true"></span>Open now</div><div class="yr" id="yr" aria-hidden="true"></div><div class="yrl" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div><span class="d">The domes close from mid-January to the end of February</span></div></div></div>
+  <div class="t stat g"><div class="in"><span class="k">From Manali</span><div><div class="v num">3–4<small>hours</small></div><svg class="rt" viewBox="0 0 200 34" aria-hidden="true"><path d="M6 17H194" stroke="rgba(255,255,255,.18)" stroke-width="1"/><path d="M70 17H112" stroke="#74ACDF" stroke-width="3"/><circle cx="6" cy="17" r="4" fill="#fff"/><circle cx="91" cy="17" r="4" fill="#74ACDF"/><circle cx="194" cy="17" r="4" fill="#fff"/></svg><span class="d">Through the Atal Tunnel, open all year</span></div></div></div>
+ </div>
+</div></section>
+
+
+<section class="night" aria-labelledby="nh">
+ <div class="bg" id="nbg"><img data-i="night" alt="Stars and the Milky Way above a mountain ridge"></div>
+ <div class="wrap">
+  <h2 id="nh" class="grad">No streetlights between you and the Milky Way</h2>
+  <p class="lede">From May to November, stargazing by the river is part of every dome stay.</p>
+  <a class="tl" style="margin-top:18px" href="https://theyolocollective.com/experience-stargazing.html">About the night sky<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+ </div>
+</section>
+
+<section id="route" aria-labelledby="rh"><div class="wrap">
+ <h2 id="rh" class="grad">Manali to Jispa</h2>
+ <p class="lede">Three to four hours by road, through the Atal Tunnel. Scroll to follow the climb.</p>
+ <div class="prof" aria-hidden="true"><svg viewBox="0 0 1000 260" id="psvg">
+  <defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74ACDF" stop-opacity=".28"/><stop offset="1" stop-color="#74ACDF" stop-opacity="0"/></linearGradient><clipPath id="pc"><rect id="pcr" x="0" y="0" width="0" height="260"/></clipPath></defs>
+  <g stroke="rgba(255,255,255,.08)"><path d="M0 40H1000M0 110H1000M0 180H1000M0 250H1000"/></g>
+  <g font-family="Inter" font-size="12" fill="rgba(255,255,255,.4)"><text x="1000" y="56" text-anchor="end">3,200 m</text><text x="1000" y="244" text-anchor="end">2,000 m</text></g>
+  <path id="pbase" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+  <g clip-path="url(#pc)"><path id="parea" fill="url(#pf)"/><path id="pline" fill="none" stroke="#74ACDF" stroke-width="2.5"/></g>
+  <g id="pmk"></g>
+  <circle id="pdot" r="6" fill="#74ACDF"/><circle id="pring" r="14" fill="none" stroke="#74ACDF" stroke-opacity=".4"/>
+ </svg></div>
+ <div class="readout"><div class="v num" id="ralt">2,050<small>m</small></div><div class="s" aria-live="polite"><b id="rsn">Manali</b><span id="rsd">The last big town. Fuel, cash and coffee.</span></div></div>
+ <p class="vh">Manali is at about 2,050 metres, the Atal Tunnel at about 3,060 metres and Jispa at about 3,200 metres.</p>
+</div></section>
+
+<section aria-labelledby="mh" style="padding-top:0"><div class="wrap">
+ <h2 id="mh" class="grad">What's on when you visit</h2>
+ <p class="lede">Choose a month to see the experiences that run.</p>
+ <div class="seg" id="ms" role="group" aria-label="Month"></div>
+ <p class="cnt" id="cnt" aria-live="polite"></p>
+ <ul class="xl" id="xl"></ul>
+</div></section>
+
+<section aria-labelledby="gh" style="padding-top:0"><div class="wrap">
+ <h2 id="gh" class="grad">From our guests</h2>
+ <div class="quote"><p>A real guest review goes here, in their own words.</p><small>Sample only. Choose a review from Google or Booking.com and we will add the name and rating.</small></div>
+</div></section>
+
+<section class="cta" id="talk" aria-labelledby="th"><div class="wrap">
+ <h2 id="th" class="grad">Plan it with a person</h2>
+ <p class="lede">Questions about the roads, the rooms or a group trip? WhatsApp is the quickest way to reach us.</p>
+ <div class="acts"><a class="btn" href="https://wa.me/919816152788?text=Hi%20YOLO%2C%20I%20have%20a%20question%20about%20a%20stay." target="_blank" rel="noopener">Message us on WhatsApp</a><a class="btn ghost" href="#book">Check dates</a></div>
+ <p class="alt">or call <a href="tel:+919816152788">+91 98161 52788</a>, or email <a href="mailto:hello@theyolocollective.com">hello@theyolocollective.com</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <div>{{logo}}<p style="margin-top:18px;max-width:22em">Stays and experiences in Himachal Pradesh.</p><p class="coords">Jispa, Lahaul · 32.64° N, 77.18° E · 3,200 m</p></div>
+ <div class="cols">
+  <div><b>Stays</b><a href="https://theyolocollective.com/outdoors.html">Outdoors, Jispa</a><a href="https://theyolocollective.com/social.html">Social, Old Manali</a><a href="https://theyolocollective.com/homes-hub.html">Homes</a></div>
+  <div><b>Explore</b><a href="https://theyolocollective.com/experience.html">Experiences</a><a href="https://theyolocollective.com/blog.html">Journal</a><a href="https://theyolocollective.com/about.html">About us</a></div>
+  <div><b>Company</b><a href="https://theyolocollective.com/franchise.html">Franchise</a><a href="https://theyolocollective.com/work-with-us.html">Work with us</a><a href="https://www.instagram.com/theyolocollective">Instagram</a></div>
+ </div>
+ <div class="big" aria-hidden="true">YOLO</div>
+</div></footer>
+<div class="mbar" id="mbar"><a class="btn ghost" href="https://wa.me/919816152788" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="#book">Book a stay</a></div>
+
+<script>
+const IMG={{imgs}};const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('[data-i]').forEach(e=>e.src=IMG[e.dataset.i]);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
+/* entrance */
+if(calm)document.body.classList.remove('pre');else requestAnimationFrame(()=>requestAnimationFrame(()=>{document.body.classList.add('go');document.body.classList.remove('pre');setTimeout(()=>document.body.classList.remove('go'),2200)}));
+/* header + menu */
+const top_=$('#top'),sheet=$('#sheet'),mb=$('#menuBtn');
+const menu=o=>{sheet.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)$('#closeBtn').focus();else mb.focus()};
+mb.onclick=()=>menu(true);$('#closeBtn').onclick=()=>menu(false);$$('[data-close]').forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))menu(false);if(e.key==='Tab'&&sheet.classList.contains('open')){const f=$$('#sheet a,#sheet button'),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+/* ---------- HERO: the photo moves slower than the page, and leans with the cursor or the phone ---------- */
+const hero=$('.hero'),hbg=$('#hbg'),hcard=$('#hcard'),hcopy=$('.hero .copy');let mx=0,my=0,sx=0,sy=0,heroOn=true,hraf=0;
+function hdraw(){hraf=0;sx+=(mx-sx)*.07;sy+=(my-sy)*.07;const vh=innerHeight,s=Math.min(scrollY,vh),k=s/vh;
+ hbg.style.transform=`translate3d(${(-sx*16).toFixed(2)}px,${(s*.35-sy*12).toFixed(2)}px,0) scale(${(1.06+k*.08).toFixed(4)})`;
+ hcard.style.transform=`translate3d(${(sx*26).toFixed(2)}px,${(sy*18+s*.12).toFixed(2)}px,0) rotateY(${(sx*7).toFixed(2)}deg) rotateX(${(-sy*6).toFixed(2)}deg)`;
+ if(innerWidth>=900){hcopy.style.transform=`translate3d(${(sx*6).toFixed(2)}px,${(-s*.08).toFixed(2)}px,0)`;hcopy.style.opacity=Math.max(0,1-k*1.1).toFixed(3)}
+ if(heroOn&&(Math.abs(mx-sx)>.002||Math.abs(my-sy)>.002))hraf=requestAnimationFrame(hdraw)}
+const hkick=()=>{if(!hraf&&heroOn)hraf=requestAnimationFrame(hdraw)};
+if(!calm){
+ if(fine)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;hkick()},{passive:true});
+ else if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function')addEventListener('deviceorientation',e=>{if(e.gamma==null)return;mx=Math.max(-1,Math.min(1,e.gamma/25));my=Math.max(-1,Math.min(1,(e.beta-45)/25));hkick()},{passive:true});
+ new IntersectionObserver(([e])=>{heroOn=e.isIntersecting;hkick()}).observe(hero);
+ addEventListener('scroll',hkick,{passive:true});hkick()}
+
+/* gradient on each line of the big headings */
+$$('.hero h1 .ln>span').forEach(e=>e.classList.add('gt'));$$('h2.grad').forEach(h=>{h.innerHTML=`<span class="gt">${h.innerHTML}</span>`});
+/* nav shows where you are */
+const NAV=$$('.top nav a[href^="#"]');const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)NAV.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});$$('main>section').forEach((x,i)=>{if(!x.id)x.id='sec'+i;spy.observe(x)});
+/* main buttons lean toward the cursor */
+if(fine&&!calm)$$('.hero .bk .btn,.cta .btn,.top .btn').forEach(b=>{b.classList.add('mag');b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*10}px,${((e.clientY-r.top)/r.height-.5)*8}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+/* booking */
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},D=s=>new Date(s+'T00:00');
+const now=new Date();$('#yr').innerHTML=Array.from({length:12},(_,i)=>`<i class="${i===1?'off':i===0?'half':''}${i===now.getMonth()?' now':''}"></i>`).join('');const fri=add(now,((5-now.getDay()+7)%7)||7),w=$('#w'),ci=$('#ci'),co=$('#co'),go=$('#go'),msg=$('#msg');
+ci.min=iso(now);ci.value=iso(fri);co.value=iso(add(fri,2));
+const closed=d=>{const m=d.getMonth(),day=d.getDate();return (m===0&&day>=15)||m===1};/* placeholder dates */
+function update(){co.min=ci.value?iso(add(D(ci.value),1)):'';let err='';
+ if(!ci.value||!co.value)err='Choose your check-in and check-out dates.';
+ else if(ci.value<iso(now))err='Check-in can’t be in the past.';
+ else if(co.value<=ci.value)err='Check-out needs to be after check-in.';
+ else if(w.value==='28012'){for(let d=D(ci.value);d<D(co.value);d=add(d,1))if(closed(d)){err='The Jispa domes are closed from mid-January to the end of February. Try other dates, or YOLO Social in Old Manali.';break}}
+ msg.textContent=err;go.setAttribute('aria-disabled',!!err);{const n=ci.value&&co.value?Math.round((D(co.value)-D(ci.value))/864e5):0;$('#nn').textContent=n>0?`${n} night${n>1?'s':''}`:''}
+ if(w.value==='homes'){go.textContent='Ask on WhatsApp';go.href=`https://wa.me/919816152788?text=${encodeURIComponent(`Hi YOLO, I'd like a YOLO Home from ${ci.value} to ${co.value}. What's available?`)}`}
+ else{go.textContent='See rooms and prices';go.href=`https://bookingengine.stayflexi.com/?hotel_id=${w.value}&checkin=${ci.value}&checkout=${co.value}`}}
+ci.onchange=()=>{if(ci.value&&co.value<=ci.value)co.value=iso(add(D(ci.value),2));update()};co.onchange=update;w.onchange=update;update();
+go.addEventListener('click',e=>{if(go.getAttribute('aria-disabled')==='true')e.preventDefault()});
+$$('[data-w]').forEach(a=>a.addEventListener('click',()=>{w.value=a.dataset.w;update();setTimeout(()=>ci.focus({preventScroll:true}),600)}));
+new IntersectionObserver(([e])=>$('#mbar').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('#book'));
+
+/* marquee of experience names */
+const EX={{exp}};const names=EX.map(e=>e[0].split(' — ')[0]);const mqh=names.map(n=>`<span>${n.replace('&','&amp;')}</span>`).join('');$('#mq1').innerHTML=mqh;$('#mq2').innerHTML=mqh;
+
+/* bento spotlight follows the cursor */
+if(fine&&!calm){const bt=$$('#bento .t');$('#bento').addEventListener('pointermove',e=>{for(const t of bt){const r=t.getBoundingClientRect();t.style.setProperty('--x',e.clientX-r.left+'px');t.style.setProperty('--y',e.clientY-r.top+'px')}});$('#bento').addEventListener('pointerleave',()=>bt.forEach(t=>{t.style.setProperty('--x','-500px');t.style.setProperty('--y','-500px')}))}
+
+/* domes: horizontal track driven by vertical scroll, cards turn in 3D */
+const DM=[['Couples’ Retreat','King bed and a clear ceiling panel over the river.','d_couples'],['Riverside Vista','Floor-to-ceiling glass on the riverbank.','d_vista'],['Dome Loft','Two levels, a sleeping loft and a skylight.','d_loft'],['Family & Friends','Double and single beds with mountain views.','d_family'],['Friends & Family Cottage','Wooden interiors and a private deck.','d_cottage']];
+const track=$('#track'),hs=$('#hs');track.innerHTML=DM.map(d=>`<figure class="dc"><div class="im"><img src="${IMG[d[2]]}" alt="${d[0].replace('&','&amp;')} dome interior"></div><figcaption><div><b>${d[0].replace('&','&amp;')}</b><span>${d[1]}</span></div><div class="dp"><em>Heated · river view</em><a class="tl" href="#book" data-w="28012">Check dates</a></div></figcaption></figure>`).join('');
+const DC=$$('.dc');let span=0;
+function hsSize(){span=Math.max(0,track.scrollWidth-innerWidth);hs.style.height=calc?'auto':`calc(100svh + ${span}px)`}
+const calc=calm;hsSize();addEventListener('resize',()=>{hsSize();kick()});
+if(calm){$('.hs .pin').style.position='static';track.style.overflowX='auto';$('.hs .pin').style.height='auto';$('.hs .pin').style.padding='96px 0'}
+
+/* night parallax, route profile */
+const nbg=$('#nbg'),night=$('.night');
+const AL=[[0,2050],[.12,2250],[.26,2700],[.36,3060],[.46,3070],[.6,3110],[.78,3080],[1,3200]];
+const alt=t=>{for(let i=1;i<AL.length;i++)if(t<=AL[i][0]){const[a,b]=[AL[i-1],AL[i]],k=(t-a[0])/(b[0]-a[0]),e=k*k*(3-2*k);return a[1]+(b[1]-a[1])*e}return 3200};
+const Y=a=>250-(a-2000)/1200*210;let pts='';for(let i=0;i<=200;i++){const t=i/200;pts+=(i?'L':'M')+(t*1000).toFixed(1)+' '+Y(alt(t)).toFixed(1)}
+$('#pbase').setAttribute('d',pts);$('#pline').setAttribute('d',pts);$('#parea').setAttribute('d',pts+'L1000 260L0 260Z');
+const MK=[[0,'Manali','The last big town. Fuel, cash and coffee.'],[.36,'Atal Tunnel','Nine kilometres under the Pir Panjal, into Lahaul.'],[1,'Jispa','The road meets the Bhaga. The domes are on the bank.']];
+$('#pmk').innerHTML=MK.map(m=>`<g transform="translate(${m[0]*1000} ${Y(alt(m[0]))})"><circle r="3.5" fill="#fff"/><text y="-14" text-anchor="${m[0]===0?'start':m[0]===1?'end':'middle'}" font-family="Outfit" font-size="15" fill="#fff">${m[1]}</text></g>`).join('');
+const route=$('#route'),pcr=$('#pcr'),pdot=$('#pdot'),pring=$('#pring');let lastK=-1;
+
+let raf=0;const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+function frame(){raf=0;const vh=innerHeight,y=scrollY;top_.classList.toggle('solid',y>40);
+ if(!calm){
+  let r=hs.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=Math.max(0,Math.min(1,-r.top/(r.height-vh||1)));track.style.transform=`translate3d(${(-p*span).toFixed(1)}px,0,0)`;hs.style.setProperty('--p',p.toFixed(3));$('.bar2').style.setProperty('--p',p.toFixed(3));
+   for(const c of DC){const b=c.getBoundingClientRect(),o=(b.left+b.width/2-innerWidth/2)/innerWidth;c.style.transform=`rotateY(${(-o*28).toFixed(2)}deg) translateZ(${(-Math.abs(o)*120).toFixed(1)}px)`}}
+  r=night.getBoundingClientRect();if(r.bottom>0&&r.top<vh)nbg.style.transform=`translate3d(0,${((r.top+r.height/2-vh/2)*-.12).toFixed(1)}px,0) scale(1.05)`;
+ }
+ const r2=route.getBoundingClientRect(),p2=calm?1:Math.max(0,Math.min(1,(vh*.75-r2.top)/(r2.height*.9)));
+ pcr.setAttribute('width',(p2*1000).toFixed(1));const a=alt(p2),px=p2*1000,py=Y(a);pdot.setAttribute('cx',px);pdot.setAttribute('cy',py);pring.setAttribute('cx',px);pring.setAttribute('cy',py);
+ $('#ralt').firstChild.nodeValue=(Math.round(a/10)*10).toLocaleString('en-IN');let k=0;MK.forEach((m,i)=>{if(p2>=m[0]-.05)k=i});if(k!==lastK){lastK=k;$('#rsn').textContent=MK[k][1];$('#rsd').textContent=MK[k][2]}}
+addEventListener('scroll',kick,{passive:true});kick();
+
+/* months */
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],full=k=>new Date(2026,k,1).toLocaleString('en',{month:'long'});
+const runs=(s,m)=>/year/i.test(s)||s.split('&').some(p=>{const[a,b]=p.split('–').map(x=>M.indexOf(x.trim()));return a<=b?m>=a&&m<=b:m>=a||m<=b});
+const CN=M.map((_,i)=>EX.filter(e=>runs(e[3],i)).length),CX=Math.max(...CN);$('#ms').innerHTML=M.map((m,i)=>`<button aria-pressed="false" aria-label="${full(i)}, ${CN[i]} experiences">${m}<i style="--h:${(CN[i]/CX).toFixed(2)}"></i></button>`).join('');const MB=$$('#ms button');
+function month(k){MB.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const l=EX.filter(e=>runs(e[3],k));
+ $('#cnt').textContent=`${l.length} ${l.length===1?'experience runs':'experiences run'} in ${full(k)}.`;
+ $('#xl').innerHTML=l.map(e=>`<li><a href="https://theyolocollective.com/${e[4]}"><b>${e[0].split(' — ')[0].replace('&','&amp;')}</b><span>${e[1]}</span></a></li>`).join('')}
+MB.forEach((b,i)=>b.onclick=()=>month(i));month(now.getMonth());$('#ms').scrollLeft=MB[now.getMonth()].offsetLeft-60;
+</script>
+</body></html>

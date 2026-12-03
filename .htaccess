@@ -5,6 +5,19 @@ RewriteRule ^(.*)$ https://theyolocollective.com/$1 [R=301,L]
 
 # Hide development files that are deployed alongside the site
 RedirectMatch 404 ^/\.(claude|vscode)(/|$)
-<FilesMatch "(\.(py|md|sh)|^package(-lock)?\.json|^\.gitignore|^\.prettierrc|^\.vercelignore)$">
+RedirectMatch 404 ^/(admin|api|dist|node_modules|tools)(/|$)
+RedirectMatch 404 ^/(logos?[_a-z0-9]*|logo_[a-z0-9_]+|capture_hd_logos[a-z0-9_]*|ad_boards_[a-z0-9_]+|sign_boards_[a-z0-9_]+|brand_guidelines|whatsapp_png|temp_check_images)\.html$
+RedirectMatch 404 ^/(config|server|skill-matcher|generate_dark_logos)\.js$
+RedirectMatch 404 \.(docx|zip|HEIC|heic|MOV|mov)$
+<FilesMatch "(\.(py|md|sh|mjs)|^package(-lock)?\.json|^vercel\.json|^\.gitignore|^\.prettierrc|^\.vercelignore)$">
     Require all denied
 </FilesMatch>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
