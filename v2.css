@@ -350,3 +350,5 @@ footer .big{font:800 clamp(80px,22vw,330px)/.8 Outfit;letter-spacing:-.07em;colo
 .lb button{position:absolute;width:52px;height:52px;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .lb .lx{top:calc(12px + env(safe-area-inset-top));right:12px}.lb .lp{left:12px;top:50%;transform:translateY(-50%)}.lb .ln2{right:12px;top:50%;transform:translateY(-50%)}
 @media(max-width:759px){.lb .lp,.lb .ln2{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:none}}
+.reels .reel{width:min(82vw,340px)}.reels .instagram-media{min-width:0!important;width:100%!important;max-width:none!important;margin:0!important;border-radius:14px!important}
+.reels blockquote.instagram-media{display:flex;align-items:flex-end;min-height:420px;padding:22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line2);border-radius:14px}

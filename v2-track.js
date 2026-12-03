@@ -1,7 +1,7 @@
 /* GA4 conversion tracking for the new design. Same event names and parameters as the old script.js:
    booking_click, whatsapp_click, phone_click, social_click, plus form events through window.yoloTrack.
    Booking and WhatsApp clicks from a date bar also carry stay, checkin, checkout, nights and lead_days.
-   Engagement events: menu_open, stay_picker_open, filter_use (blog_story_open and dates_unavailable come from v2.js). */
+   Engagement events: menu_open, stay_picker_open, filter_use, faq_open, map_click (Google Maps / reviews links), reels_view (Instagram rail scrolled into view) (blog_story_open and dates_unavailable come from v2.js). */
 (function () {
     const PAGE_PROPERTY = {
         'outdoors': 'Outdoors Jispa', 'jispamenu': 'Outdoors Jispa', 'social': 'Social Manali', 'homes': 'Homes Kasol',
@@ -74,11 +74,20 @@
         if (href.includes('stayflexi.com')) eventName = 'booking_click';
         else if (href.includes('wa.me') || href.includes('api.whatsapp.com')) eventName = 'whatsapp_click';
         else if (href.startsWith('tel:')) eventName = 'phone_click';
+        else if (/maps\.google\.|google\.[a-z.]+\/maps/.test(href)) eventName = 'map_click';
         else { const s = href.match(/(instagram|youtube|facebook)\.com/); if (s) { eventName = 'social_click'; extra.network = s[1]; } }
         if (!eventName) return;
         if (eventName === 'booking_click' || (eventName === 'whatsapp_click' && el.closest('form'))) extra = stayParams(el, href);
         const text = (el.textContent || '').trim().replace(/\s+/g, ' ') || el.getAttribute('aria-label') || '';
-        track(eventName, Object.assign({ link_url: href.split('?')[0], link_text: text.slice(0, 60), cta_location: ctaLocation(el) }, extra));
+        track(eventName, Object.assign({ link_url: eventName === 'map_click' ? href : href.split('?')[0], link_text: text.slice(0, 60), cta_location: ctaLocation(el) }, extra));
+    }, true);
+
+    // FAQ answers opened: shows whether the questions written for search actually get read (link_text = the question)
+    // (a click on a closed <summary>, not the toggle event, which also fires for items that start open)
+    document.addEventListener('click', function (e) {
+        const q = e.target.closest && e.target.closest('.faq summary');
+        if (!q || !q.parentElement || q.parentElement.open) return;
+        track('faq_open', { link_text: Array.from(q.childNodes, (n) => n.textContent).join(' ').trim().replace(/\s+/g, ' ').slice(0, 100) });
     }, true);
 
     document.addEventListener('change', function (e) {
