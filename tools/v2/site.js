@@ -10,6 +10,8 @@ const menu=o=>{sheet.classList.toggle('open',o);mb.setAttribute('aria-expanded',
 mb.addEventListener('click',()=>menu(true));$('#closeBtn').addEventListener('click',()=>menu(false));
 $$('#sheet a').forEach(a=>a.addEventListener('click',()=>{if(sheet.classList.contains('open'))menu(false)}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))menu(false)});
+/* the menu sheet is mobile only: widening the window closes it and unlocks scrolling */
+{const wide=matchMedia('(min-width:1000px)');wide.addEventListener&&wide.addEventListener('change',()=>{if(wide.matches&&sheet.classList.contains('open'))menu(false)})}
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -59,6 +61,7 @@ $$('[data-filter]').forEach(bar=>{const list=$('#'+bar.dataset.filter),items=[..
 
 /* forms: contact and job applications go to the same Notion endpoint as before */
 $$('form.form').forEach(cf=>cf.addEventListener('submit',async e=>{e.preventDefault();const m=cf.querySelector('.msg'),ep=cf.dataset.endpoint,b=cf.querySelector('button[type=submit]');
+ if(b.getAttribute('aria-disabled')==='true')return;
  if(!ep){m.textContent='Sample only: nothing was sent.';return}
  const d=Object.fromEntries(new FormData(cf));b.setAttribute('aria-disabled','true');m.textContent='Sending…';
  try{const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:(d.name||'').trim(),phone:(d.phone||'').trim(),message:(d.message||'').trim(),website:d.website||''})});if(!r.ok)throw new Error('Server error');

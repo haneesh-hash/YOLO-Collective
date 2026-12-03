@@ -437,6 +437,7 @@ function update(){co.min=ci.value?iso(add(D(ci.value),1)):'';let err='';
  if(!ci.value||!co.value)err='Choose your check-in and check-out dates.';
  else if(ci.value<iso(now))err='Check-in can’t be in the past.';
  else if(co.value<=ci.value)err='Check-out needs to be after check-in.';
+ else if((D(co.value)-D(ci.value))/864e5>30)err='For stays longer than 30 nights, message us on WhatsApp.';
  else if(w.value==='28012'){for(let d=D(ci.value);d<D(co.value);d=add(d,1))if(closed(d)){err='The Jispa domes are closed from mid-January to the end of February. Try other dates, or YOLO Social in Old Manali.';break}}
  msg.textContent=err;go.setAttribute('aria-disabled',!!err);{const n=ci.value&&co.value?Math.round((D(co.value)-D(ci.value))/864e5):0;$('#nn').textContent=n>0?`${n} night${n>1?'s':''}`:''}
  if(w.value==='homes'){go.textContent='Ask on WhatsApp';go.href=`https://wa.me/919816152788?text=${encodeURIComponent(`Hi YOLO, I'd like a YOLO Home from ${ci.value} to ${co.value}. What's available?`)}`}
@@ -488,7 +489,7 @@ const runs=(s,m)=>/year/i.test(s)||s.split('&').some(p=>{const[a,b]=p.split('–
 const CN=M.map((_,i)=>EX.filter(e=>runs(e[3],i)).length),CX=Math.max(...CN);$('#ms').innerHTML=M.map((m,i)=>`<button aria-pressed="false" aria-label="${full(i)}, ${CN[i]} experiences">${m}<i style="--h:${(CN[i]/CX).toFixed(2)}"></i></button>`).join('');const MB=$$('#ms button');
 function month(k){MB.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const l=EX.filter(e=>runs(e[3],k));
  $('#cnt').textContent=`${l.length} ${l.length===1?'experience runs':'experiences run'} in ${full(k)}.`;
- $('#xl').innerHTML=l.map(e=>`<li><a href="https://theyolocollective.com/${e[4]}"><b>${e[0].split(' — ')[0].replace('&','&amp;')}</b><span>${e[1]}</span></a></li>`).join('')}
+ $('#xl').innerHTML=l.map(e=>`<li><a href="${e[4]}"><b>${e[0].split(' — ')[0].replace('&','&amp;')}</b><span>${e[1]}</span></a></li>`).join('')}
 MB.forEach((b,i)=>b.onclick=()=>month(i));month(now.getMonth());$('#ms').scrollLeft=MB[now.getMonth()].offsetLeft-60;
 </script>
 </body></html>

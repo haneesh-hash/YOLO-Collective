@@ -1,7 +1,7 @@
 import os,re,json,shutil,html
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(S));A=R+'/assets/images'
-PROD=os.environ.get('PROD')=='1';VER='1'
+PROD=os.environ.get('PROD')=='1';VER='2'
 if PROD:O=os.environ.get('OUT',R);IMGREL='assets/images/v2';FONTREL='assets/fonts';CSS='v2.css?v='+VER;JS='v2.js?v='+VER;TRK='v2-track.js?v='+VER;ACSS='v2-app.css?v='+VER;AJS='v2-app.js?v='+VER
 else:O=R+'/.claude/v2-sample/site';IMGREL='img';FONTREL='fonts';CSS='site.css';JS='site.js';TRK='';ACSS='app.css';AJS='app.js'
 os.makedirs(O+'/'+IMGREL,exist_ok=True)
@@ -111,10 +111,12 @@ STAYS=[('outdoors.html','dusk','YOLO Outdoors','Glass domes · Jispa','₹10,000
 def tabbar(active,book,home='index.html'):
     t=lambda on:' class="on" aria-current="page"' if on else ''
     st=active in ('outdoors','social','homes')
+    ex=active in ('experience','jispa','kasol','manali','blog')  # guides and the journal live under Explore
+    exa=t(True) if active=='experience' else (' class="on"' if ex else '')  # aria-current only on the Experiences page itself
     bar=(f'<nav class="tabbar" aria-label="Quick menu"><a href="{home}"{t(active=="index")}>{_ic("home")}<span>Home</span></a>'
      f'<button type="button" id="staysBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ssheet"'+(' class="on"' if st else '')+f'>{_ic("stays")}<span>Stays</span></button>'
      f'<a class="bk2" href="{book}"><i>{_ic("book")}</i><span>Book</span></a>'
-     f'<a href="experience.html"{t(active=="experience")}>{_ic("explore")}<span>Explore</span></a>'
+     f'<a href="experience.html"{exa}>{_ic("explore")}<span>Explore</span></a>'
      f'<a href="{WA}" target="_blank" rel="noopener">{_ic("chat")}<span>Chat</span></a></nav>')
     sh=('<div class="ssheet" id="ssheet" role="dialog" aria-modal="true" aria-label="Choose a stay" aria-hidden="true"><div class="scrim"></div><div class="panel"><span class="grab" aria-hidden="true"></span><h2>Where would you like to stay?</h2>'
      +''.join(f'<a class="st" href="{u}"><img src="{IMGREL}/{k}.jpg" srcset="{srcset(k)}" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>{n}</b><small>{d}</small></span><em>from {p}</em></a>' for u,k,n,d,p in STAYS)
@@ -147,7 +149,7 @@ def page(fn,title,desc,active,body,book='index.html#book',cls=''):
         head=f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>{E(title)}</title><meta name="description" content="{E(desc)}">'
         scripts=f'<script src="{JS}" defer></script>'
     h=f'''<!doctype html><html lang="en"><head>{head}
-<link rel="stylesheet" href="{CSS}"><link rel="stylesheet" href="{ACSS}">{APPHEAD if PROD else ""}</head>
+<link rel="stylesheet" href="{CSS}"><link rel="stylesheet" href="{ACSS}">{APPHEAD if PROD else ""}<noscript><style>.rv,.pre .ph .in>*{{opacity:1!important;transform:none!important}}</style></noscript></head>
 <body class="pre {cls}">{header(active,book)}<main id="main">{body}</main>{FOOT}
 {tabbar(active,book)}
 {scripts}<script src="{AJS}" defer></script></body></html>'''

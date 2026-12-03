@@ -6,6 +6,8 @@ DOMEFIX='''<style>/* heading in the closing call-to-action: keep the gradient cl
 .dc .im{aspect-ratio:auto;height:min(calc(min(72vw,380px)*1.25),max(170px,calc(100svh - 500px)))}
 @media(max-width:999px){.hs .pin{padding:72px 0 calc(80px + env(safe-area-inset-bottom))}.dc .im{height:min(calc(min(72vw,380px)*1.25),max(150px,calc(100svh - 560px - env(safe-area-inset-bottom))))}}
 @media(max-width:999px) and (max-height:760px){.hs .hd2 .lede{display:none}.dc .im{height:max(150px,calc(100svh - 470px - env(safe-area-inset-bottom)))}}
+/* phone on its side: photo beside the caption so the whole card fits the short screen */
+@media(max-width:999px) and (max-height:500px){.hs .pin{padding:58px 0 calc(54px + env(safe-area-inset-bottom));gap:12px}.hs .hd2 .tl{display:none}.hs h2{font-size:28px}.dc{flex-basis:min(62vw,460px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end}.dc .im{height:calc(100svh - 190px - env(safe-area-inset-bottom));width:auto;aspect-ratio:4/5}.dc b{margin-top:0}}
 </style>'''
 if PROD:
     h=open(S+'/src/hp/t7.html').read()
@@ -49,7 +51,7 @@ if PROD:
     h=h.replace('<div class="big" aria-hidden="true">YOLO</div>','<div class="big" aria-hidden="true" >'+BIGLOGO+'</div>')
     h,nq=re.subn(r'<section aria-labelledby="gh"[^>]*>.*?</section>\n*','',h,count=1,flags=re.S)
     assert nq==1 and 'Sample only' not in h
-    h=h.replace('</head>',f'<link rel="stylesheet" href="{ACSS}">{APPHEAD}'+DOMEFIX+'</head>',1)
+    h=h.replace('</head>',f'<link rel="stylesheet" href="{ACSS}">{APPHEAD}'+DOMEFIX+'<noscript><style>.pre .hero .sub,.pre .bk,.pre .wc,.pre .proof,.pre .eyebrow,.pre .hcard,.pre .hero h1 .ln>span,.rv{opacity:1!important;transform:none!important}</style></noscript></head>',1)
     # log dates guests wanted while the domes are closed (runs after the page's own change handlers)
     DATESEEN="""<script>(()=>{const seen=new Set();['w','ci','co'].forEach(i=>{const x=document.getElementById(i);x&&x.addEventListener('change',()=>setTimeout(()=>{const m=document.getElementById('msg'),w=document.getElementById('w'),c=document.getElementById('ci').value;if(window.yoloTrack&&m&&w&&w.value==='28012'&&/close/.test(m.textContent)&&!seen.has(c)){seen.add(c);yoloTrack('dates_unavailable',{stay:'Outdoors Jispa',checkin:c,checkout:document.getElementById('co').value})}}))})})()</script>"""
     assert 'id="msg"' in h and 'id="w"' in h
