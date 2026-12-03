@@ -9,6 +9,14 @@
   function open(){if(!sheet)return;last=document.activeElement;sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');btn&&btn.setAttribute('aria-expanded','true');lock();var f=sheet.querySelector('a');f&&f.focus({preventScroll:true})}
   function close(){if(!sheet||!sheet.classList.contains('open'))return;sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');btn&&btn.setAttribute('aria-expanded','false');unlock();if(panel)panel.style.transform='';last&&last.focus&&last.focus({preventScroll:true})}
   if(btn)btn.addEventListener('click',open);
+  /* Back from a stay page restores this page from the back/forward cache with the sheet still open and the page locked */
+  addEventListener('pageshow',function(e){if(e.persisted)close()});
+  if(sheet)sheet.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!/^#/.test(a.getAttribute('href')))close()});
+  /* hide the tab bar while the on-screen keyboard is up, so it does not ride up and cover the field being typed in */
+  var kbT=/^(text|email|tel|number|search|url|password|date|datetime-local|month|time|week)$/;
+  function isField(el){return el&&(el.tagName==='TEXTAREA'||el.tagName==='SELECT'||el.isContentEditable||(el.tagName==='INPUT'&&kbT.test(el.type||'text')))}
+  document.addEventListener('focusin',function(e){if(mq.matches&&isField(e.target))document.documentElement.classList.add('kb')});
+  document.addEventListener('focusout',function(){setTimeout(function(){if(!isField(document.activeElement))document.documentElement.classList.remove('kb')},120)});
   /* widening past the mobile layout hides the sheet, so close it and unlock scrolling */
   mq.addEventListener&&mq.addEventListener('change',function(){if(!mq.matches)close()});
   if(sheet){
