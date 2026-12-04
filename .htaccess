@@ -2,6 +2,8 @@
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.theyolocollective\.com$ [NC]
 RewriteRule ^(.*)$ https://theyolocollective.com/$1 [R=301,L]
+# YOLO Homes Kasol is off the site for now (Dec 2026): its page goes to Homes Manali. 302 (temporary) so Google keeps the old URL for when it reopens.
+RewriteRule ^homes\.html$ https://theyolocollective.com/homes-manali.html [R=302,L]
 
 # Hide development files that are deployed alongside the site
 RedirectMatch 404 ^/\.(claude|vscode)(/|$)

@@ -21,18 +21,21 @@ b+=sec(sh('Guest voices','',rnav('qk'))+quotes('qk',Q_K),cls='tight')
 b+=sec(sh('Getting here','In the heart of the Parvati Valley.')+gh([("From Delhi","About 12 hours"),("From Chandigarh","About 7 hours"),("Airport","Bhuntar, 30 km"),("Altitude","1,640 m"),("Kasol village","5 min walk")]),cls='tight')
 b+=sec(sh('Questions')+faq(FAQ_K),cls='tight')
 b+=cta('Your valley room is waiting','Send us your dates on WhatsApp and we will confirm within the day.',btn('Ask about dates',WA+'?text=Hi%20YOLO%2C%20I%27d%20like%20to%20stay%20at%20YOLO%20Homes%20Kasol.',False,True)+btn('All homes','homes-hub.html',True))
-page('homes.html','YOLO Homes Kasol','A quiet home by the Parvati River in Kasol. From ₹2,500 a night.','homes',b,'#book','homes')
+# YOLO Homes Kasol is off the site for now (Dec 2026): the page is not built and .htaccess sends homes.html to homes-manali.html.
+# To bring it back, uncomment this line, remove that redirect and add homes.html back to sitemap.xml.
+# page('homes.html','YOLO Homes Kasol','A quiet home by the Parvati River in Kasol. From ₹2,500 a night.','homes',b,'#book','homes')
 
 # ---------------- destination guides: Manali and Kasol ----------------
 def guide(fn,k,alt,name,sub,F,intro_h,intro_big,intro_p,intro_img,stays,special,reach,when,todo,cta_h,book):
     b=hero(k,alt,'Destination guide',name,sub,facts(*F),crumb=crumb(('Home','index.html'),(name,None)))
     b+=sec('<div class="split"><div class="rv"><p class="eyebrow">Welcome</p><h2><span class="gt">'+intro_h+'</span></h2><p class="big" style="margin-top:22px">'+intro_big+'</p><p>'+intro_p+'</p></div><div class="im rv">'+img(intro_img[0],intro_img[1])+'</div></div>')
-    b+=sec(sh('Where to stay')+'<div class="lc rv" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">'+''.join(f'<a href="{u}"><div class="im">{img(ik,n)}<span class="chip">{c}</span></div><div class="bd"><h3>{n}</h3><p>{d}</p><span class="go2">See the stay →</span></div></a>' for n,c,d,u,ik in stays)+'</div>',cls='tight')
+    if stays:b+=sec(sh('Where to stay')+'<div class="lc rv" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">'+''.join(f'<a href="{u}"><div class="im">{img(ik,n)}<span class="chip">{c}</span></div><div class="bd"><h3>{n}</h3><p>{d}</p><span class="go2">See the stay →</span></div></a>' for n,c,d,u,ik in stays)+'</div>',cls='tight')
     b+=sec(sh('What makes it special')+cards(special),cls='tight')
     b+=sec(sh('Getting there')+cards(reach),cls='tight')
     b+=sec(sh('When to go')+cards(when),cls='tight')
     b+=sec(sh('Things to do nearby','We can arrange transport and a local guide for any of these.')+cards(todo)+'<div class="acts">'+tl('See all experiences','experience.html')+'</div>',cls='tight')
-    b+=cta(cta_h,'Stay with us and let the people who live here plan the rest.',btn('Book a stay',book)+btn('Ask on WhatsApp',WA,True,True))
+    b+=cta(cta_h,'Stay with us and let the people who live here plan the rest.',btn('Book a stay',book)+btn('Ask on WhatsApp',WA,True,True)) if stays else \
+       cta(cta_h,'Ask us on WhatsApp and we will help you plan the Parvati Valley, or stay with us in Manali on the way.',btn('Ask on WhatsApp',WA,False,True)+btn('YOLO stays in Manali','homes-hub.html',True))
     page(fn,name,sub,fn[:-5],b,book)
 guide('manali.html','hadimba','Hadimba Temple among deodar trees in Manali','Manali','Where the road north begins: Old Manali’s cafés, the Beas River and the gateway to Lahaul.',
  [('Altitude','2,050 m'),('Airport','Bhuntar, 50 km'),('Best time','All year'),('Temperature','−7°C to 30°C')],
@@ -46,9 +49,9 @@ guide('manali.html','hadimba','Hadimba Temple among deodar trees in Manali','Man
 guide('kasol.html','kasol_river','The Parvati River in cedar forest near Kasol','Kasol','Cedar forests, the Parvati River and the trails of the Parvati Valley.',
  [('Altitude','1,580 m'),('Airport','Bhuntar, 30 km'),('Best time','All year'),('Temperature','5°C to 28°C')],
  'Welcome to Kasol','A small village on the Parvati River that became a meeting point for travellers from everywhere.','Trekkers, remote workers and people looking for quiet come for the cedar forests, the riverside cafés and the trails to Kheerganga, Tosh and Malana.',('kasol','A balcony over the Parvati Valley'),
- [('YOLO Homes Kasol','Parvati Valley','A quiet home by the river, five minutes from the village.','homes.html','kasol'),('YOLO Homes Manali','Apple orchards','Warm rooms in the orchards above Old Manali.','homes-manali.html','homes_chairs')],
+ [],  # no YOLO stay in Kasol while Homes Kasol is closed
  [('Culture','A meeting of cultures','Hebrew signs, Israeli cafés serving shakshuka next to dal makhani, and a cosmopolitan village feel.'),('Valley','The Parvati Valley','Home to old villages like Malana, Tosh and Kheerganga, each with its own story.'),('Nature','Cedar and river','Tall deodar forest and the milky-blue Parvati running right through the village.')],
  [('By air','Bhuntar airport','Only 30 km away, about an hour by taxi.'),('By bus','Overnight from Delhi','Buses run from Delhi (about 13 hours) and Chandigarh (about 10 hours) to Bhuntar or Kasol.'),('By road','Self drive','Via Chandigarh and Mandi to Bhuntar, then 30 km up the narrow Parvati Valley road.')],
  [('Spring','March to May','Rhododendrons, blossom and 10–25°C. The best window for Kheerganga and Rasol.'),('Monsoon','June to September','Very green and very quiet, with some treks closed after heavy rain.'),('Autumn and winter','October to February','Clear autumn skies, then snow from December. Cafés light their fires.')],
  [('Trek','Kheerganga','A 12 km trek through forest to hot springs at 2,960 m.'),('Village','Chalal','A 30-minute riverside walk to a small village of hillside cafés.'),('Heritage','Malana','One of the oldest democracies in the world, with its own laws. Look, but don’t touch.'),('Trek','Rasol','A steep 3-hour climb to a hilltop village with huge valley views.'),('Spiritual','Manikaran Sahib','A Sikh and Hindu pilgrimage site with hot springs, 5 km away.'),('Village','Tosh','At 2,400 m at the end of the road, with snow peaks all around.')],
- 'Slow down in the Parvati Valley','homes.html#book')
+ 'Slow down in the Parvati Valley','index.html#book')

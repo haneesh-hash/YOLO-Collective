@@ -64,7 +64,7 @@ def img(k,alt,eager=False,sizes='100vw'):
     return f'<img src="{IMGREL}/{k}.jpg" srcset="{srcset(k)}" sizes="{sizes}" alt="{E(alt)}"{lz} decoding="async">'
 
 # ---------- layout ----------
-NAV=[('stays','Stays',[('outdoors.html','YOLO Outdoors','Glass domes on the river, Jispa'),('social.html','YOLO Social','Social stay, Old Manali'),('homes-hub.html','YOLO Homes','Private homes, Manali and Kasol')]),
+NAV=[('stays','Stays',[('outdoors.html','YOLO Outdoors','Glass domes on the river, Jispa'),('social.html','YOLO Social','Social stay, Old Manali'),('homes-hub.html','YOLO Homes','Private homes, Manali')]),
      ('experience.html','Experiences',None),('blog.html','Journal',None),('about.html','About',None),('contact.html','Contact',None)]
 def header(active,book):
     items=''
@@ -115,7 +115,7 @@ ICO=dict(home='<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M1
  call='<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')
 def _ic(k):return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+'</svg>'
 STAYS=[('outdoors.html','dusk','YOLO Outdoors','Glass domes · Jispa','₹10,000'),('social.html','social_hero','YOLO Social','Social stay · Old Manali','₹799'),
- ('homes-manali.html','homes_chairs','YOLO Homes Manali','Orchard rooms · Manali','₹3,500'),('homes.html','kasol','YOLO Homes Kasol','By the river · Kasol','₹2,500')]
+ ('homes-manali.html','homes_chairs','YOLO Homes Manali','Orchard rooms · Manali','₹3,500')]
 CHATAB=dict(outdoors='YOLO Outdoors in Jispa',social='YOLO Social in Old Manali',homes='YOLO Homes',jispa='a trip to Jispa',manali='a trip to Manali',kasol='a trip to Kasol',experience='an experience')
 def wtext(t):return WA+'?text='+quote(t,safe='')
 def tabbar(active,book,home='index.html',plan=None):
@@ -152,6 +152,8 @@ def oldhead(fn,title,desc):
     # 98161 52788 is the primary number; 70185 91758 stays only as a second call button on contact.html
     out=[x.replace('+91-7018591758','+919816152788') for x in out]
     # Search snippet rewrites aimed at the queries Search Console shows for each page (growth log: docs/growth-log.md)
+    # Text fixes inside the old head (structured data) while YOLO Homes Kasol is closed (Dec 2026)
+    for a,b in HEADFIX.get(fn,[]):out=[x.replace(a,b) for x in out]
     if fn in SEO:
         t,d=SEO[fn];te,de=E(t),E(d)
         out=[f'<title>{te}</title>' if x.startswith('<title') else
@@ -177,12 +179,17 @@ SEO={
   "Gumbok Rangan (Gonbo Rangjon) is a lone sacred peak of around 5,000m in Zanskar's Lungnak Valley, about 63 km from Jispa. Where it is, how to get there, best season (Jun–Oct) and our guided full-day trip."),
  'experience-stargazing.html':('Stargazing in Jispa: Milky Way Night Sky from a Dome at 3,200m | YOLO Outdoors',
   'See the Milky Way from your dome in Jispa, Lahaul: dark skies at 3,200m, no light pollution, by the Bhaga river. Included with every stay: best months, what you will see and tips for photographing it.'),
- 'kasol.html':('Workation in Kasol: Riverside Stay with Fast WiFi | YOLO Homes Kasol',
-  'Plan a workation in Kasol at YOLO Homes: a riverside stay with fast WiFi, farm-to-table food and cedar forests, about five minutes from the main market.'),
+ # YOLO Homes Kasol is off the site for now (Dec 2026): the Kasol guide no longer sells a stay there
+ 'kasol.html':('Kasol Travel Guide: Parvati Valley, Kheerganga Trek & Best Time to Visit | YOLO',
+  'A local guide to Kasol and the Parvati Valley: how to get there, the best months, and day trips to Chalal, Malana and the Kheerganga trek.'),
+ 'homes-hub.html':('YOLO Homes Manali | Quiet Orchard Stays above Old Manali',
+  'YOLO Homes Manali: private, warm rooms in the apple orchards above Old Manali for couples and families. From ₹3,500 a night.'),
 }
 SEO['social.html']=('YOLO Social Old Manali (formerly YOLO Backpackers) | Hostel, Café & Co-working',
   'YOLO Social, formerly YOLO Backpackers Manali, is a social stay in Old Manali: balcony rooms, a café, a rooftop and a co-working room, two minutes from the old market. From ₹799 a night.')
 EXTRA_LD={}
+HEADFIX={'kasol.html':[(' YOLO Homes Kasol offers dedicated fibre internet, workstations, and a quiet environment designed for long-stay remote workers.','')],
+ 'homes-hub.html':[('YOLO Homes Kasol &amp; Manali','YOLO Homes Manali'),('YOLO Homes Kasol & Manali','YOLO Homes Manali')]}
 # Google Maps listings (Google Business Profiles) found on 2026-12-04. Neither YOLO Homes had a listing then.
 GMAPS={'outdoors':'https://maps.google.com/?cid=3920631386342378305','social':'https://maps.google.com/?cid=14817072646108475311'}
 IG_OUT='https://www.instagram.com/yolo.outdoors/'
@@ -222,7 +229,7 @@ def hero(k,alt,eyebrow,h1,sub,extra='',short=False,crumb='',wx=None):
 def crumb(*p):return '<p class="crumb">'+' / '.join(f'<a href="{u}">{t}</a>' if u else t for t,u in p)+'</p>'
 def facts(*f):return '<div class="facts">'+''.join(f'<div><span>{a}</span><b>{b}</b></div>' for a,b in f)+'</div>'
 def bk(hotel=None):
-    sel='' if hotel else '<label>Where<select><option value="28012">YOLO Outdoors, Jispa</option><option value="28180">YOLO Social, Old Manali</option><option value="homes">YOLO Homes, Manali or Kasol</option></select></label>'
+    sel='' if hotel else '<label>Where<select><option value="28012">YOLO Outdoors, Jispa</option><option value="28180">YOLO Social, Old Manali</option><option value="homes">YOLO Homes, Manali</option></select></label>'
     w3='' if hotel else ' w3';dh=(' data-hotel="%s"'%hotel) if hotel else ''
     return f'<form class="bk{w3}" id="book" aria-label="Check availability"{dh}>{sel}<div class="dates"><label>Check in<input type="date" name="ci" required></label><label><span>Check out<em></em></span><input type="date" name="co" required></label></div><a class="btn" href="#">See rooms and prices</a></form><p class="msg" role="status"></p>'
 def sh(h,lede='',right='',eb=''):

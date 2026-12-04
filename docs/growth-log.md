@@ -50,7 +50,6 @@ Google and Instagram visitors are the most valuable (42% and 72% of their sessio
 | Google Business Profile: Outdoors | `https://theyolocollective.com/outdoors.html?utm_source=google&utm_medium=organic&utm_campaign=gbp_outdoors` |
 | Google Business Profile: Social | `https://theyolocollective.com/social.html?utm_source=google&utm_medium=organic&utm_campaign=gbp_social` |
 | Google Business Profile: Homes Manali | `https://theyolocollective.com/homes-manali.html?utm_source=google&utm_medium=organic&utm_campaign=gbp_homes_manali` |
-| Google Business Profile: Homes Kasol | `https://theyolocollective.com/homes.html?utm_source=google&utm_medium=organic&utm_campaign=gbp_homes_kasol` |
 | Hostelworld / Booking.com / Airbnb "website" fields | `https://theyolocollective.com/?utm_source=<site>&utm_medium=referral&utm_campaign=listing` |
 
 GA4 → Traffic acquisition → dimension "Session campaign" shows each one separately.
@@ -74,6 +73,13 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - New GA4 events: `reels_view` (list = yolo.outdoors) and `map_click` (link_url = the full Maps link, so each listing is separate).
 - **Live 2026-12-04** (commit adb73f1, assets ?v=7; both rounds went live together). GA4 annotation "Traffic growth round 1+2 live" marks the day. First check: 18 Dec 2026, full check: 1 Jan 2027.
 
+### 2026-12-04 (third round): YOLO Homes Kasol removed for now
+- The owner asked to take YOLO Homes Kasol off the site for now; only YOLO Homes Manali stays.
+- homes.html is no longer built; .htaccess sends it to homes-manali.html with a 302 (temporary) and it is out of sitemap.xml.
+- Kasol removed from the Stays menu, booking dropdowns, homes hub, About page, homepage tile and three journal posts.
+- kasol.html stays as a destination guide (it gets search traffic) but no longer offers a stay there: new title "Kasol Travel Guide: Parvati Valley, Kheerganga Trek & Best Time to Visit". Expect "kasol workation" clicks to drop.
+- To bring Kasol back: see the comment above the commented-out page('homes.html', ...) in tools/v2/p_7kasolmanali.py.
+
 ## Google Business Profiles (checked 2026-12-04)
 
 | Property | Listing | Rating | Notes |
@@ -81,6 +87,6 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 | YOLO Outdoors, Jispa | https://maps.google.com/?cid=3920631386342378305 | 4.1 (270) | Website field is http://www.theyolocollective.com/ with no UTM |
 | YOLO Social, Old Manali | https://maps.google.com/?cid=14817072646108475311 | 4.3 (367) | Shows phone 070185 91758. A second, room-only listing "… Double Room, 1 Double Bed" also exists (likely created by an OTA) |
 | YOLO Homes Manali | none found | | Needs a profile |
-| YOLO Homes Kasol | none found | | Needs a profile |
+| YOLO Homes Kasol | none found | | Off the site for now (Dec 2026); not needed |
 
 "YOLO Backpackers – Parvati Valley" (Pulga, 4.9, 58 reviews, phone 063932 53662) is a different business.
