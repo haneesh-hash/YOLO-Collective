@@ -90,7 +90,7 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - **blog-manali-to-shinku-la.html**: Manali to Shinku La road guide. Chosen because GSC shows "gumbok rangan" at 6,600 impressions (position 11.5) plus Lungnak valley, Deepak Tal, Darcha stays and "jispa to gumbok rangan distance", all on this road. Links to experience-gompa and experience-shinku-la, which now link back.
 - **blog-manali-snow-guide.html**: where to see snow near Manali this winter (Solang, Sethan, Gulaba, Atal Tunnel, Sissu). Seasonal: snow searches peak Dec to Feb.
 - **blog-offbeat-places-near-manali.html**: offbeat places near Manali, ending in Lahaul and Jispa.
-- All three added to sitemap.xml. Submit them in GSC URL Inspection after they go live.
+- All three added to sitemap.xml. **Live 2026-12-04** (commit c39dc26); indexing requested for all three in GSC URL Inspection the same day.
 - What to watch (from 1 Jan 2027): GSC impressions for "manali to shinku la", "shinkula pass", "snow in manali", "offbeat places near manali"; whether "gumbok rangan" moves from position ~11 onto page one.
 
 ## Google Business Profiles (checked 2026-12-04)
