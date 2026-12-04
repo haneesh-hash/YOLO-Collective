@@ -1,0 +1,249 @@
+# ---------------- JOURNAL POSTS (standalone, indexable pages) ----------------
+# Each post is its own URL so Google can rank it. The journal listing (p_4exp.py) links to any blogs.json entry
+# that has a "page" field instead of opening it in the in-page reader. Research notes: docs/growth-log.md (2026-12-04).
+POSTCSS='''<style>
+.post{max-width:740px;margin:0 auto}
+.post>p,.post li{font-size:19px;line-height:1.75;color:rgba(255,255,255,.8)}
+.post>p+p{margin-top:20px}
+.post h2{font-size:clamp(28px,3.2vw,42px);line-height:1.08;margin:72px 0 20px;scroll-margin-top:90px}
+.post h3{margin:40px 0 12px}
+.post ul,.post ol{margin:18px 0 0 22px;padding:0}.post li+li{margin-top:10px}
+.post a{color:var(--sky)}.post strong{color:#fff;font-weight:600}
+.post figure{margin:44px 0}.post figure img{height:auto;aspect-ratio:3/2}
+.post figcaption{font:400 13px/1.5 Inter,sans-serif;color:var(--faint);margin-top:10px}
+.post .tbl{overflow-x:auto;margin:26px 0;box-shadow:0 0 0 1px var(--line2)}
+.post table{width:100%;border-collapse:collapse;font:400 15px/1.5 Inter,sans-serif;min-width:520px}
+.post th,.post td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.post th{color:#fff;font-weight:500;background:var(--glass)}.post td{color:var(--dim)}
+.post .tip{margin:30px 0;padding:20px 24px;background:var(--glass);box-shadow:inset 3px 0 0 var(--warm);font-size:17px;line-height:1.65;color:rgba(255,255,255,.85)}
+.post .tip b{color:var(--warm-l);font-weight:600}
+.post .by{font:400 13px/1.5 Inter,sans-serif;color:var(--faint);margin-bottom:34px}
+.post .toc{margin:34px 0;padding:22px 24px;box-shadow:0 0 0 1px var(--line2)}
+.post .toc b{display:block;font:500 12.5px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--warm-l);margin-bottom:10px}
+.post .toc ol{margin:0 0 0 20px}.post .toc li{font-size:16px;line-height:1.5}.post .toc li+li{margin-top:6px}
+.post .faq{margin-top:20px}
+.rel{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:26px}
+.rel a{display:block;text-decoration:none;box-shadow:0 0 0 1px var(--line2)}.rel a .im{aspect-ratio:3/2;overflow:hidden}
+.rel a span{display:block;padding:16px 18px}.rel a b{display:block;font-size:20px;line-height:1.2}.rel a small{display:block;color:var(--faint);font-size:14px;margin-top:6px}
+</style>'''
+SITE='https://theyolocollective.com/'
+def fig(k,alt,cap):return f'<figure>{img(k,alt,sizes="(min-width:800px) 740px, 100vw")}<figcaption>{cap}</figcaption></figure>'
+def tbl(head,rows):return '<div class="tbl"><table><thead><tr>'+''.join(f'<th>{h}</th>' for h in head)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)+'</tbody></table></div>'
+def tip(t,b):return f'<div class="tip"><b>{t}</b> {b}</div>'
+def toc(items):return '<nav class="toc" aria-label="In this guide"><b>In this guide</b><ol>'+''.join(f'<li><a href="#{a}">{t}</a></li>' for a,t in items)+'</ol></nav>'
+def h2(a,t):return f'<h2 id="{a}">{t}</h2>'
+POSTS={}  # fn -> (card title, image key, short line) for related links
+def post(fn,seo_title,desc,k,alt,eyebrow,h1,sub,fx,read,article,F,related,ctah,ctap,acts,date='2026-12-04',datestr='4 December 2026'):
+    strip=lambda s:re.sub(r'<[^>]+>','',s)
+    b=POSTCSS+hero(k,alt,eyebrow,h1,sub,facts(*fx),True,crumb(('Home','index.html'),('Journal','blog.html'),(E(h1) if len(h1)<40 else eyebrow.split(' · ')[-1],None)))
+    body=f'<article class="post"><p class="by">By the YOLO team in Jispa and Manali · Updated {datestr} · {read}</p>{article}'
+    body+=h2('faq','Questions people ask')+faq(F)+'</article>'
+    b+=sec(body)
+    rl=''.join(f'<a href="{u}"><div class="im">{img(POSTS[u][1],"",sizes="(min-width:900px) 33vw, 100vw")}</div><span><b>{POSTS[u][0]}</b><small>{POSTS[u][2]}</small></span></a>' for u in related if u in POSTS)
+    rl+=''.join(f'<a href="{u}"><div class="im">{img(kk,"",sizes="(min-width:900px) 33vw, 100vw")}</div><span><b>{t}</b><small>{s}</small></span></a>' for u,kk,t,s in [r for r in related if isinstance(r,tuple)])
+    b+=sec(sh('Keep reading',eb='Journal')+f'<div class="rel">{rl}</div>',cls='tight')
+    b+=cta(ctah,ctap,acts)
+    EXTRA_LD[fn]=[
+     {'@context':'https://schema.org','@type':'BlogPosting','headline':strip(h1),'description':desc,'image':f'{SITE}assets/images/v2/{k}.jpg',
+      'datePublished':date,'dateModified':date,'inLanguage':'en-IN','mainEntityOfPage':SITE+fn,
+      'author':{'@type':'Organization','name':'The YOLO Collective','url':SITE},
+      'publisher':{'@type':'Organization','name':'The YOLO Collective','url':SITE,'logo':{'@type':'ImageObject','url':SITE+'assets/images/v2/icon-180.png'}}},
+     {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':strip(' '.join(a))}} for q,a in F]},
+     {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':SITE},{'@type':'ListItem','position':2,'name':'Journal','item':SITE+'blog.html'},{'@type':'ListItem','position':3,'name':strip(h1),'item':SITE+fn}]}]
+    page(fn,seo_title,desc,'blog',b,plan=None)
+    # New pages have no snapshot head in src/main-pages, so add canonical and social tags here
+    p=f'{O}/{fn}';s=open(p).read();te,de=E(seo_title),E(desc)
+    extra=(f'<link rel="canonical" href="{SITE}{fn}"><meta property="og:type" content="article"><meta property="og:title" content="{te}"><meta property="og:description" content="{de}">'
+           f'<meta property="og:url" content="{SITE}{fn}"><meta property="og:image" content="{SITE}assets/images/v2/{k}.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{te}"><meta name="twitter:description" content="{de}"><meta name="twitter:image" content="{SITE}assets/images/v2/{k}.jpg">')
+    if PROD and 'rel="canonical"' not in s:s=s.replace(f'<meta name="description" content="{de}">',f'<meta name="description" content="{de}">'+extra,1)
+    if PROD and fn in EXTRA_LD and '"BlogPosting"' not in s:s=s.replace('</head>',''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in EXTRA_LD[fn])+'</head>',1)
+    open(p,'w').write(s)
+
+SHK='blog-manali-to-shinku-la.html';SNOW='blog-manali-snow-guide.html';OFF='blog-offbeat-places-near-manali.html'
+POSTS[SHK]=('Manali to Shinku La: the road guide','blog_hero','Route, distances, permits and Gonbo Rangjon')
+POSTS[SNOW]=('Where to see snow near Manali this winter','winter','Solang, Sethan, Sissu and what is open')
+POSTS[OFF]=('Offbeat places near Manali','hampta','Quiet villages, waterfalls and the other side of the tunnel')
+WAQ=lambda t:WA+'?text='+quote(t)
+
+# ======================= 1. MANALI TO SHINKU LA =======================
+A=f'''<p>Five years ago almost nobody drove to Shinku La. Today it is one of the most searched road trips out of Manali, and every summer more cars turn left at Darcha instead of carrying on to Leh. The reason is simple: the Atal Tunnel put Lahaul two hours from Manali, and the new road over Shinku La opened up Zanskar, the most remote valley in Ladakh, by the shortest route there has ever been.</p>
+<p>We run <a href="outdoors.html">YOLO Outdoors in Jispa</a>, the last village with proper stays before the turn to Shinku La, so we see this road every day of the season. This is the guide we give our own guests: the honest distances, when the pass is actually open, what the road is like, and the stops most people drive straight past.</p>
+{toc([('glance','Shinku La at a glance'),('route','The route, stop by stop'),('distances','Distance and driving time'),('when','When the pass is open'),('permits','Permits, checkposts and rules'),('road','Road conditions and which car to take'),('altitude','Altitude: the part people get wrong'),('gonbo','Beyond the pass: Gonbo Rangjon and Lungnak'),('itinerary','Three ways to plan it'),('tunnel','The Shinku La tunnel'),('faq','Questions people ask')])}
+{h2('glance','Shinku La at a glance')}
+<p>Shinku La (also written Shingo La or Shinkula) is a high pass on the border of Himachal Pradesh and Ladakh. It links the Lahaul valley on the south side with the Zanskar valley on the north. The pass stands at <strong>5,091 m (16,703 ft)</strong> by the usual survey figure, though the signboard on top gives a slightly lower number. Until a few years ago it was a trekking pass. Now a road built by the Border Roads Organisation (BRO) crosses it, joining the Manali–Leh highway at Darcha to Padum, the main town of Zanskar.</p>
+{tbl(['',''],[['Altitude','5,091 m (16,703 ft)'],['Starts from','Darcha, on the Manali–Leh highway, about 7 km past Jispa'],['Manali to the pass','About 137 km, 5 to 6 hours of driving'],['Open','Roughly June to mid-October; closed by snow in winter'],['Permit','No Inner Line Permit for Indian citizens (carry photo ID)'],['Last fuel','Tandi, just before Keylong'],['Mobile signal','Jio and Airtel up to Jispa, patchy at Darcha, then mostly none']])}
+{h2('route','The route, stop by stop')}
+<p>The drive splits neatly into two halves. The first is the smooth, fast highway from Manali through the Atal Tunnel into Lahaul. The second, after Darcha, is the climb to the pass, which is where the road gets wild.</p>
+<h3>Manali to the Atal Tunnel (about 25 km)</h3>
+<p>Leave Manali early and drive up past Palchan and Solang to the south portal of the Atal Tunnel at Dhundi. The tunnel itself is 9.02 km long and takes about ten minutes. It replaced the old drive over Rohtang Pass, which is why Keylong is now about 71 km from Manali instead of 116.</p>
+<h3>Sissu, Tandi and Keylong</h3>
+<p>You come out of the tunnel into a different world: bare rock, wide skies and the Chandra river. <strong>Sissu</strong> has a waterfall and a lake right by the road, and is worth twenty minutes. At <strong>Tandi</strong>, the Chandra and Bhaga rivers meet to form the Chenab, and this is where you fill your tank: <strong>there is no reliable fuel after Tandi on this route</strong>. A few kilometres on is <strong>Keylong</strong>, the district headquarters, with ATMs, pharmacies and the last proper market.</p>
+<h3>Jispa and Darcha</h3>
+<p>About 21 km past Keylong the valley opens out at <a href="jispa.html">Jispa</a>, at 3,200 m, beside the Bhaga river. This is the natural base for Shinku La: close enough to drive up and back in a morning, and low enough to sleep well. Seven kilometres on is <strong>Darcha</strong>, a small army and police post with a checkpoint and a few dhabas. Just before Darcha, the Shinku La road branches off to the left.</p>
+{fig('j_autumn','Glass domes beside the Bhaga river at Jispa in autumn','Jispa, the last village with proper stays before Shinku La. The Bhaga river runs right past YOLO Outdoors.')}
+<h3>Darcha to Shinku La (about 38 km)</h3>
+<p>From the turn, the road climbs through the last Lahauli hamlets, <strong>Rarik</strong> and <strong>Chikka</strong>, and then up the Jankar Nala valley past <strong>Palamo</strong> and <strong>Zanskar Sumdo</strong>, a camp with a helipad. The villages fall away and it is just you, the river and enormous scree slopes. The last stretch zigzags up to the top, where you find prayer flags, a small shrine and, in most months, snow on both sides of the road. On a clear day the Zanskar range spreads out to the north.</p>
+<div class="tip"><b>Worth the detour:</b> Deepak Tal, a still, green lake just past Darcha on the Leh highway (not the Shinku La road). In early season, when Shinku La is still shut, the district often lets tourists drive as far as Deepak Tal, so it is a good plan B.</div>
+{h2('distances','Distance and driving time')}
+<p>Different websites quote anything from 140 to 165 km for Manali to Shinku La. The figures below are the ones we drive. Times assume a dry road and a few short stops.</p>
+{tbl(['Stretch','Distance','Driving time'],[['Manali → Atal Tunnel (south portal)','about 25 km','45 min'],['Atal Tunnel','9 km','10 min'],['Manali → Keylong','about 71 km','2 to 2½ hr'],['Keylong → Jispa','about 21 km','30 min'],['Jispa → Darcha','7 km','15 min'],['Darcha → Shinku La','about 38 km','1½ to 2 hr'],['<strong>Manali → Shinku La</strong>','<strong>about 137 km</strong>','<strong>5 to 6 hr</strong>'],['Jispa → Shinku La','about 45 km','2 to 2½ hr'],['Shinku La → Gonbo Rangjon','about 18 km','45 min to 1 hr'],['Shinku La → Padum (Zanskar)','about 102 km','5 to 6 hr']])}
+<p>The slow part is always Darcha to the pass. The road is mostly built now, but snow-melt streams cross it, there are rough unpaved patches, and army convoys have right of way.</p>
+{h2('when','When the pass is open')}
+<p>Shinku La is snowbound from roughly late October to April. BRO starts clearing it in spring. In 2025, for example, the road was restored on 8 April, but the district only allowed four-wheel drives with snow chains, on alternate days in each direction, between 9 am and 1 pm. That kind of early-season rule is normal, so do not plan a trip around the first opening date.</p>
+{tbl(['Months','What to expect'],[['November to April','Closed by snow. Lahaul itself is cold and quiet; Jispa stays reachable through the Atal Tunnel on most days until mid-January.'],['May','Often open with restrictions (4x4 only, fixed hours). Huge snow walls at the top. Very cold.'],['June','The road usually opens properly. Snow still at the pass, streams running high in the afternoon.'],['July and August','The easiest months on the road itself. Some monsoon rain reaches Lahaul, but much less than Manali.'],['September','Our favourite. Clear air, golden light, almost no snow on the road and fewer cars.'],['October','Cold, beautiful and quiet. The first snowfall can shut the pass without warning from mid-October.']])}
+<p>As we write this in December 2026, the pass is closed for winter. Check the Lahaul and Spiti district administration or BRO updates before any trip, or just message us: we hear from drivers on the road every day.</p>
+{h2('permits','Permits, checkposts and rules')}
+<ul><li><strong>Indian citizens</strong> do not need an Inner Line Permit to drive Manali–Darcha–Shinku La–Zanskar. Carry an original photo ID and your vehicle papers; you will register at the Darcha checkpoint.</li>
+<li><strong>Foreign nationals</strong> should check the current rule before travelling, because requirements in border areas change. Carry your passport.</li>
+<li><strong>Atal Tunnel</strong>: no permit needed. (The Rohtang permit only applies if you drive over Rohtang Pass itself.)</li>
+<li><strong>Timings</strong>: in early and late season the district often limits travel to morning hours and to 4x4 vehicles. Follow police advisories; they are there because people get stuck.</li></ul>
+{h2('road','Road conditions and which car to take')}
+<p>Up to Darcha it is a good highway. After Darcha, expect a mix of fresh tarmac, gravel, mud and water crossings. In a dry week of August, a careful driver in a regular hatchback can make it. In May, June or after rain, you want ground clearance, and sometimes 4x4 is mandatory.</p>
+<ul><li><strong>Best choice</strong>: an SUV with good ground clearance, or a local taxi from Manali or Jispa whose driver knows the road.</li>
+<li><strong>Bikes</strong>: very popular, but the water crossings are cold and strong in the afternoon. Cross them before noon.</li>
+<li><strong>Start early</strong>: snow-melt streams rise through the day. Leaving Jispa by 7 am means you meet them small.</li>
+<li><strong>Carry</strong>: a full tank from Tandi, water, snacks, a warm layer for everyone, and cash. There are no ATMs after Keylong.</li></ul>
+{h2('altitude','Altitude: the part people get wrong')}
+<p>Manali is at about 2,050 m. Shinku La is at 5,091 m. Driving from one to the other in a single morning is a 3,000-metre jump, and that is exactly how people end up with a pounding headache and a ruined day. Altitude sickness does not care how fit you are.</p>
+<ul><li><strong>Sleep at least one night in Lahaul first.</strong> Jispa (3,200 m) or Keylong (about 3,100 m) is ideal. Two nights is better if you plan to go on into Zanskar.</li>
+<li><strong>Keep the top short.</strong> 20 to 40 minutes at the pass is plenty. Walk slowly and drink water.</li>
+<li><strong>Turn back</strong> if anyone has a bad headache, vomits or becomes confused. Going down is the cure.</li></ul>
+{tip('Our rule for guests:','we do not send anyone to Shinku La on the same day they arrive from Manali. Arrive, rest by the river, look at the stars, and go up the next morning.')}
+{h2('gonbo','Beyond the pass: Gonbo Rangjon and Lungnak')}
+<p>Most people take their photos at the top and turn around. Keep going for about 18 km down the Zanskar side and you reach the most striking mountain on the whole route: <a href="experience-gompa.html">Gonbo Rangjon</a>, also spelt Gumbok Rangan. It is a single tower of rock rising straight out of the flat floor of the Lungnak valley, with no ridge connected to it. The base sits at about 4,500 m, and the summit rises to somewhere between 5,000 and 5,500 m depending on the source (Wikipedia lists 5,520 m).</p>
+<p>The peak is sacred to the Buddhist communities of Lungnak and Zanskar. Visitors walk the flat circuit at its base, clockwise, past mani walls and prayer flags. Nobody climbs it. Further north the road follows the Kurgiakh river through the first Zanskari villages towards Purne, the turn for the cave monastery of Phugtal, and on to Padum.</p>
+{fig('ladakh','A wide high-altitude valley of fields below snow peaks in Ladakh','North of the pass the landscape turns fully Ladakhi: dry, wide and very high.')}
+{h2('itinerary','Three ways to plan it')}
+<h3>1. Day trip from Jispa (the easy one)</h3>
+<p>Leave Jispa at 7 or 8 am, reach the pass by about 10:30, spend half an hour on top, and be back by mid-afternoon for lunch by the river. This is our <a href="experience-shinku-la.html">Shinku La day trip</a>, and it needs no experience at all, just warm clothes.</p>
+<h3>2. Shinku La and Gonbo Rangjon in one day</h3>
+<p>Start at 6 am, cross the pass, carry on to Gonbo Rangjon, walk the base circuit, eat a packed lunch by the river and drive back over the pass before the afternoon streams get big. A long but unforgettable day. See our <a href="experience-gompa.html">Gonbo Rangjon trip</a>.</p>
+<h3>3. Manali to Zanskar, the full journey</h3>
+<ul><li><strong>Day 1:</strong> Manali to Jispa through the Atal Tunnel (about 92 km). Rest and acclimatise.</li>
+<li><strong>Day 2:</strong> A short drive to Deepak Tal or a walk around Jispa. Second night at altitude.</li>
+<li><strong>Day 3:</strong> Jispa over Shinku La, past Gonbo Rangjon, to Purne or Padum.</li>
+<li><strong>Day 4 onwards:</strong> Phugtal monastery, Padum, Zangla and Karsha, then either back over Shinku La or out to Kargil over Pensi La.</li></ul>
+<p>Never plan Manali to Shinku La and back in a single day. It is around 275 km, with a 3,000 m altitude gain, and most of the day would be spent in the car.</p>
+{h2('tunnel','The Shinku La tunnel')}
+<p>Work on a 4.1 km twin-tube tunnel under Shinku La began in July 2024. When it is finished, expected around 2028, it will give Zanskar a road link that stays open all year, and the pass road will become the scenic option rather than the only one. So if you want to see Shinku La as a real high-pass crossing, with snow walls and prayer flags and nothing else around, the next couple of summers are the time to go.</p>'''
+F=[('How far is Shinku La from Manali?',['About 137 km by road through the Atal Tunnel, Keylong, Jispa and Darcha. It takes 5 to 6 hours of driving. From Jispa it is about 45 km, or 2 to 2½ hours.']),
+ ('What is the altitude of Shinku La?',['Shinku La stands at 5,091 m (16,703 ft) by the usual survey figure. The signboard at the top gives a slightly lower number.']),
+ ('Is Shinku La open now?',['Shinku La is closed by snow from roughly late October to April. It usually opens fully in June, sometimes earlier with 4x4-only rules and fixed hours. As of December 2026 it is closed for winter. Check with the Lahaul and Spiti administration or ask us before you travel.']),
+ ('Do I need a permit for Shinku La?',['Indian citizens do not need an Inner Line Permit for the Manali–Darcha–Shinku La–Zanskar route. Carry original photo ID and vehicle papers for the checkpoint at Darcha. Foreign nationals should check the current rules before travelling.']),
+ ('Can I do Manali to Shinku La in one day?',['You can drive it, but we strongly advise against a same-day return. It is about 275 km and a 3,000 m altitude gain. Sleep at Jispa or Keylong first, then visit the pass as a morning trip.']),
+ ('Can a normal car go to Shinku La?',['In a dry week of July to September, a careful driver in a regular car can usually make it. In May, June or after rain, take an SUV with good ground clearance or a local taxi. Early in the season the district sometimes allows only 4x4 vehicles.']),
+ ('What is the best time to visit Shinku La?',['June to early October. July and August have the most reliable road; September has the clearest skies and the fewest cars.']),
+ ('How far is Gonbo Rangjon from Shinku La?',['About 18 km down the Zanskar side of the pass, in the Lungnak valley. From Jispa it is about 63 km, a full day trip there and back.']),
+ ('Where should I stay for a Shinku La trip?',['Jispa, 7 km before the Darcha turn, is the best base: close to the pass but low enough (3,200 m) to sleep well. We run glass domes there at YOLO Outdoors.']),
+ ('Is Shinku La the same as Shingo La?',['Yes. Shinku La, Shingo La and Shinkula are different spellings of the same pass between Lahaul and Zanskar.'])]
+post(SHK,'Manali to Shinku La: Distance, Route, Permits & Road Guide (2027)',
+ 'Manali to Shinku La pass (5,091 m) is about 137 km via the Atal Tunnel, Jispa and Darcha. Road conditions, opening months, permits, altitude tips and the drive on to Gonbo Rangjon.',
+ 'blog_hero','A jeep parked on a high, bare mountain road under a blue sky','Journal · Road guide','Manali to Shinku La',
+ 'The new road into Zanskar: the route, the real distances, when it is open and what to know before you go.',
+ [('Distance','137 km'),('Altitude','5,091 m'),('Season','Jun – Oct'),('Base','Jispa')],'12 min read',A,F,
+ [SNOW,OFF,('experience-gompa.html','j_snowriver','Gonbo Rangjon day trip','The lone sacred peak beyond the pass')],
+ 'Do Shinku La from Jispa','Stay with us at YOLO Outdoors, 7 km from the Darcha turn. We arrange the car, the driver and the timing, and tell you each morning what the road is doing.',
+ btn('See the domes','outdoors.html')+btn('Ask about the road on WhatsApp',WAQ("Hi YOLO, I'm planning Manali to Shinku La. Can you help with the road and stay?"),True,True))
+
+# ======================= 2. SNOW NEAR MANALI =======================
+A=f'''<p>Every December the same question floods our WhatsApp: <em>“Will there be snow in Manali when we come?”</em> The honest answer is that Manali town is often green in December, and you usually have to drive a little higher to play in real snow. The good news is that “a little higher” is never far. Here is where to find snow around Manali this winter, how to reach it, and what is likely to be open.</p>
+{toc([('town','Will it snow in Manali town?'),('where','Where to find snow, spot by spot'),('tunnel','Atal Tunnel, Sissu and Lahaul'),('open','What is closed in winter'),('tips','Driving, clothes and money tips'),('plan','A simple three-day snow plan'),('faq','Questions people ask')])}
+{h2('town','Will it snow in Manali town?')}
+<p>Manali sits at about 2,050 m. In an average year the first real snowfall in town comes some time between late December and mid-January, and January and February are the snowiest months. In December you can have bright, dry, sunny days with snow only on the peaks above you. If snow under your boots is the whole point of the trip, plan for <strong>January or early February</strong>, and stay flexible: one storm can bring 30 cm overnight, and then nothing for two weeks.</p>
+{tbl(['Month','Snow in Manali town','Snow nearby (Solang, Sethan, Sissu)'],[['December','Possible, often late in the month','Likely at Solang and above; good at Sissu'],['January','Best chance','Almost certain, but roads close more often'],['February','Good chance','Deep snow; best for skiing at Solang'],['March','Melting fast','Still snow at Solang, Sethan and Gulaba']])}
+{h2('where','Where to find snow, spot by spot')}
+<h3>Solang Valley (about 14 km)</h3>
+<p>The easiest and the busiest. Solang is where winter in Manali happens: skiing and snowboarding lessons, snow tubing, the ropeway, and plenty of stalls renting snow boots and suits. Go early (before 9:30 am) on a weekday and it is lovely; at noon on a Sunday it is a traffic jam. Taxis drop you at the base and the snow starts a short walk away.</p>
+<h3>Sethan (about 12 km)</h3>
+<p>Our pick for snow without the crowds. Sethan is a small Buddhist hamlet above Prini at about 2,700 m, known as the “igloo village” because several outfits build real igloos here in winter that you can stay in. Snow tends to hang around here longer than in Solang. The last part of the road from Prini is a private road, and private vehicles have to pay a small permit fee at the checkpost. After fresh snow, only 4x4 taxis go up.</p>
+<h3>Gulaba (about 20 km)</h3>
+<p>Gulaba sits on the old road to Rohtang, and in winter it is often as far up that road as vehicles are allowed. Wide snowy slopes, few facilities, and a good place for snow play when Solang is packed. Check at your hotel whether the Gulaba barrier is open on the day.</p>
+<h3>Hamta and the Jobra road</h3>
+<p>The road towards Hamta village (the start of the Hampta Pass trek) climbs through deodar forest that looks like a Christmas card after a snowfall. In deep winter it is usually blocked partway, which is fine: walk the last stretch and you will probably have the snow to yourself.</p>
+{fig('j_snowriver','A glass dome on a snowy riverbank between white mountains in Lahaul','Fresh snow in Lahaul. North of the Atal Tunnel the snow is drier and lasts much longer than in Manali.')}
+{h2('tunnel','Atal Tunnel, Sissu and Lahaul')}
+<p>This is the big change of the last few years. Drive 25 km from Manali, go through the 9 km Atal Tunnel, and you come out in Lahaul, where winter is properly white. <strong>Sissu</strong>, just beyond the north portal, has a frozen waterfall and wide snowfields right by the road. Further on, <a href="jispa.html">Jispa</a> at 3,200 m sits in a deep, quiet valley that turns completely white.</p>
+<ul><li><strong>No permit</strong> is needed for the Atal Tunnel.</li>
+<li><strong>After heavy snow</strong> the tunnel road closes for clearing, sometimes for a day or two. Police may allow only 4x4 vehicles or vehicles with snow chains for a while after it reopens.</li>
+<li><strong>Sissu tourism closure:</strong> the Sissu panchayat has in recent winters closed the village to tourists for part of the coldest season. For this winter, a closure from <strong>20 January to 28 February 2027</strong> has been reported. Confirm locally before you plan around it.</li></ul>
+{tip('Staying in Lahaul this winter:','YOLO Outdoors in Jispa is open until mid-January, then closed until the end of February. Before mid-January you can sleep in a heated glass dome in the snow, beside a half-frozen river. Message us before booking so we can tell you what the tunnel road is doing.')}
+{h2('open','What is closed in winter')}
+<ul><li><strong>Rohtang Pass</strong> is closed from around November to May. You do not need it: the Atal Tunnel goes under it.</li>
+<li><strong>High passes</strong> (Shinku La, Baralacha La, Kunzum La) are all shut. Manali to Leh and Manali to Spiti via Kunzum are summer-only routes.</li>
+<li><strong>Paragliding</strong> at Solang usually pauses in heavy snow and resumes on clear days.</li>
+<li><strong>Treks</strong> like Hampta Pass and Bhrigu Lake are summer treks. In winter, stick to short snow walks with a local guide.</li></ul>
+{h2('tips','Driving, clothes and money tips')}
+<ul><li><strong>Do not self-drive on fresh snow</strong> unless you have done it before. Hire a local 4x4 taxi for Solang, Sethan or Sissu; drivers carry chains and know which stretches ice over in the shade.</li>
+<li><strong>Leave early, come back early.</strong> Roads above Manali refreeze from about 4 pm, and that is when the skidding starts.</li>
+<li><strong>Rent, do not buy</strong>, snow boots and suits. Stalls at Solang and on the way rent them for the day. Agree the price before you put them on.</li>
+<li><strong>Layers beat one big jacket</strong>: thermal base layer, fleece, down or padded jacket, waterproof gloves, woollen cap, sunglasses (snow glare is fierce) and sunscreen.</li>
+<li><strong>Carry cash.</strong> Networks drop in snowstorms and card machines go with them.</li>
+<li><strong>Check road status</strong> on the morning you travel. Kullu and Lahaul police post updates, and any hotel or taxi driver in town will know.</li></ul>
+{h2('plan','A simple three-day snow plan')}
+<ul><li><strong>Day 1:</strong> Arrive in Old Manali. Walk the cafés, Hadimba temple and the Vashisht hot springs. Ask your hosts about the next day's roads.</li>
+<li><strong>Day 2:</strong> Early start to Solang for skiing or snow tubing, or Sethan for a quieter day in the snow (or a night in an igloo).</li>
+<li><strong>Day 3:</strong> Through the Atal Tunnel to Sissu and on to Jispa if the road is open. In early winter, stay the night in a dome and watch the stars over the snow.</li></ul>
+<p>Coming in a group of friends or on your own? <a href="social.html">YOLO Social</a> in Old Manali is a social stay with a café, a rooftop and a fire going on cold nights, and the people at the next table will usually know exactly where the snow is that morning.</p>'''
+F=[('Will there be snow in Manali in December?',['Manali town often has no snow in December, though a late-December fall is possible. You can almost always find snow higher up at Solang, Sethan, Gulaba or through the Atal Tunnel at Sissu.']),
+ ('Which month is best for snowfall in Manali?',['January is the best month for snow in Manali town, followed by February. For skiing and deep snow at Solang, late January and February are best.']),
+ ('Where can I see snow near Manali?',['The most reliable spots are Solang Valley (about 14 km), Sethan (about 12 km), Gulaba (about 20 km on the old Rohtang road) and Sissu in Lahaul, just through the Atal Tunnel.']),
+ ('Is the Atal Tunnel open in winter?',['Yes, the Atal Tunnel stays open through most of the winter and no permit is needed. It closes for a day or two after heavy snowfall while the road is cleared, and police sometimes allow only 4x4 vehicles or cars with snow chains for a while after.']),
+ ('Is Rohtang Pass open in winter?',['No. Rohtang Pass is closed from around November to May. In winter, go to Solang, Gulaba or through the Atal Tunnel to Sissu instead.']),
+ ('Is Sissu open for tourists in winter?',['Sissu is usually open in early winter, but the local panchayat has closed it to tourists for the coldest weeks in recent years. A closure from 20 January to 28 February 2027 has been reported; confirm locally before you go.']),
+ ('Can I stay in Jispa in winter?',['YOLO Outdoors in Jispa is open until mid-January and closed from mid-January to the end of February. Message us before booking so we can check the tunnel road for your dates.'])]
+post(SNOW,'Where to See Snow Near Manali This Winter (2026–27 Guide)',
+ 'Will it snow in Manali this winter? Where to find snow near Manali in December, January and February: Solang, Sethan, Gulaba, the Atal Tunnel and Sissu, with what is closed and road tips.',
+ 'winter','Snow-covered mountains and a valley in Lahaul at sunset','Journal · Winter guide','Where to see snow near Manali',
+ 'Manali town is often green in December. Here is where the snow actually is this winter, and how to reach it.',
+ [('Best months','Jan – Feb'),('Nearest snow','Solang, 14 km'),('Quietest','Sethan'),('Deepest','Lahaul')],'8 min read',A,F,
+ [SHK,OFF,('experience-solang.html','j_snowfall','Solang Valley','Skiing, snow and the ropeway')],
+ 'Spend a night in the snow','Old Manali for the cafés and the fire, Jispa for the domes in the snow (open until mid-January). Tell us your dates and we will tell you honestly what the roads are doing.',
+ btn('Book a stay','index.html#book')+btn('Ask about snow on WhatsApp',WAQ("Hi YOLO, we're coming to Manali this winter and want to see snow. Can you help?"),True,True))
+
+# ======================= 3. OFFBEAT PLACES =======================
+A=f'''<p>Mall Road, Hadimba temple, Solang, Rohtang. They are famous for good reasons, and in season they are also packed. But the Kullu valley and Lahaul are full of places that the reels have not reached yet, or have only just started to. These are the ones we send our own guests to when they ask, “What would you do?” All of them are within a day of Manali.</p>
+{toc([('near','Within an hour of Old Manali'),('kullu','Down the Kullu valley'),('tunnel','Through the Atal Tunnel'),('tips','How to visit without spoiling them'),('faq','Questions people ask')])}
+{h2('near','Within an hour of Old Manali')}
+<h3>Jogini waterfall and Vashisht</h3>
+<p>Start at the hot springs in Vashisht, 3 km from Manali, then walk up through apple orchards and pine forest to Jogini falls. It is about an hour each way on an easy path, and the waterfall drops in long ribbons from a cliff above the valley. Go early in the morning and you will meet more shepherds than tourists.</p>
+<h3>Sethan</h3>
+<p>A tiny Buddhist hamlet at about 2,700 m, roughly 12 km above Manali via Prini. In summer it is a meadow with wide views of the Pir Panjal; in winter it is the “igloo village”, where you can sleep in a real snow igloo. The last stretch is a private road with a small permit fee for private cars.</p>
+<h3>Hamta village and Jobra</h3>
+<p>The road towards Hamta climbs through dense deodar and maple forest to the meadows at Jobra, where the Hampta Pass trek begins. Even if you are not trekking, the drive and a short walk along the stream are among the prettiest half-days near Manali.</p>
+{fig('hampta','A rushing stream with pink wildflowers below green mountain slopes near Hampta','The meadows on the Hampta side in summer, an hour from Old Manali.')}
+<h3>Gulaba</h3>
+<p>About 20 km up the old Rohtang road, Gulaba is a high, open slope with big views back down the valley. In winter it often has the best snow you can reach without crossing the tunnel; in summer, almost everyone drives past it on the way to Rohtang, which is exactly why it is worth stopping.</p>
+{h2('kullu','Down the Kullu valley')}
+<h3>Naggar and Jana waterfall</h3>
+<p>Naggar, about 21 km from Manali on the quieter left bank of the Beas, was the old capital of Kullu. Its castle, built of stone and wood without nails, has views across the valley, and the Roerich art gallery sits just above. Carry on up the hill to <strong>Jana</strong> for a waterfall with dhabas beside it that serve proper Himachali food: siddu, rajma and red rice cooked on wood fires.</p>
+<h3>The left-bank road</h3>
+<p>Instead of the busy highway, drive between Manali and Naggar on the left bank of the Beas through Jagatsukh and Arjun Gufa. Orchards, old temples, slate roofs and almost no traffic.</p>
+{h2('tunnel','Through the Atal Tunnel')}
+<p>The Atal Tunnel turned Lahaul into a day trip, and it is the biggest secret in plain sight near Manali. Twenty minutes after leaving Solang you are in a high, dry valley that looks more like Ladakh than Himachal.</p>
+<ul><li><strong>Sissu</strong>: a waterfall, a lake and wide fields right by the road. Check for winter closures between late January and February.</li>
+<li><strong>Tandi</strong>: where the Chandra and Bhaga rivers meet to form the Chenab.</li>
+<li><strong>Jispa</strong>: a riverside village at 3,200 m with some of the darkest night skies in India. It is where we built <a href="outdoors.html">YOLO Outdoors</a>, and where <a href="experience-stargazing.html">stargazing</a> is part of every stay.</li>
+<li><strong>Deepak Tal</strong>: a quiet green lake just past Darcha on the Leh highway.</li>
+<li><strong>Shinku La</strong>: the new road into Zanskar, at 5,091 m. Read our full <a href="{SHK}">Manali to Shinku La guide</a>.</li></ul>
+{fig('dusk','Sunset over a river valley with glass domes on the bank in Jispa','Evening at Jispa, a little over two hours from Manali through the Atal Tunnel.')}
+<p>Lahaul is at least 1,000 m higher than Manali. If you are going beyond Sissu, spend a night at Jispa or Keylong rather than doing a long same-day round trip.</p>
+{h2('tips','How to visit without spoiling them')}
+<ul><li><strong>Ask before you photograph people</strong>, homes and temples, especially in Buddhist villages like Sethan and in Lahaul.</li>
+<li><strong>Carry your rubbish back</strong> to Manali. Small villages have no way of dealing with plastic.</li>
+<li><strong>Walk the last stretch</strong> when the road gets narrow. Village roads are lifelines, not parking lots.</li>
+<li><strong>Eat local.</strong> A plate of siddu at a dhaba does more for a village than a packed lunch from town.</li>
+<li><strong>Keep the quiet places quiet.</strong> No speakers, no drones near monasteries, and leave the campfire to the people who live there.</li></ul>
+<p>Based in Old Manali? <a href="social.html">YOLO Social</a> is two minutes from the old market, and our team is happy to sketch out a route for any of these. Prefer peace and an orchard view? Try <a href="homes-manali.html">YOLO Homes Manali</a>.</p>'''
+F=[('What are some offbeat places near Manali?',['Sethan, Jogini waterfall, Hamta and Jobra, Gulaba, Naggar and Jana waterfall, and the Lahaul valley through the Atal Tunnel: Sissu, Jispa, Deepak Tal and Shinku La.']),
+ ('Which hidden places can I visit in a day from Manali?',['Jogini waterfall, Sethan, Hamta, Gulaba, Naggar with Jana waterfall, and Sissu through the Atal Tunnel can all be done as day trips from Manali.']),
+ ('How far is Sethan from Manali?',['About 12 km, via Prini. The last part is a private road with a small permit fee for private vehicles, and in winter only 4x4 taxis go up after fresh snow.']),
+ ('Is Lahaul worth visiting from Manali?',['Yes. Since the Atal Tunnel opened, Lahaul is about two hours from Manali. Sissu works as a day trip; for Jispa, Deepak Tal or Shinku La, stay at least one night to adjust to the altitude.']),
+ ('How far is Jispa from Manali?',['About 92 km through the Atal Tunnel, 3 to 4 hours by road.'])]
+post(OFF,'Offbeat Places Near Manali: Quiet Villages, Waterfalls & Lahaul (2027)',
+ 'Skip the crowds: Sethan, Jogini falls, Hamta, Gulaba, Naggar and Jana waterfall, and Lahaul through the Atal Tunnel. Offbeat places near Manali, how to reach them and when to go.',
+ 'hampta','A stream and pink wildflowers in a green Himalayan valley','Journal · Local guide','Offbeat places near Manali',
+ 'Quiet villages, waterfalls and the valley on the other side of the tunnel, all within a day of Old Manali.',
+ [('Day trips','All of them'),('Furthest','Shinku La'),('Easiest','Jogini falls'),('Best for snow','Sethan')],'9 min read',A,F,
+ [SHK,SNOW,('manali.html','oldmanali','Manali guide','Old Manali, getting there and when to go')],
+ 'Start from Old Manali','Stay with people who know these roads. We will help you pick the right spot for the season and the day.',
+ btn('Book a stay','index.html#book')+btn('Ask us on WhatsApp',WAQ("Hi YOLO, can you suggest some offbeat places near Manali for our trip?"),True,True))

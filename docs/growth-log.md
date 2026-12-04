@@ -85,6 +85,14 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - The numbers live in GRATE in tools/v2/gen.py (the homepage chips are in tools/v2/src/hp/t7.html). Update both when Google's numbers move.
 - Homes Manali still shows 4.9 · 87: it has no Google listing, so the source of that figure is unknown.
 
+### 2026-12-04 (fifth round): three journal posts with their own URLs
+- Until now every journal post lived inside blog.html as JSON and opened in an overlay (#story-N), so Google could not rank any single post. New posts are now standalone pages built by tools/v2/p_95posts.py (BlogPosting + FAQPage + BreadcrumbList schema, canonical, og tags). Any blogs.json entry with a "page" field links to its page from the journal.
+- **blog-manali-to-shinku-la.html**: Manali to Shinku La road guide. Chosen because GSC shows "gumbok rangan" at 6,600 impressions (position 11.5) plus Lungnak valley, Deepak Tal, Darcha stays and "jispa to gumbok rangan distance", all on this road. Links to experience-gompa and experience-shinku-la, which now link back.
+- **blog-manali-snow-guide.html**: where to see snow near Manali this winter (Solang, Sethan, Gulaba, Atal Tunnel, Sissu). Seasonal: snow searches peak Dec to Feb.
+- **blog-offbeat-places-near-manali.html**: offbeat places near Manali, ending in Lahaul and Jispa.
+- All three added to sitemap.xml. Submit them in GSC URL Inspection after they go live.
+- What to watch (from 1 Jan 2027): GSC impressions for "manali to shinku la", "shinkula pass", "snow in manali", "offbeat places near manali"; whether "gumbok rangan" moves from position ~11 onto page one.
+
 ## Google Business Profiles (checked 2026-12-04)
 
 | Property | Listing | Rating | Notes |

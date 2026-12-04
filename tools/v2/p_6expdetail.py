@@ -37,6 +37,7 @@ def exp_detail(fn):
             if bt:inner+=cards([('When to go',E(a),E(b)) for a,b in bt])
         if not se and not sh2 and bt and not paras:inner=sh('Best time to go')+cards([('When to go',E(a),E(b)) for a,b in bt])
         out+=sec(inner,cls='tight' if out.count('<section')>1 else '')
+    if fn in GUIDES:u,t,d=GUIDES[fn];out+=sec(f'<p class="lede">{d} {tl(t+" →",u)}</p>',cls='tight')
     if fn in EXFAQ:out+=sec(sh('Questions people ask',eb='FAQ')+faq(EXFAQ[fn]),cls='tight')
     ctah=one(r'(?s)mj-final-cta.*?mj-heading">(.*?)</h2>',s) or 'Plan it with us';ctah=sc(tx(ctah))
     wa=WA+'?text='+re.sub(r'\s','%20',E(f"Hi YOLO, I'd like to plan: {title}").replace('&#x27;','%27'))
@@ -45,6 +46,10 @@ def exp_detail(fn):
     page(fn,title,desc.group(1) if desc else sub,'experience',out,'index.html#book',plan=wa)
     return True
 # Extra FAQs answering the questions Search Console shows people typing (growth log: docs/growth-log.md). Facts only from the page itself.
+# Journal road guides (p_95posts.py) linked from the matching experience pages
+GUIDES={'experience-shinku-la.html':('blog-manali-to-shinku-la.html','Read the Manali to Shinku La road guide','Driving yourself? Distances, opening months, permits and altitude tips are in our full guide.'),
+ 'experience-gompa.html':('blog-manali-to-shinku-la.html','Read the Manali to Shinku La road guide','Gonbo Rangjon is about 18 km beyond Shinku La. The route, distances and road conditions are in our full guide.'),
+ 'experience-solang.html':('blog-manali-snow-guide.html','Where to see snow near Manali','Coming in winter?')}
 EXFAQ={'experience-gompa.html':[
  ('Where is Gumbok Rangan?',['Gumbok Rangan (also spelt Gonbo Rangjon) stands in the Lungnak Valley of Ladakh, part of the greater Zanskar Range. It is reached from Jispa in Lahaul by driving north along the Manali–Leh Highway past Darcha and then turning into the Lungnak Valley.']),
  ('How high is Gumbok Rangan?',['The peak rises to around 5,000m. It stands alone as a single spire above the flat valley floor, which is why it looks so dramatic: there is no connected ridge around it.']),

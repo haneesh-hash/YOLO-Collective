@@ -30,16 +30,20 @@ page('experience-stargazing.html','Stargazing at Jispa: the Milky Way from YOLO 
 # ---------------- JOURNAL ----------------
 BL=json.load(open(R+'/data/blogs.json'));BL=BL if isinstance(BL,list) else list(BL.values())[0]
 BIMG={'winterlahaul.JPG':'winter','malana.jpg':'malana','nubra.jpg':'nubra','IMG_3238.webp':'dusk'}
+BIMG.update({'v2/blog_hero.jpg':'blog_hero','v2/winter.jpg':'winter','v2/hampta.jpg':'hampta'})  # posts with their own page
 FALL=['oldmanali','deck','night','kasol','homes_valley','exp_hero','dusk','nubra','social_wall','zanskar','hampta','tech','yolo2','rafting']
 cats=[];bi='';PJ=[]
 for i,p in enumerate(BL):
-    k=BIMG.get(os.path.basename(p['image']))or FALL[i%len(FALL)];c=p['category']
+    k=BIMG.get('/'.join(p['image'].split('/')[-2:])) or BIMG.get(os.path.basename(p['image']))or FALL[i%len(FALL)];c=p['category']
     if c not in cats:cats.append(c)
     feat=' class="feat"' if i==0 else ''
     body=p.get('body') or []
     if isinstance(body,str):
         try:body=json.loads(body)
         except Exception:body=[body]
+    if p.get('page'):  # standalone post page (p_95posts.py): link to it, keep it out of the in-page reader
+        bi+=f'''<a href="{E(p['page'])}"{feat} data-cat="{E(c)}"><div class="im">{img(k,p.get('imageAlt') or p['title'])}<span class="chip">{E(c)}</span></div><div class="bd"><span class="m"><span>{E(p['date'])}</span><span>{E(p['readTime'])}</span></span><h3>{E(p['title'])}</h3><p>{E(p['excerpt'][:170])}…</p><span class="go2">Read →</span></div></a>'''
+        continue
     PJ.append({'id':p['id'],'title':p['title'],'category':c,'date':p['date'],'readTime':p['readTime'],'img':(srcset(k),f'{IMGREL}/{k}.webp')[1],'alt':p.get('imageAlt') or p['title'],'body':body})
     bi+=f'''<a href="#story-{E(str(p['id']))}" data-id="{E(str(p['id']))}"{feat} data-cat="{E(c)}"><div class="im">{img(k,p.get('imageAlt') or p['title'])}<span class="chip">{E(c)}</span></div><div class="bd"><span class="m"><span>{E(p['date'])}</span><span>{E(p['readTime'])}</span></span><h3>{E(p['title'])}</h3><p>{E(p['excerpt'][:170])}…</p><span class="go2">Read →</span></div></a>'''
 fb='<div class="fbar rv" data-filter="bl" data-count="blcnt" data-one="story" data-many="stories"><button aria-pressed="true" data-c="all">All</button>'+''.join(f'<button aria-pressed="false" data-c="{E(c)}">{E(c)}</button>' for c in cats)+'</div>'

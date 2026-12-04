@@ -1,7 +1,46 @@
 [
   {
-    "id": 1,
+    "id": 19,
     "featured": true,
+    "category": "Road Guides",
+    "tag": "Shinku La",
+    "date": "December 4, 2026",
+    "readTime": "12 min read",
+    "title": "Manali to Shinku La: The Road Guide (Route, Distance & Permits)",
+    "excerpt": "About 137 km from Manali via the Atal Tunnel, Jispa and Darcha to a 5,091 m pass on the border of Zanskar. Real distances, when the pass is open, permits, altitude and the drive on to Gonbo Rangjon.",
+    "image": "assets/images/v2/blog_hero.jpg",
+    "imageAlt": "A jeep on a high, bare mountain road under a blue sky",
+    "page": "blog-manali-to-shinku-la.html"
+  },
+  {
+    "id": 20,
+    "featured": false,
+    "category": "Seasons",
+    "tag": "Winter",
+    "date": "December 4, 2026",
+    "readTime": "8 min read",
+    "title": "Where to See Snow Near Manali This Winter (2026–27)",
+    "excerpt": "Manali town is often green in December. Where the snow actually is: Solang, Sethan, Gulaba and Sissu through the Atal Tunnel, plus what is closed, road tips and a simple three-day snow plan.",
+    "image": "assets/images/v2/winter.jpg",
+    "imageAlt": "Snow-covered mountains in Lahaul at sunset",
+    "page": "blog-manali-snow-guide.html"
+  },
+  {
+    "id": 21,
+    "featured": false,
+    "category": "Travel Tips",
+    "tag": "Offbeat",
+    "date": "December 4, 2026",
+    "readTime": "9 min read",
+    "title": "Offbeat Places Near Manali: Quiet Villages, Waterfalls & Lahaul",
+    "excerpt": "Sethan, Jogini falls, Hamta, Gulaba, Naggar and Jana waterfall, and the valley on the other side of the Atal Tunnel. The places we send our own guests, all within a day of Old Manali.",
+    "image": "assets/images/v2/hampta.jpg",
+    "imageAlt": "A stream and pink wildflowers in a green Himalayan valley",
+    "page": "blog-offbeat-places-near-manali.html"
+  },
+  {
+    "id": 1,
+    "featured": false,
     "category": "Travel Tips",
     "tag": "Hostel Life",
     "date": "June 15, 2023",
