@@ -1,7 +1,7 @@
 # ---------------- ABOUT ----------------
 b=hero('jispa_hero','Glass domes by the Bhaga River at sunset','About us','Built for those who refuse to settle',
  'An experience-led hospitality collective from the Himalayas: social stays, quiet homes and domes under the Milky Way.',
- facts(('Since','2017'),('Valleys','Manali, Lahaul'),('Experiences','13'),('Average rating','<i>★</i> 4.9')),crumb=crumb(('Home','index.html'),('About',None)))
+ facts(('Since','2017'),('Valleys','Manali, Lahaul'),('Experiences','13'),('Google rating','<i>★</i> 4.2 · 637 reviews')),crumb=crumb(('Home','index.html'),('About',None)))
 b+=sec('<div class="split"><div class="rv"><p class="eyebrow">The vision</p><h2><span class="gt">Design, adventure and people</span></h2><p class="big" style="margin-top:22px">We build stays that respect their surroundings and bring people together.</p><p>Each property is made for its place: a social house in Old Manali, quiet homes in the orchards and the Parvati Valley, and architectural domes on the Bhaga River.</p></div><div class="im rv">'+img('warm2','A warm dome interior with the valley outside')+'</div></div>')
 TL=[('2017','One house, one idea','The YOLO Collective began on a mountain ridge in Himachal: a place where strangers arrive as travellers and leave as family.'),
  ('2019','The Parvati Valley','YOLO arrived in Kasol. Two valleys, one growing community.'),

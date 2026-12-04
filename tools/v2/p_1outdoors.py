@@ -36,7 +36,7 @@ GH_O=[("From Manali","3–4 hours"),("Distance","92 km"),("From Delhi","About 16
 
 b=hero('dusk','Glass domes on the Bhaga River at sunset, Jispa','YOLO Outdoors · Jispa, Lahaul','Glass domes on the Bhaga',
  'Heated geodesic domes on a private stretch of riverbank, 3,200 metres up in the Lahaul valley.',
- facts(('Altitude','3,200 m'),('From','₹10,000 a night'),('Season','March to mid-January'),('Rating','<i>★</i> 4.9 · 64 reviews'))+bk('28012'),
+ facts(('Altitude','3,200 m'),('From','₹10,000 a night'),('Season','March to mid-January'),('Rating',grate('outdoors')))+bk('28012'),
  crumb=crumb(('Home','index.html'),('Stays',None)),wx=('80%','70%'))
 b+=sec('<div class="split"><div class="rv"><p class="eyebrow">The place</p><h2><span class="gt">Where the road meets the river</span></h2><p class="big" style="margin-top:22px">Architectural domes set right on the bank of the Bhaga, where the green of Kullu gives way to the cold desert of Lahaul.</p><p>Every dome is heated, with proper beds and its own bathroom. Days are for the valley. Nights are for the sky. The river is always there.</p><div class="acts">'+tl('Read about Jispa','jispa.html')+'</div></div><div class="im rv">'+img('j_window','The Bhaga River and snowy cliffs seen through the glass of a dome')+'</div></div>')
 b+=sec(sh('Choose your dome','Five ways to stay on the riverbank. Every dome is heated, with a private bathroom.',rnav('rooms'))+rooms('rooms',DOMES,BK_O),cls='tight')

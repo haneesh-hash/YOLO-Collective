@@ -168,6 +168,9 @@ def oldhead(fn,title,desc):
             for o in (d if isinstance(d,list) else [d]):
                 if isinstance(o,dict) and o.get('@type') in LD_PATCH[fn]:
                     for k,v in LD_PATCH[fn][o['@type']].items():
+                        if isinstance(v,dict):  # e.g. aggregateRating: update the fields, only where the page already has one
+                            if k in o:o[k]={**o[k],**v}
+                            continue
                         old=o.get(k);old=old if isinstance(old,list) else [old] if old else []
                         o[k]=old+[i for i in v if i not in old]
             return m.group(1)+json.dumps(d,ensure_ascii=False)+m.group(3)
@@ -194,10 +197,14 @@ HEADFIX={'kasol.html':[(' YOLO Homes Kasol offers dedicated fibre internet, work
 GMAPS={'outdoors':'https://maps.google.com/?cid=3920631386342378305','social':'https://maps.google.com/?cid=14817072646108475311'}
 IG_OUT='https://www.instagram.com/yolo.outdoors/'
 # Structured data additions, merged into the page's existing JSON-LD blocks by @type (list values are appended)
+# Google Maps rating and review count, shown on the pages and in their schema. Update these when Google's numbers move.
+GRATE={'outdoors':('4.1','270'),'social':('4.3','367')}  # checked 2026-12-04
+def _agg(k):return {'aggregateRating':{'@type':'AggregateRating','ratingValue':GRATE[k][0],'bestRating':'5','ratingCount':GRATE[k][1]}}
 LD_PATCH={
- 'outdoors.html':{t:{'sameAs':[GMAPS['outdoors'],IG_OUT]} for t in ('LodgingBusiness','Campground')},
- 'social.html':{t:{'sameAs':[GMAPS['social']],'alternateName':['YOLO Backpackers Manali','YOLO Backpackers']} for t in ('LodgingBusiness','Hostel')},
+ 'outdoors.html':{t:{'sameAs':[GMAPS['outdoors'],IG_OUT],**_agg('outdoors')} for t in ('LodgingBusiness','Campground')},
+ 'social.html':{t:{'sameAs':[GMAPS['social']],'alternateName':['YOLO Backpackers Manali','YOLO Backpackers'],**_agg('social')} for t in ('LodgingBusiness','Hostel')},
 }
+def grate(k):return f'<i>★</i> {GRATE[k][0]} · {GRATE[k][1]} Google reviews'
 def gmaps(k,label='Read our reviews on Google'):
     return f'<p style="margin-top:18px"><a class="tl" href="{GMAPS[k]}" target="_blank" rel="noopener" data-gmaps="{k}">{label}</a></p>'
 # Instagram reels in a rail. Instagram's embed.js loads only when the rail scrolls near view; until then each card is a plain link.

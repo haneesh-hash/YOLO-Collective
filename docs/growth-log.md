@@ -80,6 +80,11 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - kasol.html stays as a destination guide (it gets search traffic) but no longer offers a stay there: new title "Kasol Travel Guide: Parvati Valley, Kheerganga Trek & Best Time to Visit". Expect "kasol workation" clicks to drop.
 - To bring Kasol back: see the comment above the commented-out page('homes.html', ...) in tools/v2/p_7kasolmanali.py.
 
+### 2026-12-04 (fourth round): ratings match Google
+- Outdoors now shows 4.1 · 270 Google reviews (was 4.9 · 64) and Social 4.3 · 367 (was 4.7 · 312), on the pages, the homepage, the Jispa guide and in the schema. About shows the combined Google rating, 4.2 from 637 reviews.
+- The numbers live in GRATE in tools/v2/gen.py (the homepage chips are in tools/v2/src/hp/t7.html). Update both when Google's numbers move.
+- Homes Manali still shows 4.9 · 87: it has no Google listing, so the source of that figure is unknown.
+
 ## Google Business Profiles (checked 2026-12-04)
 
 | Property | Listing | Rating | Notes |

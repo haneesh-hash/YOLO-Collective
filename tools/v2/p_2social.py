@@ -23,7 +23,7 @@ FAQ_S=[("What are the check-in and check-out times?",["Check in from 1:00 PM, ch
  ("What are the house rules?",["Quiet after 10 PM, no smoking indoors, and respect for everyone staying."])]
 b=hero('social_hero','The YOLO Social building in Old Manali','YOLO Social · Old Manali','A social house in Old Manali',
  'Balcony rooms, a café, a rooftop and a room to work, two minutes from the old market.',
- facts(('Altitude','2,050 m'),('From','₹799 a night'),('Open','All year'),('Rating','<i>★</i> 4.7 · 312 reviews'))+bk('28180'),crumb=crumb(('Home','index.html'),('Stays',None)))
+ facts(('Altitude','2,050 m'),('From','₹799 a night'),('Open','All year'),('Rating',grate('social')))+bk('28180'),crumb=crumb(('Home','index.html'),('Stays',None)))
 b+=sec('<div class="split"><div class="rv"><p class="eyebrow">The house</p><h2>Arrive alone, leave with friends</h2><p class="big" style="margin-top:22px">Work from the café in the morning, swap stories on the rooftop at dusk, and let the evening decide itself.</p><p>Built for solo travellers, remote workers and anyone who likes company. Simple, clean rooms, and a common space that does the rest.</p></div><div class="im rv">'+img('oldmanali','Old Manali houses and the snow peaks behind')+'</div></div>')
 b+=sec(sh('Rooms','Three kinds of room, all with an attached bathroom and a balcony.',rnav('srooms'))+srooms('srooms',SR,'#book')+'<p class="note">These room photos load from Booking.com, as they do on the live site. It would be better to host your own.</p>',cls='tight')
 b+=sec(sh('A day at Social','',rnav('days'))+days('days',DAY_S,'#fff','#fff'),cls='tight')
