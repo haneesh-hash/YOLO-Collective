@@ -101,7 +101,7 @@ FOOT=f'''<footer><div class="wrap">
   <div><b>Stays</b><a href="outdoors.html">Outdoors, Jispa</a><a href="social.html">Social, Old Manali</a><a href="homes-hub.html">Homes</a><a href="homes-manali.html">Homes, Manali</a></div>
   <div><b>Explore</b><a href="experience.html">Experiences</a><a href="experience-stargazing.html">Stargazing</a><a href="jispa.html">Jispa guide</a><a href="blog.html">Journal</a></div>
   <div><b>Company</b><a href="about.html">About us</a><a href="franchise.html">Franchise</a><a href="work-with-us.html">Work with us</a></div>
-  <div><b>Talk to us</b><a href="tel:+919816152788">+91 98161 52788</a><a href="mailto:hello@theyolocollective.com">hello@theyolocollective.com</a><a href="https://www.instagram.com/theyolocollective">Instagram</a><a href="https://www.instagram.com/yolo.outdoors/">Instagram, Outdoors</a></div>
+  <div><b>Talk to us</b><a href="tel:+919816152788">+91 98161 52788</a><a href="mailto:hello@theyolocollective.com">hello@theyolocollective.com</a><a href="https://www.instagram.com/the.yolo.collective">Instagram</a><a href="https://www.instagram.com/yolo.outdoors/">Instagram, Outdoors</a></div>
   <div><b>Reviews on Google</b><a href="https://maps.google.com/?cid=3920631386342378305" target="_blank" rel="noopener">YOLO Outdoors, Jispa</a><a href="https://maps.google.com/?cid=14817072646108475311" target="_blank" rel="noopener">YOLO Social, Old Manali</a></div>
  </div>
  <div class="big" aria-hidden="true">{BIGLOGO}</div>
@@ -179,7 +179,7 @@ def oldhead(fn,title,desc):
     return '\n'.join(dict.fromkeys(out))  # old pages repeated some tags (e.g. two canonicals on about/blog)
 SEO={
  'experience-gompa.html':('Gumbok Rangan (Gonbo Rangjon): Height, Location & Day Trip from Jispa | YOLO',
-  "Gumbok Rangan (Gonbo Rangjon) is a lone sacred peak of around 5,000m in Zanskar's Lungnak Valley, about 63 km from Jispa. Where it is, how to get there, best season (Jun–Oct) and our guided full-day trip."),
+  "Gumbok Rangan (Gonbo Rangjon) is a lone sacred peak of 5,520 m in Zanskar's Lungnak Valley, about 63 km from Jispa. Where it is, how to get there, best season (Jun–Oct) and our guided full-day trip."),
  'experience-stargazing.html':('Stargazing in Jispa: Milky Way Night Sky from a Dome at 3,200m | YOLO Outdoors',
   'See the Milky Way from your dome in Jispa, Lahaul: dark skies at 3,200m, no light pollution, by the Bhaga river. Included with every stay: best months, what you will see and tips for photographing it.'),
  # YOLO Homes Kasol is off the site for now (Dec 2026): the Kasol guide no longer sells a stay there
@@ -191,7 +191,8 @@ SEO={
 SEO['social.html']=('YOLO Social Old Manali (formerly YOLO Backpackers) | Hostel, Café & Co-working',
   'YOLO Social, formerly YOLO Backpackers Manali, is a social stay in Old Manali: balcony rooms, a café, a rooftop and a co-working room, two minutes from the old market. From ₹799 a night.')
 EXTRA_LD={}
-HEADFIX={'kasol.html':[(' YOLO Homes Kasol offers dedicated fibre internet, workstations, and a quiet environment designed for long-stay remote workers.','')],
+HEADFIX={'outdoors.html':[('"checkinTime": "14:00"','"checkinTime": "13:00"')],  # check-in is 1 PM (owner, 6 Dec 2026)
+ 'kasol.html':[(' YOLO Homes Kasol offers dedicated fibre internet, workstations, and a quiet environment designed for long-stay remote workers.','')],
  'homes-hub.html':[('YOLO Homes Kasol &amp; Manali','YOLO Homes Manali'),('YOLO Homes Kasol & Manali','YOLO Homes Manali')]}
 # Google Maps listings (Google Business Profiles) found on 2026-12-04. Neither YOLO Homes had a listing then.
 GMAPS={'outdoors':'https://maps.google.com/?cid=3920631386342378305','social':'https://maps.google.com/?cid=14817072646108475311'}

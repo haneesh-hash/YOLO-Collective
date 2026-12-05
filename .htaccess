@@ -7,7 +7,7 @@ RewriteRule ^homes\.html$ https://theyolocollective.com/homes-manali.html [R=302
 
 # Hide development files that are deployed alongside the site
 RedirectMatch 404 ^/\.(claude|vscode)(/|$)
-RedirectMatch 404 ^/(admin|api|dist|node_modules|tools)(/|$)
+RedirectMatch 404 ^/(admin|api|dist|node_modules|tools|docs)(/|$)
 RedirectMatch 404 ^/(logos?[_a-z0-9]*|logo_[a-z0-9_]+|capture_hd_logos[a-z0-9_]*|ad_boards_[a-z0-9_]+|sign_boards_[a-z0-9_]+|brand_guidelines|whatsapp_png|temp_check_images)\.html$
 RedirectMatch 404 ^/(config|server|skill-matcher|generate_dark_logos)\.js$
 RedirectMatch 404 \.(docx|zip|HEIC|heic|MOV|mov)$

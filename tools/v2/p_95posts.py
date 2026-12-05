@@ -36,7 +36,7 @@ POSTS={}  # fn -> (card title, image key, short line) for related links
 def post(fn,seo_title,desc,k,alt,eyebrow,h1,sub,fx,read,article,F,related,ctah,ctap,acts,date='2026-12-04',datestr='4 December 2026'):
     strip=lambda s:re.sub(r'<[^>]+>','',s)
     b=POSTCSS+hero(k,alt,eyebrow,h1,sub,facts(*fx),True,crumb(('Home','index.html'),('Journal','blog.html'),(E(h1) if len(h1)<40 else eyebrow.split(' · ')[-1],None)))
-    body=f'<article class="post"><p class="by">By the YOLO team in Jispa and Manali · Updated {datestr} · {read}</p>{article}'
+    body=f'<article class="post"><p class="by">By The YOLO Collective team, Jispa and Manali · Updated {datestr} · {read}</p>{article}'
     body+=h2('faq','Questions people ask')+faq(F)+'</article>'
     b+=sec(body)
     rl=''.join(f'<a href="{u}"><div class="im">{img(POSTS[u][1],"",sizes="(min-width:900px) 33vw, 100vw")}</div><span><b>{POSTS[u][0]}</b><small>{POSTS[u][2]}</small></span></a>' for u in related if u in POSTS)
@@ -110,7 +110,7 @@ A=f'''<p>Five years ago almost nobody drove to Shinku La. Today it is one of the
 <li><strong>Turn back</strong> if anyone has a bad headache, vomits or becomes confused. Going down is the cure.</li></ul>
 {tip('Our rule for guests:','we do not send anyone to Shinku La on the same day they arrive from Manali. Arrive, rest by the river, look at the stars, and go up the next morning.')}
 {h2('gonbo','Beyond the pass: Gonbo Rangjon and Lungnak')}
-<p>Most people take their photos at the top and turn around. Keep going for about 18 km down the Zanskar side and you reach the most striking mountain on the whole route: <a href="experience-gompa.html">Gonbo Rangjon</a>, also spelt Gumbok Rangan. It is a single tower of rock rising straight out of the flat floor of the Lungnak valley, with no ridge connected to it. The base sits at about 4,500 m, and the summit rises to somewhere between 5,000 and 5,500 m depending on the source (Wikipedia lists 5,520 m).</p>
+<p>Most people take their photos at the top and turn around. Keep going for about 18 km down the Zanskar side and you reach the most striking mountain on the whole route: <a href="experience-gompa.html">Gonbo Rangjon</a>, also spelt Gumbok Rangan. It is a single tower of rock rising straight out of the flat floor of the Lungnak valley, with no ridge connected to it. The base sits at about 4,500 m, and the summit rises to 5,520 m (18,110 ft).</p>
 <p>The peak is sacred to the Buddhist communities of Lungnak and Zanskar. Visitors walk the flat circuit at its base, clockwise, past mani walls and prayer flags. Nobody climbs it. Further north the road follows the Kurgiakh river through the first Zanskari villages towards Purne, the turn for the cave monastery of Phugtal, and on to Padum.</p>
 {fig('ladakh','A wide high-altitude valley of fields below snow peaks in Ladakh','North of the pass the landscape turns fully Ladakhi: dry, wide and very high.')}
 {h2('itinerary','Three ways to plan it')}

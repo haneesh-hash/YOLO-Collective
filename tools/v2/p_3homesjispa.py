@@ -13,7 +13,7 @@ FAQ_H=[("What are the check-in and check-out times?",["Check in from 2:00 PM, ch
  ("Can I stay longer?",["Yes. Stays of 7 nights or more get a better rate. Message us for details."])]
 b=hero('homes_balcony','A guest on a wooden balcony looking over the Manali valley','YOLO Homes · Manali','A home in the apple orchards',
  'Warm rooms, sunny balconies and quiet mornings above Old Manali.',
- facts(('Altitude','2,050 m'),('From','₹3,500 a night'),('Best','Mar–Jun, Sep–Nov'),('Rating','<i>★</i> 4.9 · 87 reviews'))+bk('homes'),crumb=crumb(('Home','index.html'),('Homes','homes-hub.html'),('Manali',None)),wx=('35%','40%'))
+ facts(('Altitude','2,050 m'),('From','₹3,500 a night'),('Best','Mar–Jun, Sep–Nov'),('Rating','<i>★</i> 4.9 · 87 reviews on Google and Booking.com'))+bk('homes'),crumb=crumb(('Home','index.html'),('Homes','homes-hub.html'),('Manali',None)),wx=('35%','40%'))
 b+=sec('<div class="split"><div class="rv"><p class="eyebrow">The home</p><h2><span class="gt">The view from the nook</span></h2><p class="big" style="margin-top:22px">Mornings start with birdsong, afternoons stretch out, and evenings are quiet.</p><p>Tucked into old apple orchards, away from the busy square, with Old Manali a short walk down the hill.</p></div><div class="im rv">'+img('homes_nook','A warm wooden doorway opening onto a deck and the mountains')+'</div></div>')
 b+=sec(sh('Rooms','Two kinds of room. Booking is by WhatsApp, so a person confirms your dates.',rnav('hrooms'))+rooms('hrooms',HR,'#book','Ask about dates'),cls='tight')
 b+=sec(sh('A slow day','',rnav('dayh'))+days('dayh',DAY_H,'var(--warm)','var(--warm-l)'),cls='tight')

@@ -93,6 +93,13 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - All three added to sitemap.xml. **Live 2026-12-04** (commit c39dc26); indexing requested for all three in GSC URL Inspection the same day.
 - What to watch (from 1 Jan 2027): GSC impressions for "manali to shinku la", "shinkula pass", "snow in manali", "offbeat places near manali"; whether "gumbok rangan" moves from position ~11 onto page one.
 
+### 2026-12-06: facts confirmed by the owner
+- Gumbok Rangan height 5,520 m everywhere (was ~5,000 m on the page, ~4,000 m on the experiences hub card, 5,000–5,500 m in the Shinku La post).
+- Outdoors check-in 1:00 PM in the FAQ and schema (was 12:00 noon in the FAQ, 14:00 in the schema).
+- Homes Manali rating labelled "on Google and Booking.com".
+- All Instagram links point to @the.yolo.collective (was instagram.com/theyolocollective on 32 links).
+- Audit and plan: docs/website-plan.md, docs/audit/, analytics record in docs/analytics/.
+
 ## Google Business Profiles (checked 2026-12-04)
 
 | Property | Listing | Rating | Notes |

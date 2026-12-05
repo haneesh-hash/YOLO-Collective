@@ -52,7 +52,7 @@ GUIDES={'experience-shinku-la.html':('blog-manali-to-shinku-la.html','Read the M
  'experience-solang.html':('blog-manali-snow-guide.html','Where to see snow near Manali','Coming in winter?')}
 EXFAQ={'experience-gompa.html':[
  ('Where is Gumbok Rangan?',['Gumbok Rangan (also spelt Gonbo Rangjon) stands in the Lungnak Valley of Ladakh, part of the greater Zanskar Range. It is reached from Jispa in Lahaul by driving north along the Manali–Leh Highway past Darcha and then turning into the Lungnak Valley.']),
- ('How high is Gumbok Rangan?',['The peak rises to around 5,000m. It stands alone as a single spire above the flat valley floor, which is why it looks so dramatic: there is no connected ridge around it.']),
+ ('How high is Gumbok Rangan?',['The summit is 5,520 m (18,110 ft); the valley floor at its base is about 4,500 m. It stands alone as a single spire above the flat valley floor, which is why it looks so dramatic: there is no connected ridge around it.']),
  ('How far is Gumbok Rangan from Jispa?',['About 63 km by road. The drive takes about three and a half hours each way (we leave at 6:00 AM and reach the first viewpoint around 9:30 AM), because parts of the Lungnak Valley road are an unpaved jeep track.']),
  ('How do you get to Gumbok Rangan from Jispa?',['It is a full-day trip. We leave Jispa at 6:00 AM, drive past Darcha into the Lungnak Valley, see the peak by about 9:30 AM, walk the 3–4 km base circuit, have lunch by the river and are back at the domes by about 5:00 PM.']),
  ('Can you climb Gumbok Rangan?',['No. The mountain is sacred to the Buddhist communities of the Lungnak and Zanskar valleys. Visitors walk the flat base circuit clockwise past mani walls and prayer flags; climbing is disrespectful and dangerous.']),
