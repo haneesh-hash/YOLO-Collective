@@ -1,0 +1,48 @@
+{
+  "updated": "2026-12-06T01:59:29+05:30",
+  "source": "YOLO team in Manali and Jispa",
+  "fresh_hours": 12,
+  "note": "About 1 foot of snow. After Solang only 4x4 vehicles are going up to Jispa.",
+  "segments": {
+    "manali-solang": {
+      "status": "open",
+      "note": ""
+    },
+    "solang-south": {
+      "status": "4x4",
+      "note": ""
+    },
+    "tunnel": {
+      "status": "4x4",
+      "note": ""
+    },
+    "north-keylong": {
+      "status": "4x4",
+      "note": ""
+    },
+    "keylong-jispa": {
+      "status": "4x4",
+      "note": ""
+    },
+    "jispa-darcha": {
+      "status": "unknown",
+      "note": ""
+    },
+    "darcha-shinku": {
+      "status": "closed",
+      "note": "Closed for the season"
+    },
+    "darcha-sarchu": {
+      "status": "closed",
+      "note": "Closed for the season"
+    },
+    "rohtang": {
+      "status": "closed",
+      "note": ""
+    },
+    "kunzum": {
+      "status": "closed",
+      "note": "Closed for the season"
+    }
+  }
+}

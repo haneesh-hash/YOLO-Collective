@@ -100,6 +100,14 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - All Instagram links point to @the.yolo.collective (was instagram.com/theyolocollective on 32 links).
 - Audit and plan: docs/website-plan.md, docs/audit/, analytics record in docs/analytics/.
 
+### 2026-12-06: Atal Tunnel road status page
+
+- New page **atal-tunnel-road-status.html** (in sitemap, linked from every footer and from the snow guide FAQ). Reels from the Atal Tunnel are going viral and nobody has a clear live status page, so this targets "atal tunnel road status today", "is atal tunnel open", "manali to keylong road status", "rohtang / shinku la / kunzum open".
+- Road board (10 stretches, Jispa its own stop) from data/road-status.json, updated from staff messages with tools/road_status.py (how-to: docs/road-status.md). If not updated for 12 hours, the page says "not confirmed" instead of showing an old status.
+- Live weather from Open-Meteo for 9 stops on an altitude profile, a "Should I drive today?" checker, share button, FAQ / WebPage / Breadcrumb schema.
+- New GA4 events: road_check (dest, car), road_stop (stop), road_share. Also watch whatsapp_click from this page.
+- Measure: GSC impressions and clicks for queries containing "atal tunnel" (baseline 0 for this URL); engaged sessions landing on this page; whether status updates on days of heavy snow bring spikes. Post the page link in IG stories on snow days with a UTM.
+
 ## Google Business Profiles (checked 2026-12-04)
 
 | Property | Listing | Rating | Notes |
