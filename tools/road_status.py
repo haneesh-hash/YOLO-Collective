@@ -89,6 +89,7 @@ def main():
     ap.add_argument('message', nargs='?', default='')
     ap.add_argument('--time', help='HH:MM IST today, or a full ISO time. Default: now.')
     ap.add_argument('--source', help='Where the update came from. Default: "YOLO team in Manali and Jispa".')
+    ap.add_argument('--hours', type=int, default=12, help='How many hours this update stays confirmed on the page. Default 12; use more when staff confirm it holds, e.g. 46 for "till tomorrow night".')
     ap.add_argument('--show', action='store_true', help='Print the current status and exit.')
     a = ap.parse_args()
     data = json.load(open(FILE))
@@ -110,6 +111,7 @@ def main():
             now = datetime.fromisoformat(a.time).astimezone(IST)
     data['updated'] = now.replace(microsecond=0).isoformat()
     data['source'] = a.source or 'YOLO team in Manali and Jispa'
+    data['fresh_hours'] = a.hours
     with open(FILE, 'w') as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
         f.write('\n')

@@ -34,6 +34,7 @@ Claude runs the steps below in a fresh worktree off origin/main, shows you the r
    - Roads (what to type): `manali` (Manali to Solang), `solang to tunnel`, `tunnel`, `sissu` or `keylong` (Sissu to Keylong), `jispa` (Keylong to Jispa), `jispa to darcha`, `shinku`, `leh`, `rohtang`, `spiti`.
    - Status: open, 4x4, closed, unknown. Text in (brackets) is the note for that road. `note: ...` at the end is the line at the top of the board.
    - "all open" sets every road. Roads you do not mention keep their last status. A new update without `note:` clears the old note.
+   - `--hours 46` when staff confirm the status holds longer (here: until tomorrow 11:59 pm for an update sent at 2 am). Default 12; every update resets it.
    - `--time 09:40` if the update is from earlier today; `--source "Lahaul and Spiti Police"` if you copied it from them (default: "YOLO team in Manali and Jispa").
    - If a part cannot be read, nothing is saved and it says which part.
 2. `PROD=1 python3 tools/v2/gen.py`
