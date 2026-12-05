@@ -108,6 +108,14 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - New GA4 events: road_check (dest, car), road_stop (stop), road_share. Also watch whatsapp_click from this page.
 - Measure: GSC impressions and clicks for queries containing "atal tunnel" (baseline 0 for this URL); engaged sessions landing on this page; whether status updates on days of heavy snow bring spikes. Post the page link in IG stories on snow days with a UTM.
 
+### 2026-12-06 (second round): Atal Tunnel page indexing and SEO
+
+- Search Console: indexing requested for atal-tunnel-road-status.html (it was "URL is unknown to Google") and sitemap.xml resubmitted.
+- Title shortened to "Atal Tunnel Road Status Today: Open or Closed? | YOLO", description cut to snippet length.
+- Getting-there sections of outdoors.html, jispa.html and manali.html, and the Shinku La post FAQ, now link to the status page.
+- tools/road_status.py now sets the page's sitemap lastmod on every road update.
+- Measure: URL Inspection status in a few days; GSC queries containing "atal tunnel".
+
 ## Google Business Profiles (checked 2026-12-04)
 
 | Property | Listing | Rating | Notes |
