@@ -47,7 +47,7 @@ b+=band('night','The Milky Way over a mountain ridge','Stargazing is included','
 b+=sec(sh('Everything you need','The comforts of a good hotel, in the wild.')+amen(AM_O))
 b+=sec(sh('Guest voices','',rnav('qo'))+quotes('qo',Q_O)+QNOTE+gmaps('outdoors'),cls='tight')
 b+=sec(sh('Seen on Instagram','Reels from guests and from us at the domes. Follow <a class="tl" href="'+IG_OUT+'" target="_blank" rel="noopener">@yolo.outdoors</a> for snow and sky updates.',rnav('reels'))+reels('reels',['DbFVqB2RkSY','DfBhu3jR49C','DegVGLopRDT','DTs-6JCE7Dn'],'yolo.outdoors'),cls='tight')
-b+=sec(sh('Getting here','Through the Atal Tunnel, open all year.')+gh(GH_O)+'<p class="lede" style="font-size:16px">Fill up at Tandi or Keylong. There is no fuel beyond Keylong.</p>',cls='tight')
+b+=sec(sh('Getting here','Through the Atal Tunnel, open all year.')+gh(GH_O)+'<p class="lede" style="font-size:16px">Fill up at Tandi or Keylong. There is no fuel beyond Keylong.</p>'+RDLINK,cls='tight')
 b+=sec(sh('Questions')+faq(FAQ_O),cls='tight')
 b+=cta('Your dome is waiting','Limited domes, open March to mid-January. Book online, or ask us anything on WhatsApp.',btn('Check dates','#book')+btn('Message us',WA+'?text=Hi%20YOLO%2C%20a%20question%20about%20the%20domes.',True,True))
 page('outdoors.html','YOLO Outdoors, Jispa: glass domes on the Bhaga River','Heated geodesic domes on the Bhaga River in Jispa, Lahaul, at 3,200 m. From ₹10,000 a night.','outdoors',b,BK_O)

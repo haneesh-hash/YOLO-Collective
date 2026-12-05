@@ -269,6 +269,7 @@ def sec(inner,cls='',style=''):
 def btn(t,u,g=False,blank=False):
     gg=' ghost' if g else '';bl=' target="_blank" rel="noopener"' if blank else ''
     return f'<a class="btn{gg}" href="{u}"{bl}>{t}</a>'
+RDLINK='<p class="lede" style="font-size:16px;margin-top:22px">Driving up in winter? Check <a href="atal-tunnel-road-status.html" style="color:var(--sky)">today\'s Atal Tunnel road status</a> and live weather before you leave.</p>'
 def tl(t,u):return f'<a class="tl" href="{u}">{t}</a>'
 QNOTE='<p class="note">These lines are copied from the current site and have no names or source. Swap in real Google or Booking.com reviews before launch.</p>'
 

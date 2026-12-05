@@ -113,6 +113,11 @@ def main():
     with open(FILE, 'w') as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
         f.write('\n')
+    sm = os.path.join(ROOT, 'sitemap.xml')
+    s = open(sm).read()
+    s2 = re.sub(r'(atal-tunnel-road-status\.html</loc>\s*<lastmod>)[^<]*', lambda m: m.group(1) + now.strftime('%Y-%m-%d'), s)
+    if s2 != s:
+        open(sm, 'w').write(s2)
     print('Saved', data['updated'])
     for c in changes:
         print('  ', c)
