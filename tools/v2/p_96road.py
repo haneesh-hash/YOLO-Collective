@@ -263,7 +263,7 @@ def rs_page():
     note=E(RS.get('note',''))
     extra=(rs_tiles()+f'<p class="rs-upd" id="rsUpd">Checked by our team on {RS_TS}{". "+note if note else ""}</p>'
            f'<div class="rs-acts"><a class="btn" href="#check">Check your trip</a><button type="button" class="btn ghost" id="rsShare">Share</button>{btn("WhatsApp us",wa,g=True,blank=True)}</div>')
-    b=RS_CSS+hero('winter','Snow on the road in Lahaul, north of the Atal Tunnel','Live road status · Manali to Jispa','Atal Tunnel road status today',
+    b=RS_CSS+hero('atal','The Atal Tunnel north portal building and the road into Lahaul','Live road status · Manali to Jispa','Atal Tunnel road status today',
         'Is the road open from Manali through the tunnel to Jispa? Our team checks it, and the weather at every stop is live.',extra,True,crumb(('Home','index.html'),('Atal Tunnel road status',None)))
     b=b.replace('<section class="ph short"','<section class="ph short rs-hero"',1)
     D=[(k,n) for k,n,_,_ in RS_DEST]
@@ -276,7 +276,7 @@ def rs_page():
     route=(sh('The road, stop by stop','Manali to Darcha in order. The coloured line is the road between two places. Tap a place for its weather today and the next two days.',eb='Step 2')
            +key+f'<div class="rs-prof-wrap rv">{rs_profile()}</div>'+rs_route()
            +'<h3 style="margin-top:clamp(56px,7vw,90px)">Passes beyond Jispa</h3><p class="lede" style="font-size:17px">These close first in winter and open last in summer.</p>'+rs_passes()
-           +'<p class="rs-src"><span id="rsSrc"></span> Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> forecast for each place and its altitude, updated every 15 minutes. It is a forecast, not a weather station.</p>')
+           +'<p class="rs-src"><span id="rsSrc"></span> Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> forecast for each place and its altitude, updated every 15 minutes. It is a forecast, not a weather station. Cover photo: <a href="https://commons.wikimedia.org/wiki/File:Atal_Tunnel_01_(cropped).jpg" target="_blank" rel="noopener">Atal Tunnel</a> by Jagseer S Sidhu, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons.</p>')
     b+=sec(route,cls='tight')
     T=[('Leave Manali early','The queue at the south portal builds from late morning, and the road is firmer before the sun is high. Aim to reach Solang by 8 or 9 am.'),
        ('Do not stop at the portals','Stopping inside the tunnel is not allowed, and cars stopping at the portals for photos and reels cause most of the jams. Park only where the police allow it.'),
@@ -309,7 +309,7 @@ def rs_page():
      {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':strip(' '.join(a))}} for q,a in F]},
      {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':SITE},{'@type':'ListItem','position':2,'name':'Atal Tunnel road status','item':SITE+RS_FN}]}]
     page(RS_FN,title,desc,'road',b)
-    p=f'{O}/{RS_FN}';s=open(p).read();te,de=E(title),E(desc);k='winter'
+    p=f'{O}/{RS_FN}';s=open(p).read();te,de=E(title),E(desc);k='atal'
     extra=(f'<link rel="canonical" href="{SITE}{RS_FN}"><meta property="og:type" content="website"><meta property="og:title" content="{te}"><meta property="og:description" content="{de}">'
            f'<meta property="og:url" content="{SITE}{RS_FN}"><meta property="og:image" content="{SITE}assets/images/v2/{k}.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{te}"><meta name="twitter:description" content="{de}"><meta name="twitter:image" content="{SITE}assets/images/v2/{k}.jpg">'
            '<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>')

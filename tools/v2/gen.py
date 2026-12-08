@@ -23,7 +23,7 @@ IM={'jispa_hero':('JispaHero.JPG',2200),'dusk':('IMG_9978 2.JPG',2200),'night':(
  'warm1':('jispa/IMG_6621.JPG',1400),'warm2':('jispa/IMG_6655.jpg',1200),'domecover':('domecover.JPG',1024),'lake':('IMG_3238.webp',1200),'ridge':('IMG_3230.webp',1400),'wall9':('yolowall9.jpeg',1400),
  'nubra':('nubra.webp',1200),'zanskar':('zanskar.JPG',1200),'yolo2':('yolo--2.jpg',1200),'shinku':('IMG_3241.webp',1200),'rohtang':('IMG_3684.webp',1200),'rafting':('raftingblog.jpg',1200),
  'solang':('IMG_3221.webp',1200),'hampta':('hampta.webp',1200),'bhrigu':('IMG_3682.webp',1200),
- 'kasol_river':(S+'/src/pv/kasol_big.jpg',1800),'winter_domes':('franshisehero.JPG',2000),'hadimba':('manalihero.jpg',1800),'ladakh':('workwithushero.JPG',2000),'ladakh2':('wwuhero.jpg',1600),'common':('IMG_3237.webp',1200)}
+ 'kasol_river':(S+'/src/pv/kasol_big.jpg',1800),'winter_domes':('franshisehero.JPG',2000),'hadimba':('manalihero.jpg',1800),'ladakh':('workwithushero.JPG',2000),'ladakh2':('wwuhero.jpg',1600),'common':('IMG_3237.webp',1200),'atal':(S+'/src/pv/atal_tunnel.jpg',2000)}
 # real photos of YOLO Outdoors, Jispa (sent by Haneesh)
 for _k in ['snowriver','loft','window','autumn','snowfall','deck','deckview','campus','campus_sun','swing','cottage','terrace']:IM['j_'+_k]=(S+'/src/pv/jispa/j_'+_k+'.jpg',2000)
 for k,(f,w) in IM.items():
