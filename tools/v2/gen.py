@@ -51,7 +51,7 @@ LOGO=re.sub(r'<\?xml.*?\?>','',LOGO).strip()
 WA='https://wa.me/919816152788';SF='https://bookingengine.stayflexi.com/?hotel_id='
 _SS={}
 # bump when a photo is replaced under the same name: images are cached for 7 days
-IMGV={'d_couples':'2','j_loft':'2'}
+IMGV={'d_couples':'2','j_loft':'2','j_riverdomes':'2'}
 def vq(k):return f'?v={IMGV[k]}' if k in IMGV else ''
 def srcset(k):
     """WebP copies of IMGREL/k.jpg at 480/800/1200 px and full width; returns the srcset string.
