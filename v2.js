@@ -103,3 +103,45 @@ lb.addEventListener('click',function(e){if(e.target===lb)close()});
 document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
 var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)show(i+(dx<0?1:-1))});
 })();
+
+/* room photo galleries: the card photo opens every photo of that dome; #photos-<dome> in the link opens it straight away (for WhatsApp) */
+(function(){var bs=[].slice.call(document.querySelectorAll('[data-rg]'));if(!bs.length)return;
+var WA='https://wa.me/919816152788?text=';
+var sh=document.createElement('div');sh.className='rg';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-labelledby','rg-t');
+sh.innerHTML='<div class="rg-h"><div><h2 id="rg-t"></h2><span></span></div><button type="button" class="rg-s">Share</button><button type="button" class="rg-x" aria-label="Close photos">×</button></div><div class="rg-g"></div><div class="rg-f"><span class="rp"></span><span class="acts2"><a class="btn ghost" target="_blank" rel="noopener">WhatsApp us</a><a class="btn">Check dates</a></span></div>';
+document.body.appendChild(sh);
+var lb=document.createElement('div');lb.className='lb rgv';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photo viewer');
+lb.innerHTML='<p></p><button type="button" class="lx" aria-label="Close">×</button><button type="button" class="lp" aria-label="Previous photo">‹</button><button type="button" class="ln2" aria-label="Next photo">›</button>';
+document.body.appendChild(lb);
+var g=sh.querySelector('.rg-g'),t=sh.querySelector('h2'),ct=sh.querySelector('.rg-h span'),rp=sh.querySelector('.rp'),wa=sh.querySelector('.btn.ghost'),bk=sh.querySelector('.rg-f .btn:not(.ghost)'),sb=sh.querySelector('.rg-s');
+var im=document.createElement('img'),cap=lb.querySelector('p'),cur=null,i=0,back=null,pushed=false;
+function src(n,s){return cur.dataset.base+cur.dataset.rg+'/'+(n<9?'0':'')+(n+1)+(s?'-s':'')+'.webp'}
+function fill(b){cur=b;var c=+b.dataset.rc,h='';t.textContent=b.dataset.rt;ct.textContent=c+' photos';
+ for(var n=0;n<c;n++)h+='<button type="button" aria-label="Open photo '+(n+1)+' of '+c+'"><img src="'+src(n,n>0)+'" alt="'+b.dataset.rt.replace(/"/g,'&quot;')+', photo '+(n+1)+' of '+c+'" loading="'+(n<5?'eager':'lazy')+'" decoding="async"></button>';
+ g.innerHTML='<div class="rg-in">'+h+'</div>';g.scrollTop=0;
+ rp.innerHTML=b.dataset.rp?'From <b>₹'+b.dataset.rp+'</b><small>a night + taxes</small>':'<b>'+b.dataset.rt+'</b>';
+ wa.href=WA+encodeURIComponent('Hi YOLO, I saw the '+b.dataset.rt+' photos. Is it free on my dates?');bk.href=b.dataset.bk||'#book';
+ [].forEach.call(g.querySelectorAll('button'),function(x,n){x.addEventListener('click',function(){view(n)})})}
+function open(b,push){back=document.activeElement;fill(b);if(!push){sh.style.transition='none';sh.offsetWidth}sh.classList.add('open');if(!push){sh.offsetWidth;sh.style.transition=''}document.documentElement.style.overflow='hidden';
+ var hs='#photos-'+b.dataset.rg;if(location.hash!==hs){if(push){history.pushState({rg:1},'',hs);pushed=true}else history.replaceState(null,'',hs)}
+ sh.querySelector('.rg-x').focus({preventScroll:true});window.yoloTrack&&yoloTrack('room_gallery_open',{room:b.dataset.rg})}
+function hide(){vclose();sh.classList.remove('open');document.documentElement.style.overflow='';back&&back.focus&&back.focus({preventScroll:true})}
+function close(){if(pushed){pushed=false;history.back();}else{history.replaceState(null,'',location.pathname+location.search);hide()}}
+window.addEventListener('popstate',function(){if(sh.classList.contains('open')&&!/^#photos-/.test(location.hash)){pushed=false;hide()}});
+function show(n){var c=+cur.dataset.rc;i=(n+c)%c;if(!im.parentNode)lb.insertBefore(im,cap);im.src=src(i);im.alt=cur.dataset.rt+', photo '+(i+1)+' of '+c;cap.textContent=(i+1)+' / '+c;
+ var nx=new Image();nx.src=src((i+1)%c)}
+function view(n){show(n);lb.classList.add('open');lb.querySelector('.lx').focus({preventScroll:true})}
+function vclose(){lb.classList.remove('open')}
+bs.forEach(function(b){b.addEventListener('click',function(){open(b,true)})});
+sh.querySelector('.rg-x').addEventListener('click',close);
+bk.addEventListener('click',function(){pushed=false;history.replaceState(null,'',location.pathname+location.search);hide()});
+sb.addEventListener('click',function(){var u=location.origin+location.pathname+'#photos-'+cur.dataset.rg,tt=cur.dataset.rt+' at YOLO Outdoors, Jispa';
+ if(navigator.share){navigator.share({title:tt,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){sb.textContent='Link copied';setTimeout(function(){sb.textContent='Share'},2000)})}});
+lb.querySelector('.lx').addEventListener('click',vclose);lb.querySelector('.lp').addEventListener('click',function(){show(i-1)});lb.querySelector('.ln2').addEventListener('click',function(){show(i+1)});
+lb.addEventListener('click',function(e){if(e.target===lb)vclose()});
+document.addEventListener('keydown',function(e){if(lb.classList.contains('open')){if(e.key==='Escape')vclose();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);return}
+ if(sh.classList.contains('open')&&e.key==='Escape')close()});
+var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)show(i+(dx<0?1:-1))});
+function fromHash(){var m=/^#photos-([a-z]+)$/.exec(location.hash);if(!m)return;var b=bs.filter(function(x){return x.dataset.rg===m[1]})[0];if(b&&!sh.classList.contains('open'))open(b,false)}
+fromHash();window.addEventListener('hashchange',fromHash);
+})();

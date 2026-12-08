@@ -2,7 +2,7 @@ from urllib.parse import quote
 import os,re,json,shutil,html
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(S));A=R+'/assets/images'
-PROD=os.environ.get('PROD')=='1';VER='7'
+PROD=os.environ.get('PROD')=='1';VER='8'
 if PROD:O=os.environ.get('OUT',R);IMGREL='assets/images/v2';FONTREL='assets/fonts';CSS='v2.css?v='+VER;JS='v2.js?v='+VER;TRK='v2-track.js?v='+VER;ACSS='v2-app.css?v='+VER;AJS='v2-app.js?v='+VER
 else:O=R+'/.claude/v2-sample/site';IMGREL='img';FONTREL='fonts';CSS='site.css';JS='site.js';TRK='';ACSS='app.css';AJS='app.js'
 os.makedirs(O+'/'+IMGREL,exist_ok=True)
@@ -32,6 +32,13 @@ for k,(f,w) in IM.items():
     im=Image.open(f if f.startswith('/') else f'{A}/{f}').convert('RGB');im.thumbnail((w,w*2));im.save(o,quality=78,optimize=True,progressive=True)
 for k in ['d_couples','d_vista','d_loft','d_family','d_cottage']:shutil.copy(f'{S}/src/hp/i2/{k}.jpg',f'{O}/{IMGREL}/{k}.jpg')
 for k in ['hero','outdoors','social','homes','night']:shutil.copy(f'{S}/src/hp/i4/{k}.jpg',f'{O}/{IMGREL}/home_{k}.jpg')
+# per-dome photo galleries (made by room_photos.py); opened from the room cards on outdoors.html
+RG={}
+for _k in sorted(os.listdir(S+'/src/rooms')) if os.path.isdir(S+'/src/rooms') else []:
+    _d=f'{O}/{IMGREL}/rooms/{_k}';os.makedirs(_d,exist_ok=True);_fs=sorted(f for f in os.listdir(f'{S}/src/rooms/{_k}') if f.endswith('.webp'))
+    for _f in _fs:
+        if not os.path.exists(f'{_d}/{_f}') or os.path.getmtime(f'{_d}/{_f}')<os.path.getmtime(f'{S}/src/rooms/{_k}/{_f}'):shutil.copy2(f'{S}/src/rooms/{_k}/{_f}',f'{_d}/{_f}')
+    RG[_k]=len([f for f in _fs if not f.endswith('-s.webp')])
 css=open(S+'/site.css').read().replace('url(fonts/','url('+FONTREL+'/')
 if PROD:
     open(O+'/v2.css','w').write(css);shutil.copy(S+'/site.js',O+'/v2.js');shutil.copy(S+'/track.js',O+'/v2-track.js');shutil.copy(S+'/app.css',O+'/v2-app.css');shutil.copy(S+'/app.js',O+'/v2-app.js')
@@ -244,13 +251,17 @@ def sh(h,lede='',right='',eb=''):
     e=('<p class="eyebrow">%s</p>'%eb) if eb else '';l=('<p class="lede">%s</p>'%lede) if lede else ''
     return f'<div class="sh rv"><div>{e}<h2><span class="gt">{h}</span></h2>{l}</div>{right}</div>'
 def rnav(i):return f'<div class="rnav" data-rail="{i}"><button data-d="0" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div>'
-def rooms(i,R,book,label='Check dates'):
+def rooms(i,R,book,label='Check dates',gal=None):
     c=''
-    for r in R:
+    for j,r in enumerate(R):
         n,d,g,u,k,ch=r[:6];pr=r[6] if len(r)>6 else ''
+        gk=gal[j] if gal and j<len(gal) else None
         chip=('<span class="chip">%s</span>'%ch) if ch else ''
         tag=f'<span class="rp">From <b>₹{pr}</b><small>a night + taxes</small></span>' if pr else f'<span style="color:var(--faint);font-size:14px">{ROOMTAG}</span>'
-        c+=f'<article class="room"><div class="im">{img(k,n+" room")}{chip}</div><div class="bd"><h3>{n}</h3><p>{d}</p><div class="meta"><span>{g}</span><span>{u}</span></div><div class="ft">{tag}<a class="btn" href="{book}">{label}</a></div></div></article>'
+        pic=f'{img(k,n+" room")}{chip}'
+        if gk and RG.get(gk):pic=f'<button type="button" class="rgo" data-rg="{gk}" data-rc="{RG[gk]}" data-rt="{E(n)}" data-rp="{pr}" data-bk="{book}" data-base="{IMGREL}/rooms/" aria-label="See all {RG[gk]} photos of {E(n)}">{pic}<span class="rgn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>{RG[gk]} photos</span></button>'
+        aid=f' id="dome-{gk}"' if gk else ''
+        c+=f'<article class="room"{aid}><div class="im">{pic}</div><div class="bd"><h3>{n}</h3><p>{d}</p><div class="meta"><span>{g}</span><span>{u}</span></div><div class="ft">{tag}<a class="btn" href="{book}">{label}</a></div></div></article>'
     return f'<div class="rail" id="{i}">{c}</div>'
 ROOMTAG='Heated'
 
