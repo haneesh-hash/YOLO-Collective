@@ -25,7 +25,7 @@ IM={'jispa_hero':('JispaHero.JPG',2200),'dusk':('IMG_9978 2.JPG',2200),'night':(
  'solang':('IMG_3221.webp',1200),'hampta':('hampta.webp',1200),'bhrigu':('IMG_3682.webp',1200),
  'kasol_river':(S+'/src/pv/kasol_big.jpg',1800),'winter_domes':('franshisehero.JPG',2000),'hadimba':('manalihero.jpg',1800),'ladakh':('workwithushero.JPG',2000),'ladakh2':('wwuhero.jpg',1600),'common':('IMG_3237.webp',1200),'atal':(S+'/src/pv/atal_tunnel.jpg',2000)}
 # real photos of YOLO Outdoors, Jispa (sent by Haneesh)
-for _k in ['snowriver','loft','window','autumn','snowfall','deck','deckview','campus','campus_sun','swing','cottage','terrace']:IM['j_'+_k]=(S+'/src/pv/jispa/j_'+_k+'.jpg',2000)
+for _k in ['snowriver','loft','window','autumn','snowfall','deck','deckview','campus','campus_sun','swing','cottage','terrace','riverdomes']:IM['j_'+_k]=(S+'/src/pv/jispa/j_'+_k+'.jpg',2000)
 for k,(f,w) in IM.items():
     o=f'{O}/{IMGREL}/{k}.jpg'
     if os.path.exists(o):continue
