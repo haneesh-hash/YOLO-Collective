@@ -1,28 +1,28 @@
 {
-  "updated": "2026-12-08T20:37:37+05:30",
+  "updated": "2026-12-08T20:41:35+05:30",
   "source": "YOLO team in Manali and Jispa",
-  "fresh_hours": 38,
-  "note": "About 1 foot of snow. After Solang only 4x4 vehicles are going up to Jispa. Shinku La is open for 4x4 with snow chains.",
+  "fresh_hours": 27,
+  "note": "About 1 foot of snow. Regular cars can go up to Jispa with snow chains, today and tomorrow. Beyond Jispa only 4x4. Shinku La is open for 4x4 with snow chains.",
   "segments": {
     "manali-solang": {
       "status": "open",
       "note": ""
     },
     "solang-south": {
-      "status": "4x4",
-      "note": ""
+      "status": "open",
+      "note": "With snow chains"
     },
     "tunnel": {
-      "status": "4x4",
-      "note": ""
+      "status": "open",
+      "note": "With snow chains"
     },
     "north-keylong": {
-      "status": "4x4",
-      "note": ""
+      "status": "open",
+      "note": "With snow chains"
     },
     "keylong-jispa": {
-      "status": "4x4",
-      "note": ""
+      "status": "open",
+      "note": "With snow chains"
     },
     "jispa-darcha": {
       "status": "4x4",
