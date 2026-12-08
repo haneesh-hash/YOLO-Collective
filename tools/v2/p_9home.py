@@ -13,8 +13,8 @@ if PROD:
     h=open(S+'/src/hp/t7.html').read()
     fonts=''.join(f"@font-face{{font-family:{n};font-weight:{w};font-display:swap;src:url({FONTREL}/{n.lower()}-{w}-latin.woff2) format('woff2')}}" for n,w in [('Inter',400),('Inter',500),('Outfit',300),('Outfit',600),('Outfit',800)])
     imgs={k:f'{IMGREL}/home_{k}.jpg' for k in ['hero','outdoors','social','homes','night']}
-    for k in ['d_couples','d_vista','d_loft','d_family','d_cottage']:srcset(k);imgs[k]=f'{IMGREL}/{k}.webp'
-    srcset('j_loft');imgs['d_loft']=f'{IMGREL}/j_loft.webp'
+    for k in ['d_couples','d_vista','d_loft','d_family','d_cottage']:srcset(k);imgs[k]=f'{IMGREL}/{k}.webp'+vq(k)
+    srcset('j_loft');imgs['d_loft']=f'{IMGREL}/j_loft.webp'+vq('j_loft')
     HIMG={'outdoors':'j_autumn'}  # card photo overrides (real photos)
     for k,v in HIMG.items():imgs[k]=f'{IMGREL}/{v}.jpg'
     dd=json.load(open(R+'/data/experiences.json'));dd=dd if isinstance(dd,list) else list(dd.values())[0]

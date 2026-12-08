@@ -576,7 +576,7 @@ b.addEventListener('click',()=>{if(navigator.clipboard&&window.isSecureContext)n
 </div></footer>
 
 <script>
-const IMG={"hero": "assets/images/v2/home_hero.jpg", "outdoors": "assets/images/v2/j_autumn.jpg", "social": "assets/images/v2/home_social.jpg", "homes": "assets/images/v2/home_homes.jpg", "night": "assets/images/v2/home_night.jpg", "d_couples": "assets/images/v2/d_couples.webp", "d_vista": "assets/images/v2/d_vista.webp", "d_loft": "assets/images/v2/j_loft.webp", "d_family": "assets/images/v2/d_family.webp", "d_cottage": "assets/images/v2/d_cottage.webp"};const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const IMG={"hero": "assets/images/v2/home_hero.jpg", "outdoors": "assets/images/v2/j_autumn.jpg", "social": "assets/images/v2/home_social.jpg", "homes": "assets/images/v2/home_homes.jpg", "night": "assets/images/v2/home_night.jpg", "d_couples": "assets/images/v2/d_couples.webp?v=2", "d_vista": "assets/images/v2/d_vista.webp", "d_loft": "assets/images/v2/j_loft.webp?v=2", "d_family": "assets/images/v2/d_family.webp", "d_cottage": "assets/images/v2/d_cottage.webp"};const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $$('[data-i]').forEach(e=>e.src=IMG[e.dataset.i]);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
 /* entrance */

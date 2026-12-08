@@ -50,6 +50,9 @@ LOGO=re.sub(r'<\?xml.*?\?>','',LOGO).strip()
 
 WA='https://wa.me/919816152788';SF='https://bookingengine.stayflexi.com/?hotel_id='
 _SS={}
+# bump when a photo is replaced under the same name: images are cached for 7 days
+IMGV={'d_couples':'2','j_loft':'2'}
+def vq(k):return f'?v={IMGV[k]}' if k in IMGV else ''
 def srcset(k):
     """WebP copies of IMGREL/k.jpg at 480/800/1200 px and full width; returns the srcset string.
     The .jpg stays as src for any browser without srcset/WebP support."""
@@ -59,7 +62,7 @@ def srcset(k):
         name=f'{k}.webp' if w==W else f'{k}-{w}.webp';p=f'{O}/{IMGREL}/{name}'
         if not os.path.exists(p) or os.path.getmtime(p)<os.path.getmtime(src):
             (im if w==W else im.resize((w,round(H*w/W)),Image.LANCZOS)).save(p,'WEBP',quality=74,method=6)
-        out.append(f'{IMGREL}/{name} {w}w')
+        out.append(f'{IMGREL}/{name}{vq(k)} {w}w')
     _SS[k]=', '.join(out);return _SS[k]
 def gallery(items):
     out='<div class="gal rv" data-gal>'
@@ -68,7 +71,7 @@ def gallery(items):
     return out+'</div>'
 def img(k,alt,eager=False,sizes='100vw'):
     lz=' fetchpriority="high"' if eager else ' loading="lazy"'
-    return f'<img src="{IMGREL}/{k}.jpg" srcset="{srcset(k)}" sizes="{sizes}" alt="{E(alt)}"{lz} decoding="async">'
+    return f'<img src="{IMGREL}/{k}.jpg{vq(k)}" srcset="{srcset(k)}" sizes="{sizes}" alt="{E(alt)}"{lz} decoding="async">'
 
 # ---------- layout ----------
 NAV=[('stays','Stays',[('outdoors.html','YOLO Outdoors','Glass domes on the river, Jispa'),('social.html','YOLO Social','Social stay, Old Manali'),('homes-hub.html','YOLO Homes','Private homes, Manali')]),
