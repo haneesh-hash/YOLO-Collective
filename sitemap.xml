@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://theyolocollective.com/</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>1.0</priority>
     </url>
     <url>
@@ -52,72 +52,67 @@
     </url>
     <url>
         <loc>https://theyolocollective.com/experience.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/experience-bhrigu.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/experience-gompa.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/experience-hampta.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/experience-ladakh.html</loc>
-        <lastmod>2026-12-03</lastmod>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://theyolocollective.com/experience-ladakh-circuit.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/experience-manali-jispa.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/experience-rafting.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/experience-rohtang.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/experience-shinku-la.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/experience-solang.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/experience-stargazing.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/experience-twin-lakes.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/experience-zanskar.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -142,12 +137,12 @@
     </url>
     <url>
         <loc>https://theyolocollective.com/blog-manali-to-shinku-la.html</loc>
-        <lastmod>2026-12-04</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://theyolocollective.com/blog-manali-snow-guide.html</loc>
-        <lastmod>2026-12-04</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -157,8 +152,23 @@
     </url>
     <url>
         <loc>https://theyolocollective.com/atal-tunnel-road-status.html</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-10</lastmod>
         <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://theyolocollective.com/experience-lahaul-winter.html</loc>
+        <lastmod>2026-12-10</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://theyolocollective.com/experience-winter-spiti.html</loc>
+        <lastmod>2026-12-10</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://theyolocollective.com/experience-spiti-circuit.html</loc>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.8</priority>
     </url>
 </urlset>

@@ -96,30 +96,30 @@ RS_CSS='''<style>
 .rs-hero .sub{max-width:30em}
 .rs-glance{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px;max-width:720px}
 .rs-glance .tile{padding:14px 14px 12px;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px var(--line2),inset 0 3px 0 var(--c);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.rs-glance small{display:block;font:400 12.5px/1.3 Inter,sans-serif;color:var(--faint);min-height:2.6em}
+.rs-glance small{display:block;font:400 12.5px/1.3 Inter,"Inter fb",sans-serif;color:var(--faint);min-height:2.6em}
 .rs-glance b{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:clamp(16px,2vw,21px);line-height:1.15;color:var(--c)}
 .rs-glance b i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;animation:rsP 2.2s ease-out infinite}
-.rs-glance em{display:block;font:400 12px Inter,sans-serif;font-style:normal;color:var(--faint);margin-top:4px}.rs-glance em:empty{display:none}
+.rs-glance em{display:block;font:400 12px Inter,"Inter fb",sans-serif;font-style:normal;color:var(--faint);margin-top:4px}.rs-glance em:empty{display:none}
 @keyframes rsP{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
 @media (prefers-reduced-motion:reduce){.rs-glance b i{animation:none}}
-.rs-upd{margin-top:14px;font:400 14px/1.5 Inter,sans-serif;color:var(--dim);max-width:720px}
+.rs-upd{margin-top:14px;font:400 14px/1.5 Inter,"Inter fb",sans-serif;color:var(--dim);max-width:720px}
 .rs-upd.warn{color:var(--warm-l)}.rs-upd.warn b{color:var(--warm)}
 .rs-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.rs-acts .btn{min-height:46px;font-size:15px;padding:0 18px}
-.pill{display:inline-flex;align-items:center;gap:8px;flex:none;padding:7px 12px;font:500 13px Inter,sans-serif;color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:8px;flex:none;padding:7px 12px;font:500 13px Inter,"Inter fb",sans-serif;color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .old .rt-road .pill,.old .rs-pass .pill,.old .rs-prof .seg{opacity:.5}
 .old .rt-road .pill span:after,.old .rs-pass .pill span:after{content:" (last update)";font-weight:400}
 .rs-chk{display:grid;gap:26px;margin-top:30px}
 @media(min-width:900px){.rs-chk{grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}}
 .rs-chk fieldset{border:0;padding:0;min-width:0}.rs-chk fieldset+fieldset{margin-top:22px}
-.rs-chk legend{font:500 12.5px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--warm-l);margin-bottom:12px}
+.rs-chk legend{font:500 12.5px Inter,"Inter fb",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--warm-l);margin-bottom:12px}
 .rs-opts{display:flex;flex-wrap:wrap;gap:8px}.rs-opts label{position:relative}
 .rs-opts input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
 .rs-opts span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;box-shadow:inset 0 0 0 1px var(--line2);font-size:16px;transition:box-shadow .2s,background .2s,color .2s}
 .rs-opts input:checked+span{background:var(--sky);color:#000;box-shadow:inset 0 0 0 1px var(--sky);font-weight:500}
 .rs-opts input:focus-visible+span{outline:2px solid var(--sky);outline-offset:3px}
 .rs-res{padding:clamp(22px,3vw,34px);box-shadow:inset 0 0 0 1px var(--c),0 18px 60px -30px var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);transition:box-shadow .3s,background .3s}
-.rs-res .v{display:flex;align-items:center;gap:12px;font:600 clamp(28px,3vw,38px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;color:#fff}
+.rs-res .v{display:flex;align-items:center;gap:12px;font:600 clamp(28px,3vw,38px)/1.1 Outfit,"Outfit fb",sans-serif;letter-spacing:-.02em;color:#fff}
 .rs-res .v i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
 .rs-res .vp{color:var(--dim);margin-top:12px;font-size:17px}
 .rs-res .btn{margin-top:20px}
@@ -127,15 +127,15 @@ RS_CSS='''<style>
 @media(min-width:900px){.rs-prof-wrap{display:block;margin-top:34px}}
 .rs-prof{display:block;width:100%;height:auto;overflow:visible}
 .rs-prof .ridge{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.5;stroke-dasharray:4 5}
-.rs-prof .rl{font:400 12px Inter,sans-serif;fill:var(--faint)}
+.rs-prof .rl{font:400 12px Inter,"Inter fb",sans-serif;fill:var(--faint)}
 .rs-prof .seg{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round}
 .rs-prof .seg.tun{stroke-dasharray:2 9}
 .rs-prof .stop{cursor:pointer}.rs-prof .hit{fill:transparent}
 .rs-prof .dot{fill:#000;stroke:#fff;stroke-width:2.5;transition:fill .2s}
 .rs-prof .stop:hover .dot{fill:var(--sky)}.rs-prof .stop.home .dot{stroke:var(--warm);fill:var(--warm)}
-.rs-prof .t{font:600 15px Outfit,sans-serif;fill:#fff}.rs-prof .sn{font:500 12px Inter,sans-serif;fill:var(--sky-l)}
-.rs-prof .nm{font:400 13px Inter,sans-serif;fill:var(--dim)}.rs-prof .home .nm{fill:var(--warm-l);font-weight:500}
-.rs-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font:400 13px Inter,sans-serif;color:var(--faint)}
+.rs-prof .t{font:600 15px Outfit,"Outfit fb",sans-serif;fill:#fff}.rs-prof .sn{font:500 12px Inter,"Inter fb",sans-serif;fill:var(--sky-l)}
+.rs-prof .nm{font:400 13px Inter,"Inter fb",sans-serif;fill:var(--dim)}.rs-prof .home .nm{fill:var(--warm-l);font-weight:500}
+.rs-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font:400 13px Inter,"Inter fb",sans-serif;color:var(--faint)}
 .rs-key span{display:inline-flex;align-items:center;gap:7px}.rs-key i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .rt{list-style:none;padding:0;margin-top:22px;max-width:860px}
 .rt-stop summary{position:relative;display:flex;align-items:center;gap:14px;padding:16px 34px 16px 46px;list-style:none;cursor:pointer;min-height:68px}
@@ -147,10 +147,10 @@ RS_CSS='''<style>
 .rt-stop summary:hover{background:var(--glass)}
 .rt-stop .nm{flex:1;min-width:0}.rt-stop .nm b{display:block;font-size:21px;line-height:1.2}
 .rt-stop .nm small{display:block;color:var(--faint);font-size:14px;line-height:1.4}
-.rt-stop .tag{display:inline-block;margin-top:6px;font:500 12px Inter,sans-serif;color:var(--warm-l);text-decoration:none;box-shadow:inset 0 -1px 0 var(--warm)}
+.rt-stop .tag{display:inline-block;margin-top:6px;font:500 12px Inter,"Inter fb",sans-serif;color:var(--warm-l);text-decoration:none;box-shadow:inset 0 -1px 0 var(--warm)}
 .rt-stop .w{display:flex;align-items:center;gap:8px;text-align:right;flex:none}
 .rt-stop .w svg{width:30px;height:30px;stroke:var(--sky-l);fill:none;stroke-width:1.6;stroke-linecap:round}
-.rt-stop .w .t{display:block;font-size:23px;font-weight:600;line-height:1.1}.rt-stop .w .sn{display:block;font:500 12.5px Inter,sans-serif;color:var(--sky-l);white-space:nowrap}
+.rt-stop .w .t{display:block;font-size:23px;font-weight:600;line-height:1.1}.rt-stop .w .sn{display:block;font:500 12.5px Inter,"Inter fb",sans-serif;color:var(--sky-l);white-space:nowrap}
 .rt-stop .more{padding:4px 0 22px 46px}
 .rt-stop .cd{color:var(--dim);font-size:16px;margin-bottom:12px}
 .rt-road{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0 12px 46px;min-height:62px}
@@ -161,18 +161,18 @@ RS_CSS='''<style>
 .nt{display:block;font-style:normal;color:var(--dim);font-size:14px;margin-top:3px}.nt:empty{display:none}
 .rs-pass{list-style:none;padding:0;margin-top:24px;max-width:860px;border-top:1px solid var(--line)}
 .rs-pass li{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.rs-pass .rd{flex:1;min-width:0}.rs-pass .pw{font:500 14px Inter,sans-serif;color:var(--sky-l);white-space:nowrap}
+.rs-pass .rd{flex:1;min-width:0}.rs-pass .pw{font:500 14px Inter,"Inter fb",sans-serif;color:var(--sky-l);white-space:nowrap}
 .rs-days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:460px}
 .rs-days div{padding:12px 8px;box-shadow:inset 0 0 0 1px var(--line);text-align:center}
-.rs-days b{display:block;font:500 13px Inter,sans-serif;color:var(--faint)}
+.rs-days b{display:block;font:500 13px Inter,"Inter fb",sans-serif;color:var(--faint)}
 .rs-days svg{width:30px;height:30px;margin:6px auto;stroke:var(--sky-l);fill:none;stroke-width:1.6;stroke-linecap:round}
-.rs-days span{display:block;font-size:16px}.rs-days small{display:block;color:var(--sky-l);font:500 12.5px Inter,sans-serif;min-height:17px}
+.rs-days span{display:block;font-size:16px}.rs-days small{display:block;color:var(--sky-l);font:500 12.5px Inter,"Inter fb",sans-serif;min-height:17px}
 .rs-warn{margin-top:12px;font-size:15px;color:var(--warm-l);max-width:36em}.rs-warn:empty{display:none}
-.rs-src{margin-top:18px;font:400 12.5px/1.5 Inter,sans-serif;color:var(--faint)}.rs-src a{color:var(--faint)}
+.rs-src{margin-top:18px;font:400 12.5px/1.5 Inter,"Inter fb",sans-serif;color:var(--faint)}.rs-src a{color:var(--faint)}
 .rs-tips{display:grid;gap:18px;margin-top:30px;counter-reset:t}
 @media(min-width:760px){.rs-tips{grid-template-columns:repeat(2,1fr)}}@media(min-width:1100px){.rs-tips{grid-template-columns:repeat(3,1fr)}}
 .rs-tips div{padding:24px;box-shadow:inset 0 0 0 1px var(--line)}
-.rs-tips div:before{counter-increment:t;content:"0" counter(t);display:block;font:500 13px Inter,sans-serif;color:var(--warm-l);margin-bottom:10px}
+.rs-tips div:before{counter-increment:t;content:"0" counter(t);display:block;font:500 13px Inter,"Inter fb",sans-serif;color:var(--warm-l);margin-bottom:10px}
 .rs-tips h3{font-size:21px}.rs-tips p{color:var(--dim);font-size:16px;margin-top:8px}
 @media(max-width:520px){.rs-glance{gap:6px}.rs-glance .tile{padding:12px 10px 10px}.rs-glance small{font-size:11.5px}
  .rt-stop summary{padding-right:28px}.rt-stop .nm b{font-size:19px}.rt-stop .w svg{display:none}
@@ -296,7 +296,7 @@ def rs_page():
        ('What should I do if I get stuck near the tunnel?',['Stay in your vehicle, keep warm and follow what the police tell you. In an emergency call 112. You can also call or WhatsApp us on +91 98161 52788 and we will tell you what we know.'])]
     b+=sec(sh('Questions people ask',eb='FAQ')+faq(F),cls='tight')
     b+=cta('Stay a night on either side','If the road closes, you will want a warm bed close by. YOLO Social and YOLO Homes are in Manali, and our domes are in Jispa, 92 km on through the tunnel.',
-           btn('YOLO Outdoors, Jispa','outdoors.html')+btn('YOLO Social, Old Manali','social.html',g=True)+btn('YOLO Homes, Manali','homes-manali.html',g=True))
+           btn('YOLO Outdoors, Jispa','outdoors.html')+btn('YOLO Social, Old Manali','social.html',g=True)+btn('YOLO Homes, Manali','homes-manali.html',g=True)+btn('Lahaul in Winter trip','experience-lahaul-winter.html',g=True))
     js=(RS_JS.replace('__DATA__',json.dumps(RS,ensure_ascii=False)).replace('__NAME__',json.dumps(RS_NAME))
         .replace('__STOP__',json.dumps([list(s) for s in RS_WX])).replace('__DEST__',json.dumps([[k,n,s,w] for k,n,s,w in RS_DEST])))
     b+=js

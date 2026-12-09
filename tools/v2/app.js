@@ -47,3 +47,37 @@
   /* in-page links (e.g. Book → #book) should not land under the header */
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&top)top.classList.remove('away')});
 })();
+
+/* experience pages: enquiry sheet (posts to the same Notion endpoint as the contact form), shareable card, WhatsApp tracking */
+(function(){
+  var bk=document.getElementById('xbook'),sh=document.getElementById('xshare');if(!bk||!sh)return;
+  var T=bk.dataset.title,U=bk.dataset.url,P=bk.dataset.price||'',EP=bk.dataset.endpoint||'',last;
+  function trk(n,p){try{window.yoloTrack&&window.yoloTrack(n,p||{})}catch(e){}}
+  function open(el){last=document.activeElement;el.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(function(){el.classList.add('on')});var f=el.querySelector('input:not(.hp input),button.btn');f&&f.focus({preventScroll:true})}
+  function close(el){el.classList.remove('on');setTimeout(function(){el.hidden=true},200);document.documentElement.style.overflow='';last&&last.focus&&last.focus({preventScroll:true})}
+  document.querySelectorAll('[data-xbook]').forEach(function(b){b.addEventListener('click',function(){trk('experience_book_open',{link_text:T});open(bk)})});
+  document.querySelectorAll('[data-xshare]').forEach(function(b){b.addEventListener('click',function(){open(sh)})});
+  [bk,sh].forEach(function(el){el.addEventListener('click',function(e){if(e.target===el||e.target.closest('[data-xclose]'))close(el)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){[bk,sh].forEach(function(el){if(!el.hidden)close(el)})}});
+  /* share card */
+  var txt=T+' with YOLO'+(P?' ('+P+')':'')+'. Have a look:',wa=sh.querySelector('[data-xsw]'),cm=sh.querySelector('[data-xcm]'),nb=sh.querySelector('[data-xnative]');
+  wa.href='https://wa.me/?text='+encodeURIComponent(txt+' '+U);
+  wa.addEventListener('click',function(){trk('experience_share',{cta_location:'whatsapp',link_url:U})});
+  if(!navigator.share)nb.hidden=true;
+  nb.addEventListener('click',function(){navigator.share({title:T,text:txt,url:U}).then(function(){trk('experience_share',{cta_location:'native',link_url:U})}).catch(function(){})});
+  sh.querySelector('[data-xcopy]').addEventListener('click',function(){
+    function ok(){cm.textContent='Link copied';trk('experience_share',{cta_location:'copy',link_url:U})}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(U).then(ok,function(){cm.textContent=U});else cm.textContent=U});
+  /* enquiry form */
+  var f=bk.querySelector('.xform'),m=bk.querySelector('.xmsg'),ok=bk.querySelector('.xok');
+  f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]');if(b.getAttribute('aria-disabled')==='true')return;
+    var d=Object.fromEntries(new FormData(f)),name=(d.name||'').trim(),phone=(d.phone||'').trim();
+    if(!name||(phone.match(/\d/g)||[]).length<6){m.textContent='Please add your name and a phone number we can reach.';return}
+    if(!EP){m.textContent='Sample only: nothing was sent.';return}
+    var msg='Trip enquiry: '+T+'\nPage: '+U+'\nPrice shown: '+(P||'-')+'\nTravel dates: '+((d.dates||'').trim()||'not given')+'\nGuests: '+((d.guests||'').trim()||'not given')+'\nNotes: '+((d.notes||'').trim()||'-');
+    b.setAttribute('aria-disabled','true');m.textContent='Sending…';
+    fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,message:msg,website:d.website||''})})
+     .then(function(r){if(!r.ok)throw new Error('Server error');f.hidden=true;ok.hidden=false;trk('generate_lead',{form_id:'experience_enquiry',link_text:T})})
+     .catch(function(){m.textContent='Something went wrong. Please try again, or message us on WhatsApp.'})
+     .then(function(){b.removeAttribute('aria-disabled')})});
+})();

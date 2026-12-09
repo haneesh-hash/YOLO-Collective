@@ -12,11 +12,11 @@
 @media(min-width:900px){:root{--g:clamp(40px,5vw,80px)}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;background:#000}
-body{font:300 18px/1.6 Outfit,system-ui,sans-serif;color:#fff;background:#000;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font:300 18px/1.6 Outfit,"Outfit fb",system-ui,sans-serif;color:#fff;background:#000;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 b,strong{font-weight:600}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
-h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;text-wrap:balance}
+h1,h2,h3{font-family:Outfit,"Outfit fb",sans-serif;font-weight:600;text-wrap:balance}
 h2{font-size:clamp(38px,5.4vw,76px);line-height:.98;letter-spacing:-.045em}
 h3{font-size:clamp(24px,2.2vw,32px);line-height:1.05;letter-spacing:-.03em}
 :focus-visible{outline:2px solid var(--sky);outline-offset:4px}
@@ -25,7 +25,7 @@ h3{font-size:clamp(24px,2.2vw,32px);line-height:1.05;letter-spacing:-.03em}
 .wrap{max-width:var(--max);margin:0 auto}
 section{position:relative;padding:clamp(96px,12vw,170px) var(--g)}
 .lede{font-size:clamp(18px,1.4vw,21px);color:var(--dim);max-width:32em;margin-top:18px}
-.num{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
+.num{font-family:Inter,"Inter fb",sans-serif;font-variant-numeric:tabular-nums}
 .grad{background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* buttons: skyblue with black text, square, with a soft glow */
@@ -60,7 +60,7 @@ section{position:relative;padding:clamp(96px,12vw,170px) var(--g)}
 .hero{position:relative;min-height:100svh;padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero:before{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,#000);z-index:1;pointer-events:none}
-.hud{position:absolute;z-index:2;top:92px;left:var(--g);right:var(--g);display:flex;flex-wrap:wrap;gap:8px 28px;font:400 13px/1.4 Inter,sans-serif;color:var(--faint);max-width:var(--max);margin:0 auto}
+.hud{position:absolute;z-index:2;top:92px;left:var(--g);right:var(--g);display:flex;flex-wrap:wrap;gap:8px 28px;font:400 13px/1.4 Inter,"Inter fb",sans-serif;color:var(--faint);max-width:var(--max);margin:0 auto}
 .hud span b{display:block;font-weight:500;color:#fff;font-size:14px}
 @media(max-width:600px){.hud .co{display:none}.hud{gap:8px 20px}}
 .hud .live{display:flex;gap:8px;align-items:flex-start}
@@ -80,7 +80,7 @@ section{position:relative;padding:clamp(96px,12vw,170px) var(--g)}
 .bk>*{background:rgba(10,14,20,.72)}
 .bk label{display:grid;gap:2px;padding:12px 16px 10px;font-size:12px;font-weight:400;color:var(--faint);min-width:0;cursor:pointer}
 .bk label:focus-within{background:rgba(116,172,223,.12)}
-.bk select,.bk input{border:0;background:transparent;padding:0;min-height:44px;font:500 16px Inter,sans-serif;color:#fff;width:100%;min-width:0;-webkit-appearance:none;appearance:none;outline:0;color-scheme:dark}
+.bk select,.bk input{border:0;background:transparent;padding:0;min-height:44px;font:500 16px Inter,"Inter fb",sans-serif;color:#fff;width:100%;min-width:0;-webkit-appearance:none;appearance:none;outline:0;color-scheme:dark}
 .bk select option{background:#111;color:#fff}
 .bk .dates{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
 .bk .dates label{background:rgba(10,14,20,.72)}
@@ -107,7 +107,7 @@ section{position:relative;padding:clamp(96px,12vw,170px) var(--g)}
 .t.ph .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.92))}
 .t.bw>img{filter:grayscale(1) contrast(1.1)}
 .t .in{position:relative;z-index:5;padding:24px}
-.t .tag{display:inline-block;font:500 12px Inter,sans-serif;color:var(--sky-l);margin-bottom:10px}
+.t .tag{display:inline-block;font:500 12px Inter,"Inter fb",sans-serif;color:var(--sky-l);margin-bottom:10px}
 .t p{color:var(--dim);font-size:16px;margin-top:8px;max-width:26em}
 .t .acts{display:flex;gap:18px;align-items:center;margin-top:18px;flex-wrap:wrap}.t .acts .btn{min-height:46px;padding:0 18px;font-size:15px}
 .stat .in{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
@@ -204,7 +204,7 @@ footer .big{font:800 clamp(80px,22vw,330px)/.8 Outfit;letter-spacing:-.07em;colo
 .yr{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:16px 0 6px}
 .yr i{height:26px;background:var(--sky);opacity:.85}.yr i.off{background:rgba(255,255,255,.1);opacity:1}.yr i.half{background:linear-gradient(90deg,var(--sky) 50%,rgba(255,255,255,.1) 50%);opacity:1}
 .yr i.now{box-shadow:0 0 0 1px #fff,0 0 14px var(--sky)}
-.yrl{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font:400 10px Inter,sans-serif;color:var(--faint);text-align:center;margin-bottom:10px}
+.yrl{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font:400 10px Inter,"Inter fb",sans-serif;color:var(--faint);text-align:center;margin-bottom:10px}
 .rt{display:block;width:100%;height:auto;max-height:40px;margin:12px 0 8px}
 .hd2 .tl{margin-top:10px}
 .seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:58px}
@@ -227,7 +227,7 @@ footer .big{background:linear-gradient(180deg,rgba(116,172,223,.22),transparent 
  linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 82%,rgba(0,0,0,.9) 100%),
  linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 40%,rgba(0,0,0,0) 62%)}
 .hero .copy{position:absolute;left:0;right:0;bottom:0;padding-bottom:36px;will-change:transform,opacity}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--warm-l);margin-bottom:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 13px Inter,"Inter fb",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--warm-l);margin-bottom:18px}
 .eyebrow:before{content:"";width:22px;height:1px;background:var(--warm)}
 .hero h1{font-size:clamp(52px,8.4vw,128px);text-shadow:0 10px 60px rgba(0,0,0,.35)}
 .gt{background:linear-gradient(180deg,#fff 50%,#FBE6CF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -236,14 +236,14 @@ footer .big{background:linear-gradient(180deg,rgba(116,172,223,.22),transparent 
 .bk{box-shadow:0 0 0 1px var(--line2),0 30px 80px -30px rgba(0,0,0,.8),0 0 120px -40px rgba(244,168,94,.35)}
 .bk>*{background:rgba(12,12,14,.66)}.bk .dates label{background:rgba(12,12,14,.66)}
 @media(min-width:900px){.bk{grid-template-columns:1.25fr 1.6fr auto;max-width:920px}.bk .btn{min-height:auto;padding:0 30px}}
-.proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font:400 14px Inter,sans-serif;color:rgba(255,255,255,.75)}
+.proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font:400 14px Inter,"Inter fb",sans-serif;color:rgba(255,255,255,.75)}
 .proof .pr{white-space:nowrap}.proof .pr b{color:#fff;font-weight:600}
 .tbc{font-style:normal;display:inline-block;padding:0 5px;margin:0 3px;border:1px dashed rgba(255,215,168,.55);line-height:1.25}
 /* the floating card over the domes: depth */
 .hcard{display:none}
 @media(min-width:900px){
  .hcard{display:grid;gap:4px;position:absolute;z-index:2;right:3.5%;top:31%;width:250px;padding:16px 18px;text-decoration:none;color:#fff;background:rgba(14,12,10,.42);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 30px 60px -20px rgba(0,0,0,.6);will-change:transform;transform-style:preserve-3d}
- .hcard b{font:600 18px Outfit,sans-serif;letter-spacing:-.01em}.hcard span{font-size:13px;color:rgba(255,255,255,.7)}.hcard em{font-style:normal;font-size:14px;color:var(--warm-l);margin-top:6px}
+ .hcard b{font:600 18px Outfit,"Outfit fb",sans-serif;letter-spacing:-.01em}.hcard span{font-size:13px;color:rgba(255,255,255,.7)}.hcard em{font-style:normal;font-size:14px;color:var(--warm-l);margin-top:6px}
  .hcard:after{content:"";position:absolute;left:34px;top:100%;width:1px;height:130px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.1))}
  .hcard:before{content:"";position:absolute;left:29px;top:calc(100% + 130px);width:11px;height:11px;border-radius:50%;background:var(--warm-l);box-shadow:0 0 0 6px rgba(244,168,94,.25),0 0 24px var(--warm);animation:pulse 2.2s ease-in-out infinite}
  .hcard:hover{box-shadow:inset 0 0 0 1px var(--warm-l),0 30px 60px -20px rgba(0,0,0,.6)}
@@ -264,7 +264,7 @@ footer .big{background:linear-gradient(180deg,rgba(116,172,223,.22),transparent 
 .dc .dp{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:8px}
 .dc .dp em{font-style:normal;font-size:15px;color:var(--warm-l)}.dc .dp .tl{min-height:36px;font-size:15px}
 .t .tag:before,.dot{background:var(--warm);box-shadow:0 0 10px var(--warm)}
-footer .coords{margin-top:10px;font:400 13px Inter,sans-serif;color:var(--faint)}
+footer .coords{margin-top:10px;font:400 13px Inter,"Inter fb",sans-serif;color:var(--faint)}
 @media(prefers-reduced-motion:reduce){.hbg img{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -393,8 +393,8 @@ footer .coords{margin-top:10px;font:400 13px Inter,sans-serif;color:var(--faint)
 <div class="mbar" id="mbar"><a class="btn ghost" href="https://wa.me/919816152788" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="#book">Book a stay</a></div>
 
 <script>
-const IMG={{imgs}};const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-$$('[data-i]').forEach(e=>e.src=IMG[e.dataset.i]);
+const IMG={{imgs}};const SS={{ss}};const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
 /* entrance */
 if(calm)document.body.classList.remove('pre');else requestAnimationFrame(()=>requestAnimationFrame(()=>{document.body.classList.add('go');document.body.classList.remove('pre');setTimeout(()=>document.body.classList.remove('go'),2200)}));

@@ -69,6 +69,8 @@
         if (!el) return;
         // A disabled booking button (closed or invalid dates) is not a booking intent
         if (el.getAttribute('aria-disabled') === 'true') return;
+        // The share-to-a-friend link is not a lead: leave it out of whatsapp_click
+        if (el.hasAttribute('data-notrack')) return;
         const href = el.getAttribute('href') || '';
         let eventName = null; let extra = {};
         if (href.includes('stayflexi.com')) eventName = 'booking_click';

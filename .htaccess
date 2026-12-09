@@ -2,6 +2,8 @@
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.theyolocollective\.com$ [NC]
 RewriteRule ^(.*)$ https://theyolocollective.com/$1 [R=301,L]
+# The Ladakh Circuit page was merged into Ladakh from Jispa (Dec 2026)
+RewriteRule ^experience-ladakh-circuit\.html$ https://theyolocollective.com/experience-ladakh.html [R=301,L]
 # YOLO Homes Kasol is off the site for now (Dec 2026): its page goes to Homes Manali. 302 (temporary) so Google keeps the old URL for when it reopens.
 RewriteRule ^homes\.html$ https://theyolocollective.com/homes-manali.html [R=302,L]
 
@@ -22,4 +24,24 @@ RedirectMatch 404 \.(docx|zip|HEIC|heic|MOV|mov)$
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
+
+# Caching (Dec 2026). HTML is short-lived so a push shows within minutes; the road status page is shorter still.
+# Fonts and the versioned v2 CSS/JS never change under the same name (VER in tools/v2/gen.py is bumped on every change), so they cache for a year.
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "public, max-age=300, s-maxage=300"
+    </FilesMatch>
+    <FilesMatch "^atal-tunnel-road-status\.html$">
+        Header set Cache-Control "public, max-age=60, s-maxage=60"
+    </FilesMatch>
+    <FilesMatch "\.woff2$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "^v2[a-z-]*\.(css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(webp|jpe?g|png|svg|JPG)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
 </IfModule>

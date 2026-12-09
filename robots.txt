@@ -1,6 +1,37 @@
+# The YOLO Collective: https://theyolocollective.com
+# Everything public is open to search engines and AI search crawlers so the site can be found and cited.
+
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /api/
+Disallow: /tools/
+Disallow: /docs/
 Disallow: /node_modules/
+
+# AI search and assistants: allowed on purpose (visitors already arrive from ChatGPT)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: https://theyolocollective.com/sitemap.xml

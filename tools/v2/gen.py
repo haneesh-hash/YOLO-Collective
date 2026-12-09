@@ -2,7 +2,7 @@ from urllib.parse import quote
 import os,re,json,shutil,html
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(S));A=R+'/assets/images'
-PROD=os.environ.get('PROD')=='1';VER='8'
+PROD=os.environ.get('PROD')=='1';VER='12'
 if PROD:O=os.environ.get('OUT',R);IMGREL='assets/images/v2';FONTREL='assets/fonts';CSS='v2.css?v='+VER;JS='v2.js?v='+VER;TRK='v2-track.js?v='+VER;ACSS='v2-app.css?v='+VER;AJS='v2-app.js?v='+VER
 else:O=R+'/.claude/v2-sample/site';IMGREL='img';FONTREL='fonts';CSS='site.css';JS='site.js';TRK='';ACSS='app.css';AJS='app.js'
 os.makedirs(O+'/'+IMGREL,exist_ok=True)
@@ -26,6 +26,8 @@ IM={'jispa_hero':('JispaHero.JPG',2200),'dusk':('IMG_9978 2.JPG',2200),'night':(
  'kasol_river':(S+'/src/pv/kasol_big.jpg',1800),'winter_domes':('franshisehero.JPG',2000),'hadimba':('manalihero.jpg',1800),'ladakh':('workwithushero.JPG',2000),'ladakh2':('wwuhero.jpg',1600),'common':('IMG_3237.webp',1200),'atal':(S+'/src/pv/atal_tunnel.jpg',2000)}
 # real photos of YOLO Outdoors, Jispa (sent by Haneesh)
 for _k in ['snowriver','loft','window','autumn','snowfall','deck','deckview','campus','campus_sun','swing','cottage','terrace','riverdomes']:IM['j_'+_k]=(S+'/src/pv/jispa/j_'+_k+'.jpg',2000)
+# YOLO Social room photos, self-hosted (they were hotlinked from Booking.com)
+for _k in ['standard','superior','deluxe']:IM['rm_'+_k]=(S+'/src/pv/social/rm_'+_k+'.jpg',1024)
 for k,(f,w) in IM.items():
     o=f'{O}/{IMGREL}/{k}.jpg'
     if os.path.exists(o):continue
@@ -41,7 +43,8 @@ for _k in sorted(os.listdir(S+'/src/rooms')) if os.path.isdir(S+'/src/rooms') el
     RG[_k]=len([f for f in _fs if not f.endswith('-s.webp')])
 css=open(S+'/site.css').read().replace('url(fonts/','url('+FONTREL+'/')
 if PROD:
-    open(O+'/v2.css','w').write(css);shutil.copy(S+'/site.js',O+'/v2.js');shutil.copy(S+'/track.js',O+'/v2-track.js');shutil.copy(S+'/app.css',O+'/v2-app.css');shutil.copy(S+'/app.js',O+'/v2-app.js')
+    open(O+'/v2.css','w').write(css+'\n'+open(S+'/app.css').read())  # one stylesheet: no second render-blocking request
+    shutil.copy(S+'/site.js',O+'/v2.js');shutil.copy(S+'/track.js',O+'/v2-track.js');shutil.copy(S+'/app.css',O+'/v2-app.css');shutil.copy(S+'/app.js',O+'/v2-app.js')
 else:
     for n,w in [('inter',400),('inter',500),('outfit',300),('outfit',600),('outfit',800)]:shutil.copy(f'{R}/assets/fonts/{n}-{w}-latin.woff2',f'{O}/fonts/')
     open(O+'/site.css','w').write(css);shutil.copy(S+'/site.js',O+'/site.js');shutil.copy(S+'/app.css',O+'/app.css');shutil.copy(S+'/app.js',O+'/app.js')
@@ -53,15 +56,20 @@ _SS={}
 # bump when a photo is replaced under the same name: images are cached for 7 days
 IMGV={'d_couples':'2','j_loft':'2','j_riverdomes':'2'}
 def vq(k):return f'?v={IMGV[k]}' if k in IMGV else ''
+_DIM={}
+THUMB={'dusk','social_hero','homes_chairs'}  # shown at 88px in the stay picker sheet: add a 176w (2x) copy
 def srcset(k):
-    """WebP copies of IMGREL/k.jpg at 480/800/1200 px and full width; returns the srcset string.
-    The .jpg stays as src for any browser without srcset/WebP support."""
+    """WebP copies of IMGREL/k.jpg at 480/800/1200/1600 px and a master capped at 2000 px; returns the srcset string.
+    Quality drops with size (70 up to 800 px, 64 above). The .jpg stays as src for any browser without srcset/WebP support."""
     if k in _SS:return _SS[k]
-    src=f'{O}/{IMGREL}/{k}.jpg';im=Image.open(src).convert('RGB');W,H=im.size;out=[]
-    for w in [w for w in (480,800,1200) if w<W*.9]+[W]:
+    src=f'{O}/{IMGREL}/{k}.jpg';im=Image.open(src).convert('RGB');W0,H0=im.size
+    if W0>2000:im=im.resize((2000,round(H0*2000/W0)),Image.LANCZOS)
+    W,H=im.size;_DIM[k]=(W,H);out=[]
+    ws=([176] if k in THUMB else [])+[w for w in (480,800,1200,1600) if w<W*.9]+[W]
+    for w in ws:
         name=f'{k}.webp' if w==W else f'{k}-{w}.webp';p=f'{O}/{IMGREL}/{name}'
         if not os.path.exists(p) or os.path.getmtime(p)<os.path.getmtime(src):
-            (im if w==W else im.resize((w,round(H*w/W)),Image.LANCZOS)).save(p,'WEBP',quality=74,method=6)
+            (im if w==W else im.resize((w,round(H*w/W)),Image.LANCZOS)).save(p,'WEBP',quality=70 if w<=800 else 64,method=6)
         out.append(f'{IMGREL}/{name}{vq(k)} {w}w')
     _SS[k]=', '.join(out);return _SS[k]
 def gallery(items):
@@ -69,9 +77,14 @@ def gallery(items):
     for k,alt,cap,sz in items:
         out+=f'<figure class="{sz}"><button type="button" class="gz" aria-label="View larger: {E(cap)}">'+img(k,alt,sizes='(max-width:759px) 84vw, '+('50vw' if sz=='w' else '25vw'))+f'</button><figcaption>{E(cap)}</figcaption></figure>'
     return out+'</div>'
-def img(k,alt,eager=False,sizes='100vw'):
+FULL='100vw'
+CARD='(min-width:1000px) 33vw, (min-width:600px) 50vw, 100vw'  # sizes for card grids
+def img(k,alt,eager=False,sizes=None):
+    # hero images fill the screen; other photos sit in half-width columns or card grids, so do not ask for a 100vw master
+    if sizes is None:sizes='100vw' if eager else '(min-width:1000px) 45vw, 100vw'
     lz=' fetchpriority="high"' if eager else ' loading="lazy"'
-    return f'<img src="{IMGREL}/{k}.jpg{vq(k)}" srcset="{srcset(k)}" sizes="{sizes}" alt="{E(alt)}"{lz} decoding="async">'
+    ss=srcset(k);w,h=_DIM[k]
+    return f'<img src="{IMGREL}/{k}.jpg{vq(k)}" srcset="{ss}" sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt)}"{lz} decoding="async">'
 
 # ---------- layout ----------
 NAV=[('stays','Stays',[('outdoors.html','YOLO Outdoors','Glass domes on the river, Jispa'),('social.html','YOLO Social','Social stay, Old Manali'),('homes-hub.html','YOLO Homes','Private homes, Manali')]),
@@ -145,8 +158,9 @@ def tabbar(active,book,home='index.html',plan=None):
      +f'<div class="row2"><a class="g" href="homes-hub.html">All homes</a><a href="{book}">Book a stay</a></div></div></div>')
     return bar+sh
 APPHEAD='<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/images/v2/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="YOLO">'
-GA="""<script async src="https://www.googletagmanager.com/gtag/js?id=G-6RE836G3BX"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6RE836G3BX');</script>"""
+FBFACES=r'''@font-face{font-family:"Outfit fb";font-weight:100 450;src:local(Arial),local(Helvetica);size-adjust:98%;ascent-override:102%;descent-override:26.5%;line-gap-override:0%}@font-face{font-family:"Outfit fb";font-weight:451 900;src:local(Arial),local(Helvetica);size-adjust:94%;ascent-override:106%;descent-override:27.5%;line-gap-override:0%}@font-face{font-family:"Inter fb";font-weight:100 900;src:local(Arial),local(Helvetica);size-adjust:106.5%;ascent-override:91%;descent-override:22.5%;line-gap-override:0%}'''
+# GA4: the dataLayer stub and config run at once (early events are queued); the 185 KB gtag.js itself loads after the page has finished loading and the browser is idle
+GA="""<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6RE836G3BX');addEventListener('load',function(){(window.requestIdleCallback||function(f){setTimeout(f,200)})(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-6RE836G3BX';document.head.appendChild(s)},{timeout:4000})});</script>"""
 def oldhead(fn,title,desc):
     """Keep the live page's SEO: title, description, social tags, canonical, structured data."""
     s=mainfile(fn)
@@ -159,6 +173,8 @@ def oldhead(fn,title,desc):
     for m in re.finditer(r'(?s)<script type="application/ld\+json">.*?</script>',s):out.append(m.group(0).strip())
     if not any('name="description"' in x for x in out):out.append(f'<meta name="description" content="{E(desc)}">')
     if not any('og:image' in x for x in out):out.append('<meta property="og:image" content="https://theyolocollective.com/assets/images/v2/dusk.jpg" />')
+    og=globals().get('EXOG',{}).get(fn)
+    if og:out=[re.sub(r'content="[^"]*"',lambda _:f'content="{og}"',x) if re.search(r'(?:og|twitter):image"',x) else x for x in out]
     # 98161 52788 is the primary number; 70185 91758 stays only as a second call button on contact.html
     out=[x.replace('+91-7018591758','+919816152788') for x in out]
     # Search snippet rewrites aimed at the queries Search Console shows for each page (growth log: docs/growth-log.md)
@@ -185,7 +201,7 @@ def oldhead(fn,title,desc):
                         o[k]=old+[i for i in v if i not in old]
             return m.group(1)+json.dumps(d,ensure_ascii=False)+m.group(3)
         out=[patch(x) for x in out]
-    if fn in EXTRA_LD:out.append('<script type="application/ld+json">'+json.dumps(EXTRA_LD[fn],ensure_ascii=False)+'</script>')
+    if fn in EXTRA_LD:out+=['<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in (EXTRA_LD[fn] if isinstance(EXTRA_LD[fn],list) else [EXTRA_LD[fn]])]
     return '\n'.join(dict.fromkeys(out))  # old pages repeated some tags (e.g. two canonicals on about/blog)
 SEO={
  'experience-gompa.html':('Gumbok Rangan (Gonbo Rangjon): Height, Location & Day Trip from Jispa | YOLO',
@@ -200,7 +216,31 @@ SEO={
 }
 SEO['social.html']=('YOLO Social Old Manali (formerly YOLO Backpackers) | Hostel, Café & Co-working',
   'YOLO Social, formerly YOLO Backpackers Manali, is a social stay in Old Manali: balcony rooms, a café, a rooftop and a co-working room, two minutes from the old market. From ₹799 a night.')
+SEO.update({
+ 'index.html':('The YOLO Collective | Curated Stays and Experiences','Glass domes in Jispa, a social stay in Old Manali and quiet homes in Manali, plus Himalayan drives, treks and winter trips led by local guides.'),
+ 'manali.html':('Manali Hostels & Homestays: Old Manali and Orchards | YOLO','Discover Manali with The YOLO Collective. Choose YOLO Social for backpacker vibes in Old Manali or YOLO Homes for a quiet orchard stay.'),
+ 'experience.html':('Manali, Lahaul & Spiti Experiences: Drives, Treks, Winter | YOLO','15 trips from Manali and Jispa: the Atal Tunnel drive, Lahaul in winter, Spiti, Zanskar, Ladakh and Hampta. Prices shown, small groups, local guides.'),
+ 'experience-bhrigu.html':('Bhrigu Lake Hike from Manali: Sacred Lake at 4,300m | YOLO','Day hike to Bhrigu Lake at 4,300m from Manali. Wildflower meadows, sweeping Himalayan panoramas and a sacred alpine lake named after sage Bhrigu.'),
+ 'experience-hampta.html':('Hampta Pass Trek from Manali: 5 Days, Two Valleys | YOLO','5-day Hampta Pass trek (4,300m) from Manali: Kullu forests to the Lahaul desert, with an optional Chandratal extension. From ₹9,999.'),
+ 'experience-rafting.html':('Beas River Rafting in Manali: Grade II to IV | YOLO','Grade II to IV rapids on the Beas through the Kullu Valley. Pine forests, Himalayan peaks and the clean cold of glacier-fed water. From ₹1,000.'),
+ 'experience-solang.html':('Solang Valley Activities: Paragliding, Snow Scooters, Skiing | YOLO','Solang Valley near Manali: paragliding, zorbing, snow scooters, skiing, cable car and horse riding against snow peaks. Activity prices from ₹500.'),
+ 'blog-manali-to-shinku-la.html':('Manali to Shinku La: Distance, Route & Road Guide (2027)','Manali to Shinku La is about 137 km via the Atal Tunnel, Jispa and Darcha. Road conditions, opening months, permits and the drive on to Gonbo Rangjon.'),
+ 'blog-offbeat-places-near-manali.html':('Offbeat Places Near Manali: Villages, Waterfalls & Lahaul (2027)','Sethan, Jogini falls, Hamta, Gulaba, Naggar and Lahaul through the Atal Tunnel: offbeat places near Manali, how to reach them and when to go.'),
+ 'blog-manali-snow-guide.html':('Where to See Snow Near Manali This Winter (2026–27 Guide)','Where to find snow near Manali in December, January and February: Solang, Sethan, Gulaba, the Atal Tunnel and Sissu, with what is closed and road tips.'),
+ 'franchise.html':('Franchise Opportunities | Partner with The YOLO Collective','Join The YOLO Collective. We are looking for partners to expand our experience-led hospitality network. Proven model, strong brand.'),
+ 'experience-manali-jispa.html':('Beyond the Tunnel: Manali to Jispa Drive, Any Season | YOLO','The Manali to Jispa drive through the Atal Tunnel, with a night beside the Bhaga river and a glass dome upgrade. 2, 3 or 4 days, any season.'),
+})
+SEO['experience-gompa.html']=(SEO['experience-gompa.html'][0],"Gumbok Rangan (Gonbo Rangjon) is a sacred 5,520 m peak in Zanskar's Lungnak Valley, 63 km from Jispa. Location, height, best season and our day trip.")
+SEO['experience-stargazing.html']=('Stargazing in Jispa: Milky Way from a Dome at 3,200m | YOLO Outdoors','See the Milky Way from your dome in Jispa, Lahaul: dark skies at 3,200m by the Bhaga river. Included with every stay. Best months and photo tips.')
+SEO['social.html']=('YOLO Social Old Manali (formerly YOLO Backpackers) | Hostel & Café','YOLO Social, formerly YOLO Backpackers Manali: a social stay in Old Manali with a café, rooftop and co-working room. From ₹799 a night.')
+SEO['kasol.html']=('Kasol Travel Guide: Parvati Valley, Kheerganga & Best Time | YOLO',SEO['kasol.html'][1])
 EXTRA_LD={}
+ORG={'@type':'Organization','name':'The YOLO Collective','url':'https://theyolocollective.com/'}
+EXTRA_LD.update({
+ 'about.html':{'@context':'https://schema.org','@type':'AboutPage','name':'About The YOLO Collective','url':'https://theyolocollective.com/about.html','about':ORG},
+ 'contact.html':{'@context':'https://schema.org','@type':'ContactPage','name':'Contact The YOLO Collective','url':'https://theyolocollective.com/contact.html','about':dict(ORG,telephone='+919816152788',email='hello@theyolocollective.com')},
+ 'blog.html':{'@context':'https://schema.org','@type':'Blog','name':'YOLO Journal: stories and road notes from the Himalayas','url':'https://theyolocollective.com/blog.html','publisher':ORG},
+})
 HEADFIX={'outdoors.html':[('"checkinTime": "14:00"','"checkinTime": "13:00"')],  # check-in is 1 PM (owner, 6 Dec 2026)
  'kasol.html':[(' YOLO Homes Kasol offers dedicated fibre internet, workstations, and a quiet environment designed for long-stay remote workers.','')],
  'homes-hub.html':[('YOLO Homes Kasol &amp; Manali','YOLO Homes Manali'),('YOLO Homes Kasol & Manali','YOLO Homes Manali')]}
@@ -219,22 +259,33 @@ def grate(k):return f'<i>★</i> {GRATE[k][0]} · {GRATE[k][1]} Google reviews'
 def gmaps(k,label='Read our reviews on Google'):
     return f'<p style="margin-top:18px"><a class="tl" href="{GMAPS[k]}" target="_blank" rel="noopener" data-gmaps="{k}">{label}</a></p>'
 # Instagram reels in a rail. Instagram's embed.js loads only when the rail scrolls near view; until then each card is a plain link.
+REEL_POSTERS=['j_snowriver','j_riverdomes','j_autumn','j_snowfall']  # site photos behind the play button (the reel itself loads on tap)
 def reels(i,ids,handle):
-    c=''.join(f'<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/{r}/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/{r}/" target="_blank" rel="noopener">Watch this reel on Instagram</a></blockquote></div>' for r in ids)
-    js=("<script>(function(){var r=document.getElementById('%s');if(!r)return;var done=false;function go(){if(done)return;done=true;"
-        "if(window.yoloTrack)window.yoloTrack('reels_view',{list:'%s'});var s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';document.body.appendChild(s)}"
-        "if(!('IntersectionObserver' in window))return go();var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go()}},{rootMargin:'400px'});o.observe(r)})();</script>")%(i,handle)
+    """Instagram reels as tap-to-play posters. Instagram's embed script and iframes (several MB) load only when someone taps one.
+    Without JavaScript each poster is a plain link to the reel."""
+    c=''
+    for n,r in enumerate(ids):
+        k=REEL_POSTERS[n%len(REEL_POSTERS)]
+        c+=(f'<div class="reel"><a class="rf" href="https://www.instagram.com/reel/{r}/" target="_blank" rel="noopener" data-r="{r}" aria-label="Play reel {n+1} from @yolo.outdoors on Instagram">'
+            +img(k,'',sizes='340px')+f'<span class="rp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rl">Reel {n+1} &middot; Tap to play</span></a></div>')
+    js=("<script>(function(){var r=document.getElementById('%s');if(!r)return;var first=true;"
+        "function load(cb){if(window.instgrm){cb();return}var s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=cb;document.body.appendChild(s)}"
+        "r.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.rf');if(!a)return;e.preventDefault();"
+        "if(first){first=false;if(window.yoloTrack)window.yoloTrack('reels_view',{list:'%s'})}"
+        "var u='https://www.instagram.com/reel/'+a.dataset.r+'/',q=document.createElement('blockquote');q.className='instagram-media';q.setAttribute('data-instgrm-permalink',u);q.setAttribute('data-instgrm-version','14');"
+        "var l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';l.textContent='Watch this reel on Instagram';q.appendChild(l);a.parentNode.replaceChild(q,a);"
+        "load(function(){if(window.instgrm&&window.instgrm.Embeds)window.instgrm.Embeds.process()})})})();</script>")%(i,handle)
     return f'<div class="rail reels" id="{i}">{c}</div>{js}'
 def page(fn,title,desc,active,body,book='index.html#book',cls='',plan=None):
     if PROD:
         body=re.sub(r'(?s)<p class="note">.*?</p>','',body)
-        head=GA+'\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">\n'+oldhead(fn,title,desc)
+        head=GA+'\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">\n<link rel="preload" href="'+FONTREL+'/outfit-300-latin.woff2" as="font" type="font/woff2" crossorigin>\n'+oldhead(fn,title,desc)
         scripts=f'<script src="{TRK}" defer></script><script src="{JS}" defer></script>'
     else:
         head=f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>{E(title)}</title><meta name="description" content="{E(desc)}">'
         scripts=f'<script src="{JS}" defer></script>'
     h=f'''<!doctype html><html lang="en"><head>{head}
-<link rel="stylesheet" href="{CSS}"><link rel="stylesheet" href="{ACSS}">{APPHEAD if PROD else ""}<noscript><style>.rv,.pre .ph .in>*{{opacity:1!important;transform:none!important}}</style></noscript></head>
+<link rel="stylesheet" href="{CSS}">{"" if PROD else ("<link rel=stylesheet href="+ACSS+">")}{APPHEAD if PROD else ""}<noscript><style>.rv,.pre .ph .in>*{{opacity:1!important;transform:none!important}}</style></noscript></head>
 <body class="pre {cls}">{header(active,book)}<main id="main">{body}</main>{FOOT}
 {tabbar(active,book,plan=plan)}
 {scripts}<script src="{AJS}" defer></script></body></html>'''
@@ -275,7 +326,7 @@ def quotes(i,Q):return f'<div class="rail" id="{i}">'+''.join(f'<figure class="q
 def gh(G):return '<div class="gh rv">'+''.join(f'<div><span>{a}</span><b>{b}</b></div>' for a,b in G)+'</div>'
 def faq(F):return '<div class="faq rv">'+''.join(f'<details><summary>{q}</summary><div class="a">'+''.join(f'<p>{p}</p>' for p in a)+'</div></details>' for q,a in F)+'</div>'
 def cards(C,cls='c3'):return f'<div class="cards {cls} rv">'+''.join(f'<div><span class="k">{k}</span><h3>{h}</h3><p>{p}</p></div>' for k,h,p in C)+'</div>'
-def band(k,alt,h,p,acts):return f'<section class="band" aria-label="{E(h)}"><div class="bg" data-par>{img(k,alt)}</div><div class="wrap" style="padding:0 var(--g)"><div class="rv" style="max-width:640px"><h2><span class="gt">{h}</span></h2><p class="lede">{p}</p><div class="acts">{acts}</div></div></div></section>'
+def band(k,alt,h,p,acts):return f'<section class="band" aria-label="{E(h)}"><div class="bg" data-par>{img(k,alt,sizes=FULL)}</div><div class="wrap" style="padding:0 var(--g)"><div class="rv" style="max-width:640px"><h2><span class="gt">{h}</span></h2><p class="lede">{p}</p><div class="acts">{acts}</div></div></div></section>'
 def cta(h,p,acts,alt=True):return f'<section class="cta"><div class="wrap rv"><h2><span class="gt">{h}</span></h2><p class="lede">{p}</p><div class="acts">{acts}</div>'+('<p class="alt">or call <a href="tel:+919816152788">+91 98161 52788</a>, or email <a href="mailto:hello@theyolocollective.com">hello@theyolocollective.com</a></p>' if alt else '')+'</div></section>'
 def sec(inner,cls='',style=''):
     st=(' style="%s"'%style) if style else ''
