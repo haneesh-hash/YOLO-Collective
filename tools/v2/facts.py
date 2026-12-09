@@ -22,7 +22,8 @@ SHINKU_LA_M = '5,091 m'             # 16,703 ft
 GUMBOK_M = '5,520 m'                # owner, 6 Dec 2026; base about 4,500 m
 GUMBOK_FROM_JISPA_KM = '63 km'
 BARALACHA_M = '4,890 m'
-SURAJ_TAL_M = '4,883 m'             # just below Baralacha La; was 4,950 m on two pages
+SURAJ_TAL_M = '4,880 m'             # owner, 10 Dec 2026; just below Baralacha La; was 4,950 m on two pages
+DEEPAK_TAL_M = 'around 4,000 m'     # owner, 10 Dec 2026: keep it generic; was 4,270 m
 
 # --- stays (owner) ---
 OUTDOORS_CHECKIN = '1:00 PM'
