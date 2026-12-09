@@ -206,6 +206,16 @@ def oldhead(fn,title,desc):
             return m.group(1)+json.dumps(d,ensure_ascii=False)+m.group(3)
         out=[patch(x) for x in out]
     if fn in EXTRA_LD:out+=['<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in (EXTRA_LD[fn] if isinstance(EXTRA_LD[fn],list) else [EXTRA_LD[fn]])]
+    out=[x.replace('property="twitter:','name="twitter:') for x in out]  # X/Twitter reads name=, some old pages used property=
+    if not any('twitter:card' in x for x in out):
+        def _og(k):
+            for x in out:
+                m=re.search(r'property="og:'+k+r'"[^>]*content="([^"]*)"',x) or re.search(r'content="([^"]*)"[^>]*property="og:'+k+'"',x)
+                if m:return m.group(1)
+            return ''
+        out.append('<meta name="twitter:card" content="summary_large_image">')
+        for k in ('title','description','image'):
+            if _og(k):out.append(f'<meta name="twitter:{k}" content="{_og(k)}">')
     return '\n'.join(dict.fromkeys(out))  # old pages repeated some tags (e.g. two canonicals on about/blog)
 SEO={
  'experience-gompa.html':('Gumbok Rangan (Gonbo Rangjon): Height, Location & Day Trip from Jispa | YOLO',
@@ -238,11 +248,23 @@ SEO['experience-gompa.html']=(SEO['experience-gompa.html'][0],"Gumbok Rangan (Go
 SEO['experience-stargazing.html']=('Stargazing in Jispa: Milky Way from a Dome at 3,200m | YOLO Outdoors','See the Milky Way from your dome in Jispa, Lahaul: dark skies at 3,200m by the Bhaga river. Included with every stay. Best months and photo tips.')
 SEO['social.html']=('YOLO Social Old Manali (formerly YOLO Backpackers) | Hostel & Café','YOLO Social, formerly YOLO Backpackers Manali: a social stay in Old Manali with a café, rooftop and co-working room. From ₹799 a night.')
 SEO['kasol.html']=('Kasol Travel Guide: Parvati Valley, Kheerganga & Best Time | YOLO',SEO['kasol.html'][1])
+SEO.update({
+ 'experience-gompa.html':('Gumbok Rangan (Gonbo Rangjon): Height & Day Trip | YOLO',SEO['experience-gompa.html'][1]),
+ 'experience-stargazing.html':('Stargazing in Jispa: Milky Way from a Dome | YOLO Outdoors',SEO['experience-stargazing.html'][1]),
+ 'experience-solang.html':('Solang Valley: Paragliding, Snow Scooters, Skiing | YOLO',SEO['experience-solang.html'][1]),
+ 'kasol.html':('Kasol Travel Guide: Parvati Valley & Kheerganga | YOLO',SEO['kasol.html'][1]),
+ 'social.html':('YOLO Social Old Manali, formerly YOLO Backpackers | Hostel',SEO['social.html'][1]),
+ 'experience.html':('Manali, Lahaul & Spiti Trips: Drives, Treks, Winter | YOLO',SEO['experience.html'][1]),
+ 'blog-offbeat-places-near-manali.html':('Offbeat Places Near Manali: Villages & Waterfalls (2027)',SEO['blog-offbeat-places-near-manali.html'][1]),
+ 'outdoors.html':('YOLO Outdoors Jispa | Riverside Glass Domes, Himalayas',"YOLO Outdoors: heated geodesic glass domes on the Bhaga river in Jispa, Lahaul, at 3,200 m. Private bathrooms, river and mountain views, from ₹10,000 a night."),
+})
 EXTRA_LD={}
 ORG={'@type':'Organization','name':'The YOLO Collective','url':'https://theyolocollective.com/'}
 EXTRA_LD.update({
  'about.html':{'@context':'https://schema.org','@type':'AboutPage','name':'About The YOLO Collective','url':'https://theyolocollective.com/about.html','about':ORG},
  'contact.html':{'@context':'https://schema.org','@type':'ContactPage','name':'Contact The YOLO Collective','url':'https://theyolocollective.com/contact.html','about':dict(ORG,telephone='+919816152788',email='hello@theyolocollective.com')},
+ 'franchise.html':{'@context':'https://schema.org','@type':'WebPage','name':'Franchise with The YOLO Collective','url':'https://theyolocollective.com/franchise.html','publisher':ORG},
+ 'work-with-us.html':{'@context':'https://schema.org','@type':'WebPage','name':'Work with The YOLO Collective','url':'https://theyolocollective.com/work-with-us.html','publisher':ORG},
  'blog.html':{'@context':'https://schema.org','@type':'Blog','name':'YOLO Journal: stories and road notes from the Himalayas','url':'https://theyolocollective.com/blog.html','publisher':ORG},
 })
 HEADFIX={'outdoors.html':[('"checkinTime": "14:00"','"checkinTime": "13:00"'),('"checkinTime": "12:00"','"checkinTime": "13:00"')],  # check-in is 1 PM (owner, 6 Dec 2026)
@@ -324,8 +346,8 @@ def rooms(i,R,book,label='Check dates',gal=None):
 ROOMTAG='Heated'
 
 def days(i,D,c1='var(--warm)',c2='var(--sky)'):
-    return f'<div class="rail" id="{i}">'+''.join(f'<div class="day" style="--h1:{c1};--h2:{c2}"><span class="t num">{t}</span><h4>{h}</h4><p>{p}</p></div>' for t,h,p in D)+'</div>'
-def amen(G):return '<div class="am rv">'+''.join(f'<div><h4>{g}</h4><ul>'+''.join(f'<li>{x}</li>' for x in xs)+'</ul></div>' for g,xs in G)+'</div>'
+    return f'<div class="rail" id="{i}">'+''.join(f'<div class="day" style="--h1:{c1};--h2:{c2}"><span class="t num">{t}</span><h3>{h}</h3><p>{p}</p></div>' for t,h,p in D)+'</div>'
+def amen(G):return '<div class="am rv">'+''.join(f'<div><h3>{g}</h3><ul>'+''.join(f'<li>{x}</li>' for x in xs)+'</ul></div>' for g,xs in G)+'</div>'
 def quotes(i,Q):return f'<div class="rail" id="{i}">'+''.join(f'<figure class="q"><span class="s" aria-label="5 stars">★★★★★</span><p>{q}</p></figure>' for q in Q)+'</div>'
 def gh(G):return '<div class="gh rv">'+''.join(f'<div><span>{a}</span><b>{b}</b></div>' for a,b in G)+'</div>'
 def faq(F):return '<div class="faq rv">'+''.join(f'<details><summary>{q}</summary><div class="a">'+''.join(f'<p>{p}</p>' for p in a)+'</div></details>' for q,a in F)+'</div>'

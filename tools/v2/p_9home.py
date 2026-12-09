@@ -84,6 +84,14 @@ if PROD:
    The text block overlaps the photo by 150px; 479px / 376px = text stack (with / without the subtitle) + tab bar. */
 @media(max-width:899px){.hbg{height:max(220px,calc(100svh - 479px - env(safe-area-inset-bottom)));min-height:0}}
 @media(max-width:899px) and (max-height:899px){.hero .sub{display:none}.hbg{height:max(220px,calc(100svh - 376px - env(safe-area-inset-bottom)))}}
+/* tap size: the coupon copy button is a real control */
+@media(max-width:999px){.wc{padding:3px 3px 3px 14px}.wc button{min-height:44px}}
+/* 320px phones: coupon and date fields fit inside the screen */
+@media(max-width:359px){.wc{gap:6px;padding-left:10px;font-size:13px}.wc button{padding:0 8px;gap:6px;letter-spacing:.03em;font-size:11px}.bk label{padding-left:12px;padding-right:6px}.bk input[type=date]::-webkit-calendar-picker-indicator{margin:0 0 0 2px;padding:0;width:16px}}
+/* short phones (SE class, about 570px tall): tighter text stack so the booking button clears the tab bar */
+@media(max-width:899px) and (max-height:640px){.hero .eyebrow{display:none}.hero h1{font-size:clamp(34px,11vw,44px);line-height:.95}.hbg{height:max(150px,calc(100svh - 340px - env(safe-area-inset-bottom)))}.wc{margin-top:10px}.wc+.bk{margin-top:8px}}
+/* phone on its side: eyebrow and coupon step aside, the form lays out in one row */
+@media(max-width:999px) and (max-height:500px) and (min-width:560px){.hero .eyebrow,.hero .wc{display:none}.hero h1{font-size:clamp(26px,4.4vw,34px)}.hero h1 .ln{display:inline-block}.hero .copy{margin-top:-60px}.hbg{height:200px}.bk{grid-template-columns:1fr 1.7fr auto}.bk .btn{min-height:44px;padding:0 20px}}
 </style>'''
     COUPON=('<div class="wc" id="wc"><span class="k">Winter offer</span>'
      '<span class="l"><span class="l1">10% off when you book direct</span><span class="l2"><b>Winter</b> · 10% off direct</span></span>'

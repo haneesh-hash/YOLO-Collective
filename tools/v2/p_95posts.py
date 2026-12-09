@@ -239,7 +239,7 @@ F=[('What are some offbeat places near Manali?',['Sethan, Jogini waterfall, Hamt
  ('How far is Sethan from Manali?',['About 12 km, via Prini. The last part is a private road with a small permit fee for private vehicles, and in winter only 4x4 taxis go up after fresh snow.']),
  ('Is Lahaul worth visiting from Manali?',['Yes. Since the Atal Tunnel opened, Lahaul is about two hours from Manali. Sissu works as a day trip; for Jispa, Deepak Tal or Shinku La, stay at least one night to adjust to the altitude.']),
  ('How far is Jispa from Manali?',['About 92 km through the Atal Tunnel, 3 to 4 hours by road.'])]
-post(OFF,'Offbeat Places Near Manali: Villages, Waterfalls & Lahaul (2027)',
+post(OFF,'Offbeat Places Near Manali: Villages & Waterfalls (2027)',
  'Sethan, Jogini falls, Hamta, Gulaba, Naggar and Lahaul through the Atal Tunnel: offbeat places near Manali, how to reach them and when to go.',
  'hampta','A stream and pink wildflowers in a green Himalayan valley','Journal · Local guide','Offbeat places near Manali',
  'Quiet villages, waterfalls and the valley on the other side of the tunnel, all within a day of Old Manali.',

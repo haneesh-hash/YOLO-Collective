@@ -7,6 +7,9 @@ RewriteRule ^experience-ladakh-circuit\.html$ https://theyolocollective.com/expe
 # YOLO Homes Kasol is off the site for now (Dec 2026): its page goes to Homes Manali. 302 (temporary) so Google keeps the old URL for when it reopens.
 RewriteRule ^homes\.html$ https://theyolocollective.com/homes-manali.html [R=302,L]
 
+# Branded 404 page (keeps the 404 status)
+ErrorDocument 404 /404.html
+
 # Hide development files that are deployed alongside the site
 RedirectMatch 404 ^/\.(claude|vscode)(/|$)
 RedirectMatch 404 ^/(admin|api|dist|node_modules|tools|docs)(/|$)
