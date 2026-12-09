@@ -66,6 +66,8 @@ $$('[data-filter]').forEach(bar=>{const list=$('#'+bar.dataset.filter),items=[..
 /* forms: contact and job applications go to the same Notion endpoint as before */
 $$('form.form').forEach(cf=>cf.addEventListener('submit',async e=>{e.preventDefault();const m=cf.querySelector('.msg'),ep=cf.dataset.endpoint,b=cf.querySelector('button[type=submit]');
  if(b.getAttribute('aria-disabled')==='true')return;
+ const ph=cf.querySelector('input[name=phone]');
+ if(ph){const v=ph.value.trim(),dg=v.replace(/\D/g,'');if(!/^[+\d\s()-]+$/.test(v)||dg.length<10||dg.length>15){m.textContent='Please enter a valid phone number with at least 10 digits, for example 98161 52788.';ph.setAttribute('aria-invalid','true');ph.focus();return}ph.removeAttribute('aria-invalid')}
  if(!ep){m.textContent='Sample only: nothing was sent.';return}
  const d=Object.fromEntries(new FormData(cf));b.setAttribute('aria-disabled','true');m.textContent='Sending…';
  try{const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:(d.name||'').trim(),phone:(d.phone||'').trim(),message:(d.message||'').trim(),website:d.website||''})});if(!r.ok)throw new Error('Server error');
