@@ -26,7 +26,7 @@ Small, safe fixes; each one is a scheduled "improvement" run or can be done in o
 
 | ID | Fix | Why |
 |---|---|---|
-| F1 | **One facts sheet** (`tools/v2/facts.py`): heights, distances, times, seasons, check-in time, Instagram handles, map points. Every page reads from it | Gumbok Rangan is ~4,000, ~5,000 and 5,520 m on different pages; Suraj Tal is listed higher than Baralacha La; Jispa is "140 km" from Manali in one place and 92 in another |
+| F1 ☑ part 1 (9 Dec) | **One facts sheet** (`tools/v2/facts.py`): heights, distances, times, seasons, check-in time, Instagram handles, map points. Every page reads from it | Gumbok Rangan is ~4,000, ~5,000 and 5,520 m on different pages; Suraj Tal is listed higher than Baralacha La; Jispa is "140 km" from Manali in one place and 92 in another. **Part 1 done 9 Dec:** `tools/v2/facts.py` exists and gen.py reads it; Suraj Tal, Jispa distance and Keylong distance fixed. **Remaining:** make the other pages read the sheet instead of typed numbers (92 km, 3,200 m, phone, handles on posts and road page), and the Deepak Tal height (owner question) |
 | F2 | **Gumbok Rangan page**: correct itinerary (via Darcha and Shinku La, real drive times), a 50-word answer at the top, author and "updated" date, links from jispa, outdoors and the homepage | Biggest search page (6,468 impressions, position 11.5) |
 | F3 | **Remove hidden FAQ data** on jispa, manali and kasol, or show those FAQs on the page | Google's rules: data must match what visitors see; some answers are wrong |
 | F4 | **Remove leftover Kasol stay data** (kasol.html lodging markup, About text, old journal "crypto accepted at Kasol" post) | Kasol Homes is off the site |

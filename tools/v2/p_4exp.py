@@ -1,4 +1,9 @@
 EXD=json.load(open(R+'/data/experiences.json'));EXD=EXD if isinstance(EXD,list) else list(EXD.values())[0]
+for _e in EXD:
+    for _k,_v in list(_e.items()):
+        if isinstance(_v,str):
+            for _a,_b in FIXES:_v=_v.replace(_a,_b)
+            _e[_k]=_v
 EXIMG={'nubra.webp':'nubra','zanskar.JPG':'zanskar','yolo--2.jpg':'yolo2','domecover.JPG':'domecover','IMG_3238.webp':'blog_hero','IMG_3241.webp':'winter','IMG_3684.webp':'winter','raftingblog.jpg':'rafting','IMG_3221.webp':'homes_valley','hampta.webp':'hampta','IMG_3682.webp':'homes_valley','IMG_3230.webp':'exp_hero','IMG_3229.webp':'night'}
 EXOG={e['link']:'https://theyolocollective.com/assets/images/og/'+os.path.splitext(os.path.basename(e['image']))[0].lower()+'.jpg' for e in EXD}
 CAT={'winter':'Winter','expedition':'Expeditions','daytrip':'Drives and day trips','trek':'Treks','adventure':'Adventure','culture':'Culture'}

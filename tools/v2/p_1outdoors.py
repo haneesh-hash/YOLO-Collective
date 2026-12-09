@@ -31,8 +31,8 @@ FAQ_O=[("Where is YOLO Outdoors, and how far is it from Manali?",["In Jispa, Lah
  ("Is there phone signal and Wi-Fi?",["Airtel and Jio work at the property. Vodafone doesn't. We also have satellite internet on site."]),
  ("Should I worry about altitude?",["Most guests are fine, especially after a night in Manali first. Drink water, skip alcohol on night one and take it easy on arrival day. Save the high passes for day two."]),
  ("Do I need a permit?",["Indian nationals don't. Foreign nationals should carry their passport for the Darcha checkpoint, 7 km north of Jispa."]),
- ("Is there an ATM nearby?",["Not a reliable one. Bring cash from Manali, or use Keylong, 20 km away. Fuel is at Tandi and Keylong."])]
-GH_O=[("From Manali","3–4 hours"),("Distance","92 km"),("From Delhi","About 16 hours"),("Nearest town","Keylong, 20 km"),("Airport","Bhuntar, about 190 km")]
+ ("Is there an ATM nearby?",["Not a reliable one. Bring cash from Manali, or use Keylong, 21 km away. Fuel is at Tandi and Keylong."])]
+GH_O=[("From Manali","3–4 hours"),("Distance",MANALI_JISPA_KM),("From Delhi","About 16 hours"),("Nearest town","Keylong, "+KEYLONG_JISPA_KM),("Airport","Bhuntar, about 190 km")]
 
 b=hero('dusk','Glass domes on the Bhaga River at sunset, Jispa','YOLO Outdoors · Jispa, Lahaul','Glass domes on the Bhaga',
  'Heated geodesic domes on a private stretch of riverbank, 3,200 metres up in the Lahaul valley.',

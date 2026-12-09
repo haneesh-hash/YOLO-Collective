@@ -11,8 +11,12 @@ import subprocess
 def mainfile(fn):
     # Head tags and some content come from a snapshot of the pre-redesign pages (src/main-pages), so rebuilds after the merge stay stable
     p=S+'/src/main-pages/'+fn
-    return open(p).read() if os.path.exists(p) else ''
+    if not os.path.exists(p):return ''
+    s=open(p).read()
+    for a,b in FIXES:s=s.replace(a,b)
+    return s
 E=html.escape
+exec(open(S+'/facts.py').read())  # the one facts sheet
 
 # ---------- images ----------
 IM={'jispa_hero':('JispaHero.JPG',2200),'dusk':('IMG_9978 2.JPG',2200),'night':('darksky.jpg',2200),'exp_hero':('heroexperience.JPG',2000),
@@ -51,7 +55,7 @@ else:
 LOGO=re.sub(r'<!--.*?-->','',open(R+'/logo.svg').read(),flags=re.S).replace('#FFFFFF','currentColor').replace('<svg ','<svg class="logo" aria-hidden="true" ',1).replace('viewBox="0 0 600 300"','viewBox="70 60 480 250"')
 LOGO=re.sub(r'<\?xml.*?\?>','',LOGO).strip()
 
-WA='https://wa.me/919816152788';SF='https://bookingengine.stayflexi.com/?hotel_id='
+WA='https://wa.me/'+WA_NUMBER;SF='https://bookingengine.stayflexi.com/?hotel_id='
 _SS={}
 # bump when a photo is replaced under the same name: images are cached for 7 days
 IMGV={'d_couples':'2','j_loft':'2','j_riverdomes':'2'}
@@ -241,12 +245,12 @@ EXTRA_LD.update({
  'contact.html':{'@context':'https://schema.org','@type':'ContactPage','name':'Contact The YOLO Collective','url':'https://theyolocollective.com/contact.html','about':dict(ORG,telephone='+919816152788',email='hello@theyolocollective.com')},
  'blog.html':{'@context':'https://schema.org','@type':'Blog','name':'YOLO Journal: stories and road notes from the Himalayas','url':'https://theyolocollective.com/blog.html','publisher':ORG},
 })
-HEADFIX={'outdoors.html':[('"checkinTime": "14:00"','"checkinTime": "13:00"')],  # check-in is 1 PM (owner, 6 Dec 2026)
+HEADFIX={'outdoors.html':[('"checkinTime": "14:00"','"checkinTime": "13:00"'),('"checkinTime": "12:00"','"checkinTime": "13:00"')],  # check-in is 1 PM (owner, 6 Dec 2026)
  'kasol.html':[(' YOLO Homes Kasol offers dedicated fibre internet, workstations, and a quiet environment designed for long-stay remote workers.','')],
  'homes-hub.html':[('YOLO Homes Kasol &amp; Manali','YOLO Homes Manali'),('YOLO Homes Kasol & Manali','YOLO Homes Manali')]}
 # Google Maps listings (Google Business Profiles) found on 2026-12-04. Neither YOLO Homes had a listing then.
 GMAPS={'outdoors':'https://maps.google.com/?cid=3920631386342378305','social':'https://maps.google.com/?cid=14817072646108475311'}
-IG_OUT='https://www.instagram.com/yolo.outdoors/'
+IG_OUT=IG_OUTDOORS
 # Structured data additions, merged into the page's existing JSON-LD blocks by @type (list values are appended)
 # Google Maps rating and review count, shown on the pages and in their schema. Update these when Google's numbers move.
 GRATE={'outdoors':('4.1','270'),'social':('4.3','367')}  # checked 2026-12-04
