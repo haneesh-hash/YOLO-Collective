@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-08T20:41:35+05:30",
+  "updated": "2026-12-09T17:56:23+05:30",
   "source": "YOLO team in Manali and Jispa",
-  "fresh_hours": 27,
-  "note": "About 1 foot of snow. Regular cars can go up to Jispa with snow chains, today and tomorrow. Beyond Jispa only 4x4. Shinku La is open for 4x4 with snow chains.",
+  "fresh_hours": 12,
+  "note": "All cars are going up to the tunnel and Jispa today, including regular 2WD cars. Regular cars must carry snow chains. Snow is forecast for tomorrow, 10 Dec: expect only 4x4 vehicles to be allowed. Check this page again in the morning.",
   "segments": {
     "manali-solang": {
       "status": "open",
@@ -10,19 +10,19 @@
     },
     "solang-south": {
       "status": "open",
-      "note": "With snow chains"
+      "note": "Snow chains needed for regular 2WD cars"
     },
     "tunnel": {
       "status": "open",
-      "note": "With snow chains"
+      "note": "Snow chains needed for regular 2WD cars"
     },
     "north-keylong": {
       "status": "open",
-      "note": "With snow chains"
+      "note": "Snow chains needed for regular 2WD cars"
     },
     "keylong-jispa": {
       "status": "open",
-      "note": "With snow chains"
+      "note": "Snow chains needed for regular 2WD cars"
     },
     "jispa-darcha": {
       "status": "4x4",

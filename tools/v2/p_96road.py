@@ -243,7 +243,7 @@ function check(){var dv=$('input[name=rsDest]:checked'),cv=$('input[name=rsCar]:
   else if(old){s='unknown';v='Not confirmed';p='We have not checked the road in the last '+(D.fresh_hours||12)+' hours. Message us and we will tell you what we know.'}
   else if(by.unknown.length){s='unknown';v='Not confirmed yet';p='We have not confirmed '+list(by.unknown)+' yet. Message us before you leave.'}
   else{s='open';v='Yes, the road is open';p='Every stretch to '+d[1]+' is open'+(by['4x4'].length?', some for 4x4 only, which you have':'')+'. Start early'+(d[2].indexOf('tunnel')>=0?' and keep moving at the tunnel.':'.')}
-  if(!old&&s!=='closed'&&d[2].some(function(id){return /chain/i.test((D.segments[id]||{}).note||'')}))p+=' You need snow chains on the way.';
+  if(!old&&s!=='closed'&&d[2].some(function(id){var n=(D.segments[id]||{}).note||'';return /chain/i.test(n)&&(car==='2wd'||!/2wd|regular/i.test(n))}))p+=car==='2wd'?' Your car needs snow chains on the way.':' You need snow chains on the way.';
   var w=d[3]&&wx(d[3]);if(w&&s!=='closed'){var sn=snow24(w);if(sn>=.5)p+=' Snow is forecast at '+d[1]+' in the next 24 hours ('+cm(sn)+' cm).'}
   setC(r,s);$('.vt',r).textContent=v;$('.vp',r).textContent=p;$('a',r).href=WA+encodeURIComponent('Hi YOLO, is the road to '+d[1]+' open today?')}
 $$('.rs-chk input').forEach(function(i){i.addEventListener('change',function(){check();track('road_check',{dest:$('input[name=rsDest]:checked').value,car:$('input[name=rsCar]:checked').value})})});
