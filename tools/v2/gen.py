@@ -257,7 +257,7 @@ SEO.update({
  'social.html':('YOLO Social Old Manali, formerly YOLO Backpackers | Hostel',SEO['social.html'][1]),
  'experience.html':('Manali, Lahaul & Spiti Trips: Drives, Treks, Winter | YOLO',SEO['experience.html'][1]),
  'blog-offbeat-places-near-manali.html':('Offbeat Places Near Manali: Villages & Waterfalls (2027)',SEO['blog-offbeat-places-near-manali.html'][1]),
- 'outdoors.html':('YOLO Outdoors Jispa | Riverside Glass Domes, Himalayas',"YOLO Outdoors: heated geodesic glass domes on the Bhaga river in Jispa, Lahaul, at 3,200 m. Private bathrooms, river and mountain views, from ₹10,000 a night."),
+ 'outdoors.html':('Where to Stay in Jispa, Lahaul & Spiti | YOLO Outdoors Glass Domes',"YOLO Outdoors is a stay in Jispa, Lahaul and Spiti district, Himachal Pradesh: heated glass domes on the Bhaga river at 3,200 m, private bathrooms, from ₹10,000 a night. Open Mar to mid-Jan."),
 })
 EXTRA_LD={}
 ORG={'@type':'Organization','name':'The YOLO Collective','url':'https://theyolocollective.com/'}
@@ -279,7 +279,7 @@ IG_OUT=IG_OUTDOORS
 GRATE={'outdoors':('4.1','270'),'social':('4.3','367')}  # checked 2026-12-04
 def _agg(k):return {'aggregateRating':{'@type':'AggregateRating','ratingValue':GRATE[k][0],'bestRating':'5','ratingCount':GRATE[k][1]}}
 LD_PATCH={
- 'outdoors.html':{t:{'sameAs':[GMAPS['outdoors'],IG_OUT],**_agg('outdoors')} for t in ('LodgingBusiness','Campground')},
+ 'outdoors.html':{t:{'sameAs':[GMAPS['outdoors'],IG_OUT,'https://www.makemytrip.com/hotels/hotel-details/?hotelId=202311071854121167&city=CTLAH&country=IN','https://www.goibibo.com/hotels/hotel-details/?giHotelId=6324103922925468419&mmtId=202311071854121167&cityCode=CTLAH&cc=IN','https://in.hotels.com/ho4058719648','https://www.expedia.com/Lahul-Hotels-YOLO-Outdoors.h126803739.Hotel-Information'],'areaServed':['Jispa','Keylong','Lahaul','Lahaul and Spiti district'],**_agg('outdoors')} for t in ('LodgingBusiness','Campground')},  # OTA listings (MMT 3.9/137, Goibibo 3.5/19 checked 10 Dec 2026)
  'social.html':{t:{'sameAs':[GMAPS['social']],'alternateName':['YOLO Backpackers Manali','YOLO Backpackers'],**_agg('social')} for t in ('LodgingBusiness','Hostel')},
 }
 def grate(k):return f'<i>★</i> {GRATE[k][0]} · {GRATE[k][1]} Google reviews'
