@@ -134,3 +134,11 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - Pages changed: experience-twin-lakes.html, experience.html, jispa.html, outdoors.html. Checked on desktop and 375 px: no console errors, no sideways scroll, structured data parses, booking and WhatsApp links present.
 - Still to do in F1: make the journal posts, road status page and footer read the sheet instead of typed numbers. Deepak Tal was 4,270 m on the Jispa page; on the owner's word (10 Dec) it now says around 4,000 m.
 - Measure: nothing directly; this protects trust and AI-search quoting. Check the Twin Lakes page for Suraj Tal queries in GSC from 1 Jan.
+
+### 2026-12-10: journal post "Manali in January"
+
+- New **blog-manali-in-january.html** (about 1,700 words, FAQ of 7, BlogPosting + FAQPage + Breadcrumb schema, in sitemap and blog.html). Target search: "manali in january" and "manali weather in january" (audit item #11, week 1). Chosen as the week 1 second post because neither the Atal Tunnel guide nor any other Monday post was on any branch; the Atal Tunnel guide is left for the next run.
+- Links in: related cards on the snow guide, a line under "Getting there" on manali.html. Links out to social, homes-manali, outdoors, experience-lahaul-winter, experience-solang, the snow and offbeat posts and the road status page.
+- Climate figures are deliberately rounded and hedged (days roughly 5 to 10 C, nights around freezing): two public sources disagreed, see the owner questions.
+- Measure (from 1 Jan): GSC impressions and clicks for "manali in january", "manali weather january", "snow in manali january"; engaged sessions on this page; clicks from it to social.html and homes-manali.html.
+

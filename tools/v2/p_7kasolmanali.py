@@ -31,7 +31,7 @@ def guide(fn,k,alt,name,sub,F,intro_h,intro_big,intro_p,intro_img,stays,special,
     b+=sec('<div class="split"><div class="rv"><p class="eyebrow">Welcome</p><h2><span class="gt">'+intro_h+'</span></h2><p class="big" style="margin-top:22px">'+intro_big+'</p><p>'+intro_p+'</p></div><div class="im rv">'+img(intro_img[0],intro_img[1])+'</div></div>')
     if stays:b+=sec(sh('Where to stay')+'<div class="lc rv" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">'+''.join(f'<a href="{u}"><div class="im">{img(ik,n)}<span class="chip">{c}</span></div><div class="bd"><h3>{n}</h3><p>{d}</p><span class="go2">See the stay →</span></div></a>' for n,c,d,u,ik in stays)+'</div>',cls='tight')
     b+=sec(sh('What makes it special')+cards(special),cls='tight')
-    b+=sec(sh('Getting there')+cards(reach)+(RDLINK if fn=='manali.html' else ''),cls='tight')
+    b+=sec(sh('Getting there')+cards(reach)+((RDLINK+RDJAN) if fn=='manali.html' else ''),cls='tight')
     b+=sec(sh('When to go')+cards(when),cls='tight')
     b+=sec(sh('Things to do nearby','We can arrange transport and a local guide for any of these.')+cards(todo)+'<div class="acts">'+tl('See all experiences','experience.html')+'</div>',cls='tight')
     b+=cta(cta_h,'Stay with us and let the people who live here plan the rest.',btn('Book a stay',book)+btn('Ask on WhatsApp',WA,True,True)) if stays else \

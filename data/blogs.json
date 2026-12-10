@@ -39,6 +39,19 @@
     "page": "blog-offbeat-places-near-manali.html"
   },
   {
+    "id": 22,
+    "featured": false,
+    "category": "Seasons",
+    "tag": "Winter",
+    "date": "December 10, 2026",
+    "readTime": "9 min read",
+    "title": "Manali in January: Weather, Snow & What to Expect",
+    "excerpt": "Will it snow, how cold is it really, what is open and what is closed, what to pack and where to stay. A January guide from the team that runs stays in Old Manali and Jispa.",
+    "image": "assets/images/v2/oldmanali.jpg",
+    "imageAlt": "Old Manali rooftops under a snow-capped peak on a clear winter day",
+    "page": "blog-manali-in-january.html"
+  },
+  {
     "id": 1,
     "featured": false,
     "category": "Travel Tips",

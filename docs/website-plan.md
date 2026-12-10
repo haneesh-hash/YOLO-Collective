@@ -60,7 +60,7 @@ Then new posts in this order (target search in brackets):
 
 | Week | Posts |
 |---|---|
-| 1 | Atal Tunnel guide (atal tunnel timing/permit) · Manali in January (manali in january) |
+| 1 | Atal Tunnel guide (atal tunnel timing/permit) · ~~Manali in January (manali in january)~~ done 10 Dec, awaiting push |
 
 Note (6 Dec 2026): atal-tunnel-road-status.html is live with road status, live weather and an FAQ on permit, distance and winter. The week 1 Atal Tunnel guide must link to it and cover what it does not (history, timings, what to see at each portal), not repeat it.
 | 2 | Rohtang Pass permit 2027 · Sissu travel guide |

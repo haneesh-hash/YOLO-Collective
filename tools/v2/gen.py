@@ -240,6 +240,7 @@ SEO.update({
  'experience-solang.html':('Solang Valley Activities: Paragliding, Snow Scooters, Skiing | YOLO','Solang Valley near Manali: paragliding, zorbing, snow scooters, skiing, cable car and horse riding against snow peaks. Activity prices from ₹500.'),
  'blog-manali-to-shinku-la.html':('Manali to Shinku La: Distance, Route & Road Guide (2027)','Manali to Shinku La is about 137 km via the Atal Tunnel, Jispa and Darcha. Road conditions, opening months, permits and the drive on to Gonbo Rangjon.'),
  'blog-offbeat-places-near-manali.html':('Offbeat Places Near Manali: Villages, Waterfalls & Lahaul (2027)','Sethan, Jogini falls, Hamta, Gulaba, Naggar and Lahaul through the Atal Tunnel: offbeat places near Manali, how to reach them and when to go.'),
+ 'blog-manali-in-january.html':('Manali in January: Weather, Snow & What to Expect (2027)','Manali in January: weather, how likely snow is, what is open and closed, what to pack and where to stay, from the team that runs stays in Old Manali and Jispa.'),
  'blog-manali-snow-guide.html':('Where to See Snow Near Manali This Winter (2026–27 Guide)','Where to find snow near Manali in December, January and February: Solang, Sethan, Gulaba, the Atal Tunnel and Sissu, with what is closed and road tips.'),
  'franchise.html':('Franchise Opportunities | Partner with The YOLO Collective','Join The YOLO Collective. We are looking for partners to expand our experience-led hospitality network. Proven model, strong brand.'),
  'experience-manali-jispa.html':('Beyond the Tunnel: Manali to Jispa Drive, Any Season | YOLO','The Manali to Jispa drive through the Atal Tunnel, with a night beside the Bhaga river and a glass dome upgrade. 2, 3 or 4 days, any season.'),
@@ -361,6 +362,7 @@ def btn(t,u,g=False,blank=False):
     gg=' ghost' if g else '';bl=' target="_blank" rel="noopener"' if blank else ''
     return f'<a class="btn{gg}" href="{u}"{bl}>{t}</a>'
 RDLINK='<p class="lede" style="font-size:16px;margin-top:22px">Driving up in winter? Check <a href="atal-tunnel-road-status.html" style="color:var(--sky)">today\'s Atal Tunnel road status</a> and live weather before you leave.</p>'
+RDJAN='<p class="lede" style="font-size:16px;margin-top:12px">Coming in January? Read <a href="blog-manali-in-january.html" style="color:var(--sky)">what to expect in Manali in January</a>.</p>'
 def tl(t,u):return f'<a class="tl" href="{u}">{t}</a>'
 QNOTE='<p class="note">These lines are copied from the current site and have no names or source. Swap in real Google or Booking.com reviews before launch.</p>'
 

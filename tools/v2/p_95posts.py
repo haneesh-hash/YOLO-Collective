@@ -59,10 +59,11 @@ def post(fn,seo_title,desc,k,alt,eyebrow,h1,sub,fx,read,article,F,related,ctah,c
     if PROD and fn in EXTRA_LD and '"BlogPosting"' not in s:s=s.replace('</head>',''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in EXTRA_LD[fn])+'</head>',1)
     open(p,'w').write(s)
 
-SHK='blog-manali-to-shinku-la.html';SNOW='blog-manali-snow-guide.html';OFF='blog-offbeat-places-near-manali.html'
+SHK='blog-manali-to-shinku-la.html';SNOW='blog-manali-snow-guide.html';OFF='blog-offbeat-places-near-manali.html';JAN='blog-manali-in-january.html'
 POSTS[SHK]=('Manali to Shinku La: the road guide','blog_hero','Route, distances, permits and Gonbo Rangjon')
 POSTS[SNOW]=('Where to see snow near Manali this winter','winter','Solang, Sethan, Sissu and what is open')
 POSTS[OFF]=('Offbeat places near Manali','hampta','Quiet villages, waterfalls and the other side of the tunnel')
+POSTS[JAN]=('Manali in January: weather, snow and what is open','oldmanali','What to expect, what to pack and where to stay')
 WAQ=lambda t:WA+'?text='+quote(t)
 
 # ======================= 1. MANALI TO SHINKU LA =======================
@@ -196,7 +197,7 @@ post(SNOW,'Where to See Snow Near Manali This Winter (2026–27 Guide)',
  'winter','Snow-covered mountains and a valley in Lahaul at sunset','Journal · Winter guide','Where to see snow near Manali',
  'Manali town is often green in December. Here is where the snow actually is this winter, and how to reach it.',
  [('Best months','Jan – Feb'),('Nearest snow','Solang, 14 km'),('Quietest','Sethan'),('Deepest','Lahaul')],'8 min read',A,F,
- [SHK,('experience-lahaul-winter.html','j_snowriver','Lahaul in Winter','The winter drive to Jispa and the snow road to Shinku La'),('experience-solang.html','j_snowfall','Solang Valley','Skiing, snow and the ropeway')],
+ [SHK,JAN,('experience-lahaul-winter.html','j_snowriver','Lahaul in Winter','The winter drive to Jispa and the snow road to Shinku La'),('experience-solang.html','j_snowfall','Solang Valley','Skiing, snow and the ropeway')],
  'Spend a night in the snow','Old Manali for the cafés and the fire, Jispa for the domes in the snow (open until mid-January). Tell us your dates and we will tell you honestly what the roads are doing.',
  btn('Book a stay','index.html#book')+btn('Ask about snow on WhatsApp',WAQ("Hi YOLO, we're coming to Manali this winter and want to see snow. Can you help?"),True,True))
 
@@ -247,3 +248,73 @@ post(OFF,'Offbeat Places Near Manali: Villages & Waterfalls (2027)',
  [SHK,SNOW,('manali.html','oldmanali','Manali guide','Old Manali, getting there and when to go')],
  'Start from Old Manali','Stay with people who know these roads. We will help you pick the right spot for the season and the day.',
  btn('Book a stay','index.html#book')+btn('Ask us on WhatsApp',WAQ("Hi YOLO, can you suggest some offbeat places near Manali for our trip?"),True,True))
+
+# ======================= 4. MANALI IN JANUARY =======================
+A=f'''<p>January is the month people picture when they say “snow in Manali”, and it is also the month that surprises them most. Some years the town is white for a week. Some years it is cold, bright and dry, and the snow stays up at Solang. Either way, it is one of the quietest and most beautiful times to be here, with empty cafés, woodsmoke in the lanes and the peaks sharp against a blue sky.</p>
+<p>We run <a href="social.html">YOLO Social in Old Manali</a> and <a href="homes-manali.html">YOLO Homes Manali</a>, and our domes in Jispa sit on the far side of the Atal Tunnel, so we spend every January watching both sides of the mountain. This is what we tell guests who ask, “Should we come in January?”</p>
+{toc([('glance','Manali in January at a glance'),('weather','Weather and snow, week by week'),('open','What is open and what is closed'),('do','What to do'),('road','Getting here and driving in snow'),('pack','What to pack'),('stay','Where to stay'),('lahaul','Beyond the tunnel in January'),('faq','Questions people ask')])}
+{h2('glance','Manali in January at a glance')}
+<p>Manali town sits at about 2,050 m. In January the days are short and sunny when the sky is clear, and the nights are properly cold. The numbers below are typical, not promises: the mountains do what they like, and one storm can change the week.</p>
+{tbl(['',''],[['Altitude','2,050 m (Solang, the snow zone, is at about 2,560 m)'],['Daytime','Cold but pleasant in sun, roughly 5 to 10°C; far colder in shade and after sunset'],['Night','Around freezing, and well below it in a cold spell'],['Snow','Best chance of the year in town; almost certain at Solang and above'],['Crowds','Busy over New Year, then quiet'],['Rohtang Pass','Closed to vehicles (open roughly June to October)'],['Atal Tunnel','Open most days; can shut for clearing after heavy snow'],['Our rooms','YOLO Social and YOLO Homes open all year; Jispa domes close mid-January']])}
+{h2('weather','Weather and snow, week by week')}
+<h3>1 to 7 January: New Year crowds</h3>
+<p>The first week is the loudest. Hotels fill, Mall Road is slow, and the road from Kullu crawls in the afternoon. If you must come now, book early, start drives before 8 am and stay in Old Manali or the orchards rather than the main town. Snow is possible but not guaranteed.</p>
+<h3>8 to 20 January: the sweet spot</h3>
+<p>The crowds thin quickly after the first week. This is when we like Manali best: fires lit in the cafés, a fair chance of snowfall, and prices that settle back down. If your dates are flexible, aim for here.</p>
+<h3>21 to 31 January: deep winter</h3>
+<p>The coldest stretch, and often the whitest. Roads above Manali ice over more often, Lahaul is mostly closed to visitors, and many small places pause for the season. It suits people who want a still, snowy week and have no fixed plan for the road.</p>
+{fig('winter','Snow-dusted mountains and the Lahaul valley at sunset','Lahaul in winter, an hour or so beyond the tunnel: dry snow and very clear air.')}
+{tip('Honest note:','Manali’s snow is not on a timetable. We have had white Januaries and green ones. Do not book a non-refundable trip around one particular snowfall. Book for the cold, the quiet and the sky, and treat snow as the bonus.')}
+{h2('open','What is open and what is closed')}
+<ul><li><strong>Open:</strong> Old Manali cafés and bookshops, Hadimba temple, Manu temple, the Vashisht hot springs, Solang (skiing, snow tubing, the ropeway when conditions allow), Naggar and the left-bank road.</li>
+<li><strong>Open but weather-dependent:</strong> Sethan, Gulaba and the Atal Tunnel road. Check the morning of your drive.</li>
+<li><strong>Closed or very limited:</strong> Rohtang Pass, Hampta Pass, Bhrigu Lake and all high-pass treks. Rafting on the Beas pauses over winter. Paragliding at Solang stops in heavy snow and runs on clear days.</li>
+<li><strong>Seasonal closures in Lahaul:</strong> the Sissu panchayat has closed the village to tourists in recent winters, and a closure from 20 January to 28 February 2027 has been reported. Our Jispa domes are open until mid-January and closed until the end of February.</li></ul>
+<p>A few smaller shops and cafés in Old Manali shut for a few weeks in the deepest cold. The busy ones stay open all winter, so you will never go hungry, but call ahead if you have your heart set on one place.</p>
+{h2('do','What to do')}
+<h3>Snow and Solang</h3>
+<p>Solang is 14 km from Manali. Activity prices are set on the day: snow scooters from about ₹500 a ride and skiing from about ₹500 a session. Beginners can take a lesson on the gentle slope, and snow tubing is the easy win for groups. See where else to find it in our guide to <a href="{SNOW}">where to see snow near Manali</a>, or the <a href="experience-solang.html">Solang day plan</a>.</p>
+<h3>Hot springs and temples</h3>
+<p>The Vashisht hot springs, 3 km from Manali, are at their best on a freezing morning. Hadimba temple, in its cedar forest, is peaceful in the cold, and the Manu temple above Old Manali is quiet in January.</p>
+<h3>Old Manali by the fire</h3>
+<p>January is the month for long café afternoons: coffee, a book, a heater and a view of white peaks. Walk the lanes at dusk when the woodsmoke settles. It is also the best month for working from the mountains, with a quiet town and plenty of tables. At <a href="social.html">YOLO Social</a> there is a co-working room with Wi-Fi and power backup, and the café fills with people doing the same.</p>
+<h3>Easy walks</h3>
+<p>The path to Jogini falls from Vashisht is walkable in a dry January, and the frozen falls are a sight. After snow it can be icy, so wear boots with grip and take it slowly. Read more in our <a href="{OFF}">offbeat places near Manali</a> guide.</p>
+{h2('road','Getting here and driving in snow')}
+<ul><li><strong>By air:</strong> Bhuntar airport is 50 km, about 1.5 hours, from Manali, with flights from Delhi and Chandigarh. Winter fog and weather can delay flights, so keep a buffer day.</li>
+<li><strong>By bus:</strong> Volvo buses run overnight from Delhi, about 12 to 14 hours. Book ahead for New Year.</li>
+<li><strong>By road:</strong> About 530 km from Delhi, or 310 km and 8 hours from Chandigarh. In January allow extra time, and avoid driving the last stretch after dark.</li>
+<li><strong>Snow rules:</strong> carry chains if you are driving yourself, leave early, and come back before about 4 pm when the roads refreeze. If you have never driven on snow, hire a local 4x4 taxi for Solang or Sethan.</li>
+<li><strong>Check first:</strong> before every drive through the tunnel, read today’s <a href="atal-tunnel-road-status.html">Atal Tunnel road status</a> and weather.</li></ul>
+{h2('pack','What to pack')}
+<ul><li>Thermal base layers, a fleece and a down or padded jacket, so you can add and remove layers.</li>
+<li>Waterproof boots with real grip. Trainers are the most common mistake we see.</li>
+<li>Woollen cap, gloves and thick socks. Spare socks matter after snow play.</li>
+<li>Sunglasses and sunscreen. Snow glare is fierce, even in January.</li>
+<li>Lip balm and moisturiser. The air is very dry.</li>
+<li>A power bank and some cash. Cold drains phone batteries and networks drop in storms.</li></ul>
+<p>You can rent snow boots and suits at Solang for the day. Agree the price before you put them on.</p>
+{h2('stay','Where to stay')}
+<p>In January, how warm the room is matters more than almost anything. Ask any place you are considering whether heating is included in the price or charged separately, and whether hot water runs through the day.</p>
+<ul><li><strong><a href="social.html">YOLO Social, Old Manali</a></strong> suits solo travellers, friends and remote workers: rooms with balconies, a café, a rooftop and a co-working room, two minutes from the old market. Rooms start from ₹799 a night.</li>
+<li><strong><a href="homes-manali.html">YOLO Homes Manali</a></strong> suits couples and families who want quiet: heated rooms in the apple orchards above Old Manali, from ₹3,500 a night, and rated 4.9 from 87 reviews on Google and Booking.com. Booking is by WhatsApp so a person confirms your dates.</li></ul>
+{h2('lahaul','Beyond the tunnel in January')}
+<p>Twenty-five kilometres north of Manali, the Atal Tunnel takes you into Lahaul, where January is a different world: dry, deep snow, a half-frozen river and some of the clearest night skies in India. <a href="experience-lahaul-winter.html">Lahaul in Winter</a> is our guided drive for it, and <a href="outdoors.html">YOLO Outdoors in Jispa</a> is open until mid-January, then closed until the end of February. If you want a dome night in the snow, come in the first half of the month and message us first so we can check the road for your dates.</p>
+{fig('j_snowfall','Glass domes and a snowy river bank in Jispa during a snowfall','Fresh snow at YOLO Outdoors in Jispa.')}
+<p>Jispa is about 92 km from Manali through the tunnel, about 3 to 4 hours in winter conditions. Never plan a same-day return to anywhere beyond Sissu in January; daylight is short.</p>'''
+F=[('Does it snow in Manali in January?',['Often, yes, but not every year. January and February are the snowiest months, and Solang and the slopes above Manali almost always have snow. In town it depends on the storm; some Januaries are white and some are cold and dry.']),
+ ('How cold is Manali in January?',['Days are roughly 5 to 10°C in sun and much colder in shade. Nights are around freezing and drop well below in a cold spell. Weather sources differ on exact averages, so pack for sub-zero nights.']),
+ ('Is January a good time to visit Manali?',['Yes, if you want snow, quiet cafés and clear skies and do not mind the cold. The first week is crowded for New Year; the middle of the month is calmer. It is not the time for trekking or Rohtang.']),
+ ('Is Rohtang Pass open in January?',['No. Rohtang is closed to vehicles in winter and opens roughly June to October. The Atal Tunnel goes under it, so you can still reach Lahaul.']),
+ ('Is the Atal Tunnel open in January?',['Usually yes, with no permit needed. It can close for a day or two after heavy snow while the road is cleared. Check <a href="atal-tunnel-road-status.html">today’s road status</a> before you go.']),
+ ('Can I stay in Jispa in January?',['YOLO Outdoors is open until mid-January and closed from then until the end of February. Message us before booking so we can check the road for your dates.']),
+ ('Is Manali crowded in January?',['Only around New Year. After the first week it quiets down, and the second half of January is one of the least crowded times of the year.'])]
+post(JAN,'Manali in January: Weather, Snow & What to Expect (2027)',
+ 'Manali in January: weather, how likely snow is, what is open and closed, what to pack and where to stay, from the team that runs stays in Old Manali and Jispa.',
+ 'oldmanali','Old Manali rooftops under a snow-capped peak on a clear winter day','Journal · Month guide','Manali in January',
+ 'Cold, bright and quiet. What the weather is really like, whether it will snow, and what is open.',
+ [('Altitude','2,050 m'),('Snow','Best chance'),('Rohtang','Closed'),('Crowds','Peak at New Year')],'9 min read',A,F,
+ [SNOW,OFF,('experience-lahaul-winter.html','j_snowriver','Lahaul in Winter','Snow in Sissu, silence in Jispa')],
+ 'Plan your January','Old Manali for the cafés and the fire, the orchards for quiet, Jispa for a dome in the snow. Tell us your dates and we will tell you what the roads are doing.',
+ btn('Book a stay','index.html#book')+btn('Ask us on WhatsApp',WAQ("Hi YOLO, we're planning Manali in January. Can you help with stays and the roads?"),True,True),
+ date='2026-12-10',datestr='10 December 2026')
