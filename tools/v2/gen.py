@@ -366,6 +366,32 @@ RDJAN='<p class="lede" style="font-size:16px;margin-top:12px">Coming in January?
 def tl(t,u):return f'<a class="tl" href="{u}">{t}</a>'
 QNOTE='<p class="note">These lines are copied from the current site and have no names or source. Swap in real Google or Booking.com reviews before launch.</p>'
 
+
+# ---------- share images: every page's og:image / twitter:image is its own hero photo (1200x630), so a shared link shows what the visitor sees first ----------
+def ogimg(key):
+    """Creates assets/images/og/<key>.jpg (1200x630 crop of the hero photo) and returns its absolute URL."""
+    d=f'{O}/assets/images/og';os.makedirs(d,exist_ok=True);out=f'{d}/{key}.jpg';src=f'{O}/{IMGREL}/{key}.jpg'
+    if (not os.path.exists(out) or os.path.getmtime(out)<os.path.getmtime(src)) and os.path.exists(src):
+        from PIL import ImageOps
+        im=ImageOps.fit(Image.open(src).convert('RGB'),(1200,630),method=Image.LANCZOS,centering=(0.5,0.45));q=82
+        im.save(out,'JPEG',quality=q,optimize=True,progressive=True)
+        while os.path.getsize(out)>200*1024 and q>55:q-=6;im.save(out,'JPEG',quality=q,optimize=True,progressive=True)
+    return 'https://theyolocollective.com/assets/images/og/'+key+'.jpg'
+HERO_RE=[re.compile(r'<section class="ph[^"]*"[^>]*>\s*<div class="bg" data-par><img src="[^"]*/([A-Za-z0-9_\-]+)\.jpg'),re.compile(r'<img src="[^"]*/([A-Za-z0-9_\-]+)\.jpg[^>]*data-i="hero"')]
+def og_pass():
+    n=0
+    for u in re.findall(r'<loc>https://theyolocollective.com/([^<]*)</loc>',open(R+'/sitemap.xml').read()):
+        f=u or 'index.html';p=f'{O}/{f}'
+        if not os.path.exists(p):continue
+        s=open(p).read();m=next((x.search(s) for x in HERO_RE if x.search(s)),None)
+        if not m:continue
+        url=ogimg(m.group(1))
+        t=re.sub(r'(<meta\s+(?:property|name)="(?:og|twitter):image"\s+content=")[^"]*','\\g<1>'+url,s)
+        if 'name="twitter:image"' not in t and 'property="twitter:image"' not in t:t=re.sub(r'(<meta\s+property="og:image"[^>]*>)',r'\1<meta name="twitter:image" content="'+url+'">',t,1)
+        if 'og:image:width' not in t:t=re.sub(r'(<meta\s+property="og:image"[^>]*>)',r'\1<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />',t,1)
+        if t!=s:open(p,'w').write(t);n+=1
+    print('share images set on',n,'pages')
 import glob
 for f in sorted(glob.glob(S+'/p_*.py')):exec(open(f).read())
+if PROD:og_pass()
 print('built',sorted(os.listdir(O)))
