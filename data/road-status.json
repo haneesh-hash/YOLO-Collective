@@ -1,48 +1,48 @@
 {
-  "updated": "2026-12-11T13:37:48+05:30",
+  "updated": "2026-12-12T11:14:10+05:30",
   "source": "YOLO team in Manali and Jispa",
-  "fresh_hours": 12,
-  "note": "Snowfall today. Regular cars can go up to Solang. After Solang only 4x4 vehicles, with snow chains. All the high passes are closed.",
+  "fresh_hours": 61,
+  "note": "All cars can go up to Solang. Beyond Solang to Jispa, 4x4 vehicles and regular cars with snow chains are allowed. Shinku La is open for 4x4 with snow chains. Valid 12 to 14 Dec.",
   "segments": {
     "manali-solang": {
       "status": "open",
       "note": ""
     },
     "solang-south": {
-      "status": "4x4",
-      "note": "With snow chains"
+      "status": "open",
+      "note": "Snow chains needed for regular 2WD cars"
     },
     "tunnel": {
-      "status": "4x4",
-      "note": "With snow chains"
+      "status": "open",
+      "note": "Snow chains needed for regular 2WD cars"
     },
     "north-keylong": {
-      "status": "4x4",
-      "note": "With snow chains"
+      "status": "open",
+      "note": "Snow chains needed for regular 2WD cars"
     },
     "keylong-jispa": {
-      "status": "4x4",
-      "note": "With snow chains"
+      "status": "open",
+      "note": "Snow chains needed for regular 2WD cars"
     },
     "jispa-darcha": {
       "status": "4x4",
       "note": "With snow chains"
     },
     "darcha-shinku": {
-      "status": "closed",
-      "note": "Closed for snowfall"
+      "status": "4x4",
+      "note": "With snow chains"
     },
     "darcha-sarchu": {
       "status": "closed",
-      "note": "Closed for snowfall"
+      "note": "Closed for the rest of the season"
     },
     "rohtang": {
       "status": "closed",
-      "note": "Closed for snowfall"
+      "note": "Closed for the rest of the season"
     },
     "kunzum": {
       "status": "closed",
-      "note": "Closed for snowfall"
+      "note": "Closed for the rest of the season"
     }
   }
 }

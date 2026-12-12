@@ -37,6 +37,7 @@ RS_DEST=[('solang','Solang',['manali-solang'],'solang'),
 def rs_st(i):
     s=RS['segments'].get(i,{}).get('status','unknown');return s if s in RS_LBL else 'unknown'
 def rs_note(i):return E(RS['segments'].get(i,{}).get('note',''))
+def rs_perm(i):return rs_st(i)=='closed' and 'season' in RS['segments'].get(i,{}).get('note','').lower()
 def rs_worst(ids):return max((rs_st(i) for i in ids),key=lambda s:RS_RANK[s])
 def rs_cls(s):return 's-'+('x4' if s=='4x4' else s)
 def rs_pill(s):return f'<span class="pill {rs_cls(s)}"><i></i><span>{RS_LBL[s]}</span></span>'
@@ -79,7 +80,7 @@ def rs_route():
                   f'<em class="nt">{note}</em></span>{rs_pill(s)}</li>')
     return out+'</ol>'
 def rs_passes():
-    return '<ul class="rs-pass">'+''.join(f'<li data-seg="{sid}"><span class="rd"><b>{n}</b><small>{sub}</small><em class="nt">{rs_note(sid)}</em></span>'
+    return '<ul class="rs-pass">'+''.join(f'<li data-seg="{sid}" class="{"perm" if rs_perm(sid) else ""}"><span class="rd"><b>{n}</b><small>{sub}</small><em class="nt">{rs_note(sid)}</em></span>'
         +(f'<span class="pw" data-wx="{w}"></span>' if w else '')+rs_pill(rs_st(sid))+'</li>' for sid,n,sub,w in RS_PASS)+'</ul>'
 def rs_tiles():
     t='<div class="rs-glance" id="rsGlance">'
@@ -107,8 +108,8 @@ RS_CSS='''<style>
 .rs-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.rs-acts .btn{min-height:46px;font-size:15px;padding:0 18px}
 .pill{display:inline-flex;align-items:center;gap:8px;flex:none;padding:7px 12px;font:500 13px Inter,"Inter fb",sans-serif;color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.old .rt-road .pill,.old .rs-pass .pill,.old .rs-prof .seg{opacity:.5}
-.old .rt-road .pill span:after,.old .rs-pass .pill span:after{content:" (last update)";font-weight:400}
+.old .rt-road .pill,.old .rs-pass li:not(.perm) .pill,.old .rs-prof .seg{opacity:.5}
+.old .rt-road .pill span:after,.old .rs-pass li:not(.perm) .pill span:after{content:" (last update)";font-weight:400}
 .rs-chk{display:grid;gap:26px;margin-top:30px}
 @media(min-width:900px){.rs-chk{grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}}
 .rs-chk fieldset{border:0;padding:0;min-width:0}.rs-chk fieldset+fieldset{margin-top:22px}
@@ -188,6 +189,7 @@ var WX=null;
 function cls(s){return 's-'+(s==='4x4'?'x4':s)}
 function st(id){var s=(D.segments[id]||{}).status;return L[s]?s:'unknown'}
 function worst(ids){return ids.map(st).sort(function(a,b){return RANK[b]-RANK[a]})[0]}
+function perm(id){return st(id)==='closed'&&/season/i.test(D.segments[id].note||'')}
 function stale(){return Date.now()-new Date(D.updated).getTime()>(D.fresh_hours||12)*36e5}
 function setC(el,s){[].slice.call(el.classList).forEach(function(c){if(c.indexOf('s-')===0)el.classList.remove(c)});el.classList.add(cls(s))}
 function when(){return new Date(D.updated).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
@@ -201,7 +203,7 @@ function renderTime(){var old=stale(),u=$('#rsUpd');document.body.classList.togg
 function render(){
   $$('[data-seg]').forEach(function(el){var id=el.getAttribute('data-seg'),s=st(id),p=$('.pill',el);
     if(el.tagName.toLowerCase()==='path'||el.classList.contains('rt-road'))setC(el,s);
-    if(p){setC(p,s);$('span',p).textContent=L[s]}var n=$('.nt',el);if(n)n.textContent=(D.segments[id]||{}).note||''});
+    el.classList.toggle('perm',perm(id));if(p){setC(p,s);$('span',p).textContent=L[s]}var n=$('.nt',el);if(n)n.textContent=(D.segments[id]||{}).note||''});
   $('#rsSrc').textContent='Road status: '+(D.source||'our team')+'.';renderTime()}
 var IC={clear:'<circle cx="16" cy="16" r="6"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/>',
  cloud:'<path d="M9 24h14a5 5 0 0 0 .6-10A8 8 0 0 0 8.2 15.5 4.3 4.3 0 0 0 9 24z"/>',fog:'<path d="M6 12h20M4 17h24M7 22h18"/>',
@@ -236,9 +238,10 @@ function loadWx(){var key='rsWx3',now=Date.now();
   .catch(function(e){if(window.console)console.warn('weather',e);if(!WX)$$('.rt-stop .cd').forEach(function(p){p.textContent='Weather could not load right now. Try again in a minute.'})})}
 function check(){var dv=$('input[name=rsDest]:checked'),cv=$('input[name=rsCar]:checked');if(!dv||!cv)return;
   var d=DEST.filter(function(x){return x[0]===dv.value})[0],car=cv.value,old=stale(),by={open:[],'4x4':[],closed:[],unknown:[]};
-  d[2].forEach(function(id){by[old?'unknown':st(id)].push(NAME[id])});
+  d[2].forEach(function(id){by[old&&!perm(id)?'unknown':st(id)].push(NAME[id])});
+  var season=d[2].every(function(id){return st(id)!=='closed'||perm(id)});
   var r=$('#rsRes'),s,v,p,list=function(a){return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]},isare=function(a){return a.length>1?' are ':' is '};
-  if(by.closed.length){s='closed';v='Not today';p=list(by.closed)+isare(by.closed)+'closed right now.'}
+  if(by.closed.length){s='closed';v=season?'Closed for the season':'Not today';p=list(by.closed)+isare(by.closed)+(season?'closed for the rest of the season.':'closed right now.')}
   else if(by['4x4'].length&&car==='2wd'){s='4x4';v='Only with a 4x4';p=list(by['4x4'])+isare(by['4x4'])+'open for 4x4 vehicles only. Local 4x4 taxis run from Manali.'}
   else if(old){s='unknown';v='Not confirmed';p='We have not checked the road in the last '+(D.fresh_hours||12)+' hours. Message us and we will tell you what we know.'}
   else if(by.unknown.length){s='unknown';v='Not confirmed yet';p='We have not confirmed '+list(by.unknown)+' yet. Message us before you leave.'}

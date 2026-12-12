@@ -43,6 +43,7 @@ Claude runs the steps below in a fresh worktree off origin/main, shows you the r
 ## Rules
 
 - Only post what the team has confirmed or what the police or district administration posted. Never guess "open".
+- A road marked closed with a note containing "season" (e.g. `leh closed (Closed for the rest of the season)`) stays shown as closed even when the board goes stale. Every other status expires. Reopen it with a normal update in spring.
 - After 12 hours without an update the page shows "Not confirmed in the last 12 hours" by itself (`fresh_hours` in the JSON). So on bad-weather days, update morning and evening.
 - Weather is automatic (Open-Meteo, refreshed every 15 minutes in the visitor's browser). Nothing to update.
 - Open-Meteo's free API is for non-commercial use. If traffic grows a lot, look at their paid plan or switch the URL in tools/v2/p_96road.py.
