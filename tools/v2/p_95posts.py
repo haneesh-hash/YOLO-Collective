@@ -59,11 +59,12 @@ def post(fn,seo_title,desc,k,alt,eyebrow,h1,sub,fx,read,article,F,related,ctah,c
     if PROD and fn in EXTRA_LD and '"BlogPosting"' not in s:s=s.replace('</head>',''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in EXTRA_LD[fn])+'</head>',1)
     open(p,'w').write(s)
 
-SHK='blog-manali-to-shinku-la.html';SNOW='blog-manali-snow-guide.html';OFF='blog-offbeat-places-near-manali.html';JAN='blog-manali-in-january.html'
+SHK='blog-manali-to-shinku-la.html';SNOW='blog-manali-snow-guide.html';OFF='blog-offbeat-places-near-manali.html';JAN='blog-manali-in-january.html';ATAL='blog-atal-tunnel-guide.html'
 POSTS[SHK]=('Manali to Shinku La: the road guide','blog_hero','Route, distances, permits and Gonbo Rangjon')
 POSTS[SNOW]=('Where to see snow near Manali this winter','winter','Solang, Sethan, Sissu and what is open')
 POSTS[OFF]=('Offbeat places near Manali','hampta','Quiet villages, waterfalls and the other side of the tunnel')
 POSTS[JAN]=('Manali in January: weather, snow and what is open','oldmanali','What to expect, what to pack and where to stay')
+POSTS[ATAL]=('Atal Tunnel guide: timings, rules and what to see','atal','History, rules and both portals')
 WAQ=lambda t:WA+'?text='+quote(t)
 
 # ======================= 1. MANALI TO SHINKU LA =======================
@@ -164,7 +165,7 @@ A=f'''<p>Every December the same question floods our WhatsApp: <em>“Will there
 {fig('j_snowriver','A glass dome on a snowy riverbank between white mountains in Lahaul','Fresh snow in Lahaul. North of the Atal Tunnel the snow is drier and lasts much longer than in Manali.')}
 {h2('tunnel','Atal Tunnel, Sissu and Lahaul')}
 <p>This is the big change of the last few years. Drive 25 km from Manali, go through the 9 km Atal Tunnel, and you come out in Lahaul, where winter is properly white. <strong>Sissu</strong>, just beyond the north portal, has a frozen waterfall and wide snowfields right by the road. Further on, <a href="jispa.html">Jispa</a> at 3,200 m sits in a deep, quiet valley that turns completely white.</p>
-<ul><li><strong>No permit</strong> is needed for the Atal Tunnel.</li>
+<ul><li><strong>No permit</strong> is needed for the Atal Tunnel. Timings, rules and what is at each end are in our <a href="{ATAL}">Atal Tunnel guide</a>.</li>
 <li><strong>After heavy snow</strong> the tunnel road closes for clearing, sometimes for a day or two. Police may allow only 4x4 vehicles or vehicles with snow chains for a while after it reopens.</li>
 <li><strong>Sissu tourism closure:</strong> the Sissu panchayat has in recent winters closed the village to tourists for part of the coldest season. For this winter, a closure from <strong>20 January to 28 February 2027</strong> has been reported. Confirm locally before you plan around it.</li></ul>
 {tip('Staying in Lahaul this winter:','YOLO Outdoors in Jispa is open until mid-January, then closed until the end of February. Before mid-January you can sleep in a heated glass dome in the snow, beside a half-frozen river. Message us before booking so we can tell you what the tunnel road is doing.')}
@@ -318,3 +319,76 @@ post(JAN,'Manali in January: Weather, Snow & What to Expect (2027)',
  'Plan your January','Old Manali for the cafés and the fire, the orchards for quiet, Jispa for a dome in the snow. Tell us your dates and we will tell you what the roads are doing.',
  btn('Book a stay','index.html#book')+btn('Ask us on WhatsApp',WAQ("Hi YOLO, we're planning Manali in January. Can you help with stays and the roads?"),True,True),
  date='2026-12-10',datestr='10 December 2026')
+
+# ======================= 5. ATAL TUNNEL GUIDE =======================
+A=f'''<p><strong>The short answer:</strong> the Atal Tunnel is a 9.02 km road tunnel on the Manali to Leh highway, under the Rohtang Pass. It starts about 25 km from Manali, takes about ten minutes to drive, and needs no permit. In normal weather there are no time slots to book. The thing that does shut it, or limits it to 4x4 vehicles, is snow, so check the <a href="atal-tunnel-road-status.html">live road status</a> on the morning you travel.</p>
+<p>We run <a href="outdoors.html">YOLO Outdoors in Jispa</a> on the Lahaul side and two stays in Manali, so this tunnel is our daily road. This guide covers what the status page does not: how it works, the rules, how it came to be built, and what is worth stopping for on each side.</p>
+{toc([('glance','The Atal Tunnel at a glance'),('timings','Timings, permit and rules'),('winter','The tunnel in winter'),('history','A short history'),('built','How it was built'),('south','The Manali side: before you go in'),('north','The Lahaul side: what to see'),('plan','Planning your drive'),('faq','Questions people ask')])}
+{h2('glance','The Atal Tunnel at a glance')}
+<style>.post .tbl.fit table{{min-width:0}}</style>
+{tbl(['',''],[['Length','9.02 km'],['Where','Under Rohtang Pass, on the Manali to Leh highway (NH 3)'],['Height above sea level','About 3,000 to 3,100 m'],['From Manali','About 25 km to the south portal, past Palchan and Solang'],['Drive through','About 10 minutes'],['Speed','Roughly 40 to 60 km/h; follow the signs inside'],['Lanes','Two, one each way, in a single tube'],['Permit','None'],['Opened','3 October 2020'],['Built and run by','Border Roads Organisation (BRO)']]).replace('class="tbl"','class="tbl fit"')}
+{h2('timings','Timings, permit and rules')}
+<p>For regular traffic in good weather the tunnel works like any other stretch of highway: you drive up and go through, with no booking and no pass. That changes after snow, during an accident or when police are controlling a jam. Then they may stop traffic, let it through one way at a time, set a cut-off time, or allow only some kinds of vehicle. Those orders change by the day, which is why we do not print a fixed timetable here.</p>
+<p>You do <strong>not</strong> need the Rohtang permit to use the tunnel. That permit is only for driving over the old pass itself.</p>
+<p>Inside and around the tunnel, keep to these:</p>
+<ul><li><strong>Do not stop</strong> inside unless there is a real emergency. No photo stops, no parking, no U-turns.</li>
+<li><strong>Watch your speed.</strong> There are cameras inside. Signs show the limit, which is lower near the two ends.</li>
+<li><strong>Keep your headlights on</strong>, leave a gap to the car ahead and keep your lane.</li>
+<li><strong>If you break down</strong>, pull as far to the side as you can, switch on the hazard lights and wait for help. There are cameras and a public address system, so you will be seen.</li>
+<li><strong>Do not stop at the portals</strong> for reels and photos. Cars stopped there cause a lot of the jams.</li></ul>
+<p>The north end needs extra care. In April 2026 the Lahaul and Spiti district administration banned stopping, parking, gathering and roadside stalls around the north portal and the river below it, because of avalanche risk, until a fresh hazard check says it is safe. Treat it as still in force and drive straight on to Sissu.</p>
+{h2('winter','The tunnel in winter')}
+<p>Before 2020, Lahaul was cut off by road for about half the year once snow closed Rohtang Pass. The tunnel ended that. It is now open through most of the winter, and that one change is why you can wake up in Manali, have breakfast in a white Lahaul village and be back by evening.</p>
+<p>The catch is that the tunnel is only as open as the roads leading to it. The climb from Solang to the south portal and the stretch beyond the north portal both collect snow and ice. After a heavy fall the road can close for a day or two while it is cleared, and when it reopens the police often allow only 4x4 vehicles, sometimes with snow chains. In a jam you can sit for hours.</p>
+<ul><li>Leave Manali early. Queues at the south portal build from late morning.</li>
+<li>Carry warm layers, water, food and a charged phone, even for a half-day trip.</li>
+<li>If you have not driven on snow before, take a local 4x4 taxi.</li>
+<li>Think about the way back before you set off. Most people who get stuck get stuck on the return.</li></ul>
+{tip('Before you leave:','open our <a href="atal-tunnel-road-status.html">Atal Tunnel road status page</a>. It shows each stretch from Manali to Darcha, the weather at every stop, and when our team last checked.')}
+{h2('history','A short history')}
+<p>The idea of going under Rohtang is much older than the tunnel. Moravian missionaries talked about it in 1860, and a geologist with the Geological Survey of India, J. B. Auden, proposed it again in 1942. For the people of Lahaul the reason was plain: every winter the only road out disappeared under snow.</p>
+{tbl(['When','What happened'],[['June 2000','Prime Minister Atal Bihari Vajpayee announces the tunnel'],['2002','The work is handed to the Border Roads Organisation'],['September 2009','The government clears the project; an Afcons and Strabag joint venture gets the contract'],['28 June 2010','Drilling starts at the south portal'],['13 October 2017','The two ends meet inside the mountain'],['November 2019','A trial bus service carries people through in winter'],['December 2019','The Rohtang Tunnel is renamed Atal Tunnel'],['3 October 2020','Prime Minister Narendra Modi opens it']])}
+<p>It was useful even before it was finished. In September 2018, when early snow shut Rohtang and stranded people in Lahaul, the unfinished tunnel was used to bring them out.</p>
+<p>The change to the drive was large. By the old road over the pass, Manali to Keylong was about 116 km and a good five to six hours. Through the tunnel it is about 71 km and around two hours.</p>
+{h2('built','How it was built')}
+<p>This was slow, hard work. The tunnel was cut by drilling and blasting, using what engineers call the New Austrian Tunnelling Method, with sprayed concrete and rock bolts to hold the mountain. Boring machines were ruled out because nobody could be sure what rock lay ahead. In places there is up to 1,900 m of mountain above the road.</p>
+<p>The hardest section was under a stream bed called Seri Nala, where water and loose rock poured in. In June 2012 the inflow reached up to three million litres a day, and progress at times fell to half a metre a day. Winter made it harder: the north end could not be reached once the snow came, so most of the digging was done from the south.</p>
+<p>The finished tunnel is horseshoe shaped, with about 8 m of road and a footpath on each side. Beneath the road runs a smaller emergency tunnel. Fire hydrants, cameras, air quality sensors and large ventilation fans are built in. It is recognised as the longest single-tube highway tunnel in the world above 10,000 feet.</p>
+{h2('south','The Manali side: before you go in')}
+<p>The 25 km from Manali to the south portal is a sight in itself. The road climbs past Palchan, where the old road to Rohtang splits off, and along the Solang side of the valley towards Dhundi, where the tunnel begins at about 3,060 m.</p>
+<ul><li><strong>Solang Valley</strong>: snow activities in winter and the ropeway when conditions allow. Stop here on the way back if you want to get through the tunnel early. See our <a href="experience-solang.html">Solang day plan</a>.</li>
+<li><strong>Gulaba</strong>: on the old Rohtang road rather than the tunnel road, so it is a separate outing. In winter it is a good snow spot when it is open.</li>
+<li><strong>Old Manali</strong>: your last easy coffee. <a href="social.html">YOLO Social</a> is two minutes from the old market, and <a href="homes-manali.html">YOLO Homes Manali</a> is in the orchards above it.</li></ul>
+{h2('north','The Lahaul side: what to see')}
+<p>The best moment is the exit. You go in among deodar forest and come out beside the Chandra river, under bare brown or white mountains, often in completely different weather. From near the north portal one road heads down the valley to Sissu and Keylong, and another heads up the valley to Koksar and Gramphu, the way to Spiti over Kunzum La in summer.</p>
+<h3>Sissu</h3>
+<p>The first village most people stop at, at about 3,100 m and roughly 40 km from Manali. Look across the river for the tall waterfall, walk by the lake near the helipad, and if you have time visit the temple of Raja Ghepan, the most important deity of Lahaul, in the neighbouring village of Shashin. Ask before you photograph inside any temple. In recent winters the panchayat has closed Sissu to tourists for the coldest weeks, and a closure from 20 January to 28 February 2027 has been reported, so check before you plan around it.</p>
+<h3>Tandi and Keylong</h3>
+<p>At Tandi the Chandra and Bhaga rivers meet and become the Chenab. This is where you fill your tank, because there is no reliable fuel further along this road. Keylong, a few kilometres on, is the district headquarters, with ATMs, pharmacies and the last proper market. Kardang monastery looks down on the town from across the river.</p>
+<h3>Jispa</h3>
+<p>About 21 km past Keylong the valley opens out at <a href="jispa.html">Jispa</a>, 3,200 m up, with the Bhaga river running beside it and very little light at night. It is about 92 km from Manali. This is where our <a href="outdoors.html">glass domes</a> are, and it makes a good first night at altitude if you are going on towards <a href="{SHK}">Shinku La</a> or Leh.</p>
+{fig('j_autumn','Glass domes beside the Bhaga river at Jispa in autumn','YOLO Outdoors in Jispa, about 92 km from Manali through the tunnel.')}
+{h2('plan','Planning your drive')}
+<p>Times below are for a clear day without queues. Add plenty on winter weekends and around New Year.</p>
+{tbl(['From Manali to','Distance','Time','Good for'],[['South portal','about 25 km','45 min','Solang on the way'],['Sissu','about 40 km','1½ hr','A half-day trip'],['Keylong','about 71 km','2 to 2½ hr','A long day, or one night'],['Jispa','about 92 km','3 to 4 hr','One night or more']])}
+<h3>A day trip</h3>
+<p>Start by 8 am, go through to Sissu, have breakfast, see the waterfall and the lake, drive on to Tandi if the road is good, and turn back after lunch. That gets you through the tunnel ahead of the afternoon rush.</p>
+<h3>A night in Lahaul</h3>
+<p>This is what we would do. You see the valley without watching the clock, you get the evening sky, and you are not racing the queue home. Our <a href="experience-manali-jispa.html">Beyond the Tunnel trip</a> runs Manali to Jispa for two to four days, in our 4x4 with a driver-guide or in your own car behind our lead vehicle. In deep winter see <a href="experience-lahaul-winter.html">Lahaul in Winter</a>.</p>
+<p>Note that YOLO Outdoors is open until mid-January and then closed until the end of February.</p>
+<p class="by">Cover photo: Atal Tunnel north portal by Jagseer S Sidhu, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons.</p>'''
+F=[('What are the Atal Tunnel timings?',['In normal weather there are no time slots and no booking; traffic goes through like on any highway. After snow or during jams, police can close it, set cut-off times or allow only certain vehicles. Check <a href="atal-tunnel-road-status.html">today’s road status</a> before you drive.']),
+ ('Is a permit needed for the Atal Tunnel?',['No. You do not need a permit for the Atal Tunnel. The Rohtang permit applies only if you drive over Rohtang Pass itself.']),
+ ('How long is the Atal Tunnel and how far is it from Manali?',['It is 9.02 km long and takes about ten minutes to drive. The south portal is about 25 km from Manali, past Palchan and Solang.']),
+ ('Can I stop or take photos inside the Atal Tunnel?',['Do not stop inside unless it is a real emergency, and do not stop for photos inside or at the portals. The district has also banned stopping and gathering around the north portal because of avalanche risk.']),
+ ('Is the Atal Tunnel open in winter?',['Yes, through most of the winter. It can close for a day or two after heavy snow while the approach roads are cleared, and police may then allow only 4x4 vehicles or vehicles with chains.']),
+ ('Who built the Atal Tunnel and when did it open?',['The Border Roads Organisation built it, with an Afcons and Strabag joint venture as contractor. Drilling began in June 2010 and it opened on 3 October 2020.'])]
+post(ATAL,'Atal Tunnel Guide: Timings, Length, Permit and What to See (2027)',
+ 'Atal Tunnel timings, permit, length and distance from Manali, the rules inside, winter closures, how it was built and what to see at each end.',
+ 'atal','The north portal of the Atal Tunnel below a green mountainside in Lahaul','Journal · Travel guide','Atal Tunnel guide',
+ 'Ten minutes under Rohtang Pass, and you are in another world. What to know before you drive through, and what to see on the other side.',
+ [('Length','9.02 km'),('Permit','None'),('From Manali','25 km'),('Opened','2020')],'8 min read',A,F,
+ [SHK,SNOW,('experience-manali-jispa.html','j_autumn','Beyond the Tunnel','Manali to Jispa, two to four days')],
+ 'Stay the night beyond the tunnel','Old Manali or the orchards before you go, a glass dome in Jispa once you are through. Tell us your dates and we will tell you what the road is doing.',
+ btn('Book a stay','index.html#book')+btn('Ask about the road on WhatsApp',WAQ("Hi YOLO, I'm planning to drive through the Atal Tunnel. Can you help with the road and a stay?"),True,True),
+ date='2026-12-14',datestr='14 December 2026')

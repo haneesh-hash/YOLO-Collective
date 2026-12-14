@@ -52,6 +52,19 @@
     "page": "blog-manali-in-january.html"
   },
   {
+    "id": 23,
+    "featured": false,
+    "category": "Road guides",
+    "tag": "Lahaul",
+    "date": "December 14, 2026",
+    "readTime": "8 min read",
+    "title": "Atal Tunnel Guide: Timings, Permit and What to See",
+    "excerpt": "Timings, permit and rules, how the tunnel was built, and what is worth stopping for on both sides, from the team that drives it from Manali to Jispa.",
+    "image": "assets/images/v2/atal.jpg",
+    "imageAlt": "The north portal of the Atal Tunnel below a green mountainside in Lahaul",
+    "page": "blog-atal-tunnel-guide.html"
+  },
+  {
     "id": 1,
     "featured": false,
     "category": "Travel Tips",

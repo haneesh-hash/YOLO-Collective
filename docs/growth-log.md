@@ -142,3 +142,12 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - Climate figures are deliberately rounded and hedged (days roughly 5 to 10 C, nights around freezing): two public sources disagreed, see the owner questions.
 - Measure (from 1 Jan): GSC impressions and clicks for "manali in january", "manali weather january", "snow in manali january"; engaged sessions on this page; clicks from it to social.html and homes-manali.html.
 
+
+### 2026-12-14: journal post "Atal Tunnel guide"
+
+- New **blog-atal-tunnel-guide.html** (about 2,050 words, FAQ of 6, BlogPosting + FAQPage + Breadcrumb schema, in sitemap, llms.txt and blog.html). Target search: "atal tunnel", "atal tunnel timing", "atal tunnel permit", "atal tunnel length" (audit item #1). Covers rules, history, construction and both sides; live status stays on the road status page.
+- Links in: road status page FAQ, the Beyond the Tunnel experience page, the snow guide. Cover photo atal.jpg is CC BY-SA 4.0 (Jagseer S Sidhu), credited at the foot of the post.
+- Sources: Wikipedia "Atal Tunnel" and "Sissu"; The Tribune, 3 April 2026 (north portal restricted zone). No official timings or police speed notice was found, so the post prints no timetable and says roughly 40 to 60 km/h.
+- Checked in headless Chrome at 375 and 1280 px (the preview server was declined in this unattended run): no sideways scroll, no broken images, no console errors.
+- Found, not fixed: experience-manali-jispa FAQ still says Manali to Jispa is "About 140 km, 4 to 5 hours" (should be about 92 km, 3 to 4 hours; plan item F1).
+- Measure (from 1 Jan): GSC impressions and clicks for queries containing "atal tunnel"; engaged sessions on this page; clicks from it to outdoors.html and experience-manali-jispa.html.

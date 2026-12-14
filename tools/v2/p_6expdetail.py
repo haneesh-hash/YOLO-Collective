@@ -79,6 +79,7 @@ def exp_detail(fn):
 # Extra FAQs answering the questions Search Console shows people typing (growth log: docs/growth-log.md). Facts only from the page itself.
 # Journal road guides (p_95posts.py) linked from the matching experience pages
 GUIDES={'experience-shinku-la.html':('blog-manali-to-shinku-la.html','Read the Manali to Shinku La road guide','Driving yourself? Distances, opening months, permits and altitude tips are in our full guide.'),
+ 'experience-manali-jispa.html':('blog-atal-tunnel-guide.html','Read the Atal Tunnel guide','Timings, rules in the tunnel and what to see on each side.'),
  'experience-gompa.html':('blog-manali-to-shinku-la.html','Read the Manali to Shinku La road guide','Gonbo Rangjon is about 18 km beyond Shinku La. The route, distances and road conditions are in our full guide.'),
  'experience-lahaul-winter.html':('atal-tunnel-road-status.html','Check the live road status board','Pass and tunnel status changes daily in winter; we update it from our team in Manali and Jispa.'),
  'experience-winter-spiti.html':('blog-manali-snow-guide.html','Where to see snow near Manali','Not ready for winter Spiti? Start with the snow near Manali and Lahaul.'),
