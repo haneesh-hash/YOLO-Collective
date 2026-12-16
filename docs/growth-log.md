@@ -158,6 +158,6 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - New links to it from jispa, outdoors, homepage footer, experience-shinku-la and experience-zanskar.
 - Bullet lists on all experience pages now show the bold heading properly, without the emojis run into the text (part of F10).
 - F1 still has its remainder open (other pages reading the facts sheet); F2 was taken first as F1 already had part 1 ticked.
-- Checked: build, JSON-LD parses, local links exist, booking and WhatsApp links present. **Not checked: mobile and desktop browser preview, console, horizontal scroll** (the preview server was declined on this run). Do that before pushing.
+- Checked: build, JSON-LD parses, local links exist, booking and WhatsApp links present. Browser preview done the same day at 375 px and desktop: no console errors, no horizontal scroll, JSON-LD parses, links present.
 - Still wanted from the owner: 3 to 5 own photos of the peak with dates.
 - Measure: GSC clicks and position for "gumbok rangan" / "gonbo rangjon" (baseline 6,468 impressions, position 11.5); first look 1 Jan.

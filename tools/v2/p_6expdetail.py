@@ -15,7 +15,7 @@ def _tb(head,rows):return '<div class="tbl rv"><table><thead><tr>'+''.join(f'<th
 TOPCSS='<style>.qa{max-width:860px;margin:0 auto}.qa .by{font:400 13px/1.5 Inter,"Inter fb",sans-serif;color:var(--faint);margin-top:14px}.qa .tbl{overflow-x:auto;margin-top:26px;box-shadow:0 0 0 1px var(--line2)}.qa table{width:100%;border-collapse:collapse;font:400 14px/1.5 Inter,"Inter fb",sans-serif}.qa th,.qa td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.qa th{color:#fff;font-weight:500;background:var(--glass)}.qa td{color:var(--dim)}</style>'
 TOP={'experience-gompa.html':TOPCSS+'<div class="qa"><p class="lede">Gonbo Rangjon (Gumbok Rangan) is a sacred '+GUMBOK_M+' peak in the Lungnak valley of Zanskar, Ladakh, about 18 km beyond Shinku La, '+GUMBOK_FROM_JISPA_KM+' from Jispa and 155 km from Manali. Visit from June to October as a full-day trip from Jispa. Indian citizens need no Inner Line Permit.</p>'
   +'<p class="by">By The YOLO Collective team, Jispa and Manali · Updated '+UPD['experience-gompa.html'][1]+'</p>'
-  +_tb(['To Gonbo Rangjon from','Distance','Driving time'],[['Jispa, via Darcha and Shinku La',GUMBOK_FROM_JISPA_KM,'about 3½ hours'],['Shinku La ('+SHINKU_LA_M+')','about 18 km','about 1 hour'],['Manali, via the Atal Tunnel and Jispa','about 155 km','6 to 7 hours']])+'</div>'}
+  +_tb(['To Gonbo Rangjon from','Distance','Driving time'],[['Jispa, via Darcha and Shinku La',GUMBOK_FROM_JISPA_KM,'about 3½ hours'],['Shinku La ('+SHINKU_LA_M.replace(' ','&nbsp;')+')','about 18 km','about 1 hour'],['Manali, via the Atal Tunnel and Jispa','about 155 km','6 to 7 hours']])+'</div>'}
 def exp_detail(fn):
     s=mainfile(fn)
     if not s:return False
