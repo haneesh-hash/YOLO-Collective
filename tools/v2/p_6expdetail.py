@@ -9,6 +9,13 @@ def bestcards(bt):
     # one "best time" note is a short paragraph, not a card in a 3-column grid (that left two empty grey columns)
     if len(bt)==1:return '<p class="lede rv" style="max-width:860px">'+E(bt[0][1])+'</p>'
     return cards([('When to go',E(a),E(b)) for a,b in bt])
+# Quick answer, byline and distances shown under the hero (plan item F2)
+UPD={'experience-gompa.html':('2026-12-16','16 December 2026')}
+def _tb(head,rows):return '<div class="tbl rv"><table><thead><tr>'+''.join(f'<th>{h}</th>' for h in head)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)+'</tbody></table></div>'
+TOPCSS='<style>.qa{max-width:860px;margin:0 auto}.qa .by{font:400 13px/1.5 Inter,"Inter fb",sans-serif;color:var(--faint);margin-top:14px}.qa .tbl{overflow-x:auto;margin-top:26px;box-shadow:0 0 0 1px var(--line2)}.qa table{width:100%;border-collapse:collapse;font:400 14px/1.5 Inter,"Inter fb",sans-serif}.qa th,.qa td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.qa th{color:#fff;font-weight:500;background:var(--glass)}.qa td{color:var(--dim)}</style>'
+TOP={'experience-gompa.html':TOPCSS+'<div class="qa"><p class="lede">Gonbo Rangjon (Gumbok Rangan) is a sacred '+GUMBOK_M+' peak in the Lungnak valley of Zanskar, Ladakh, about 18 km beyond Shinku La, '+GUMBOK_FROM_JISPA_KM+' from Jispa and 155 km from Manali. Visit from June to October as a full-day trip from Jispa. Indian citizens need no Inner Line Permit.</p>'
+  +'<p class="by">By The YOLO Collective team, Jispa and Manali · Updated '+UPD['experience-gompa.html'][1]+'</p>'
+  +_tb(['To Gonbo Rangjon from','Distance','Driving time'],[['Jispa, via Darcha and Shinku La',GUMBOK_FROM_JISPA_KM,'about 3½ hours'],['Shinku La ('+SHINKU_LA_M+')','about 18 km','about 1 hour'],['Manali, via the Atal Tunnel and Jispa','about 155 km','6 to 7 hours']])+'</div>'}
 def exp_detail(fn):
     s=mainfile(fn)
     if not s:return False
@@ -21,13 +28,14 @@ def exp_detail(fn):
     XWA=WA+'?text='+quote(f'Hi YOLO, I\'m interested in "{title}" ({PURL}). Could you share dates, availability and the price for my group?',safe='')
     XACT=f'<div class="xact"><button class="btn" type="button" data-xbook>Book this trip</button><a class="btn ghost" href="{XWA}" target="_blank" rel="noopener" data-xwa>WhatsApp us</a><button class="btn ghost" type="button" data-xshare>Share</button></div>'
     out=hero(k,title,eb+(' · '+dest_n if dest_n and dest_n!='Experiences' else ''),title,sub,(facts(*F[:4]) if F else '')+XACT,crumb=crumb(('Home','index.html'),('Experiences','experience.html'),(title.split(' — ')[0],None)),wx=('60%','60%'))
+    if fn in TOP:out+=sec(TOP[fn],cls='tight')
     ITIN=[]
     secs=re.findall(r'(?s)<section class="mj-section[^"]*">(.*?)(?=<section|<!-- FOOTER|<footer)',s)
     for sx in secs:
         if 'mj-final-cta' in sx[:200]:continue
         se=one(r'mj-eyebrow">(.*?)</p>',sx);sh2=one(r'mj-heading">(.*?)</h2>',sx);sh2=sc(tx(sh2)) if sh2 else sh2
         paras=[tx(p) for p in re.findall(r'(?s)<p class="mj-body"[^>]*>(.*?)</p>',sx) if tx(p)]
-        hl=[tx(x) for x in re.findall(r'(?s)exp-highlight__text">(.*?)</span>',sx)]
+        hl=[(tx(a),tx(b)) for a,b in re.findall(r'(?s)exp-highlight__text">\s*(?:<strong>(.*?)</strong>)?(.*?)</(?:div|span)>',sx)]
         days=[(tx(a),tx(b),tx(c)) for a,b,c in re.findall(r'(?s)exp-day__num">(.*?)</span>\s*<span class="exp-day__name">(.*?)</span>.*?exp-day__body">(.*?)</div>',sx)]
         ITIN+=days
         groups=[]
@@ -40,13 +48,14 @@ def exp_detail(fn):
             inner='<div class="split" style="align-items:start"><div class="rv">'+(f'<p class="eyebrow">{E(se)}</p>' if se else '')+f'<h2><span class="gt">{E(sh2)}</span></h2></div><div class="rv">'+''.join(f'<p style="color:var(--dim)'+(';margin-top:16px' if i else '')+f'">{E(p)}</p>' for i,p in enumerate(paras))+'</div></div>'
         else:
             inner=sh(E(sh2),' '.join(E(p) for p in paras),eb=E(se))
-            if hl:inner+='<ul class="ticks rv" style="max-width:860px">'+''.join(f'<li>{E(x)}</li>' for x in hl)+'</ul>'
+            if hl:inner+='<ul class="ticks rv" style="max-width:860px">'+''.join('<li><span>'+(f'<strong>{E(a)}.</strong> ' if a else '')+f'{E(b)}</span></li>' for a,b in hl)+'</ul>'
             if days:inner+='<div class="faq rv">'+''.join(f'<details{" open" if i==0 else ""}><summary><span class="dn">{E(a)}</span><span class="t2">{E(b)}</span></summary><div class="a"><p>{E(c)}</p></div></details>' for i,(a,b,c) in enumerate(days))+'</div>'
             if groups:inner+=amen([(E(a),[E(x) for x in b]) for a,b in groups])
             if bt:inner+=bestcards(bt)
         if not se and not sh2 and bt and not paras:inner=sh('Best time to go')+bestcards(bt)
         out+=sec(inner,cls='tight' if out.count('<section')>1 else '')
     if fn in GUIDES:u,t,d=GUIDES[fn];out+=sec(f'<p class="lede">{d} {tl(t+" →",u)}</p>',cls='tight')
+    if fn in ('experience-shinku-la.html','experience-zanskar.html'):out+=sec('<p class="lede">Beyond the pass stands a lone 5,520 m peak. '+tl('See the Gonbo Rangjon day trip from Jispa →','experience-gompa.html')+'</p>',cls='tight')
     if fn in EXFAQ:out+=sec(sh('Questions people ask',eb='FAQ')+faq(EXFAQ[fn]),cls='tight')
     ctah=one(r'(?s)mj-final-cta.*?mj-heading">(.*?)</h2>',s) or 'Plan it with us';ctah=sc(tx(ctah))
     wa=XWA
@@ -72,7 +81,9 @@ def exp_detail(fn):
         pv=int(mp.group(1).replace(',',''))
         trip['offers']={'@type':'Offer','url':PURL,'priceCurrency':'INR','availability':'https://schema.org/InStock','priceSpecification':{'@type':'PriceSpecification','minPrice':pv,'priceCurrency':'INR','valueAddedTaxIncluded':False}}
     bc={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':'https://theyolocollective.com/'},{'@type':'ListItem','position':2,'name':'Experiences','item':'https://theyolocollective.com/experience.html'},{'@type':'ListItem','position':3,'name':title.split(' — ')[0].split(': ')[0],'item':PURL}]}
-    prev=EXTRA_LD.get(fn);EXTRA_LD[fn]=[trip,bc]+([prev] if isinstance(prev,dict) else (prev or []))
+    if fn in UPD:bc=[bc,{'@context':'https://schema.org','@type':'WebPage','url':PURL,'name':title,'dateModified':UPD[fn][0],'author':{'@type':'Organization','name':'The YOLO Collective','url':'https://theyolocollective.com/'}}]
+    else:bc=[bc]
+    prev=EXTRA_LD.get(fn);EXTRA_LD[fn]=[trip]+bc+([prev] if isinstance(prev,dict) else (prev or []))
     desc=re.search(r'<meta\s+name="description"\s+content="([^"]*)"',s)
     page(fn,title,desc.group(1) if desc else sub,'experience',out,'index.html#book',plan=wa)
     return True
@@ -85,14 +96,16 @@ GUIDES={'experience-shinku-la.html':('blog-manali-to-shinku-la.html','Read the M
  'experience-winter-spiti.html':('blog-manali-snow-guide.html','Where to see snow near Manali','Not ready for winter Spiti? Start with the snow near Manali and Lahaul.'),
  'experience-solang.html':('blog-manali-snow-guide.html','Where to see snow near Manali','Coming in winter?')}
 EXFAQ={'experience-gompa.html':[
- ('Where is Gumbok Rangan?',['Gumbok Rangan (also spelt Gonbo Rangjon) stands in the Lungnak Valley of Ladakh, part of the greater Zanskar Range. It is reached from Jispa in Lahaul by driving north along the Manali–Leh Highway past Darcha and then turning into the Lungnak Valley.']),
- ('How high is Gumbok Rangan?',['The summit is 5,520 m (18,110 ft); the valley floor at its base is about 4,500 m. It stands alone as a single spire above the flat valley floor, which is why it looks so dramatic: there is no connected ridge around it.']),
- ('How far is Gumbok Rangan from Jispa?',['About 63 km by road. The drive takes about three and a half hours each way (we leave at 6:00 AM and reach the first viewpoint around 9:30 AM), because parts of the Lungnak Valley road are an unpaved jeep track.']),
- ('How do you get to Gumbok Rangan from Jispa?',['It is a full-day trip. We leave Jispa at 6:00 AM, drive past Darcha into the Lungnak Valley, see the peak by about 9:30 AM, walk the 3–4 km base circuit, have lunch by the river and are back at the domes by about 5:00 PM.']),
- ('Can you climb Gumbok Rangan?',['No. The mountain is sacred to the Buddhist communities of the Lungnak and Zanskar valleys. Visitors walk the flat base circuit clockwise past mani walls and prayer flags; climbing is disrespectful and dangerous.']),
- ('When is the best time to visit Gumbok Rangan?',['June to October, once the snowmelt is complete and the Lungnak Valley road is open. July and August have the most reliable roads; September has the clearest air.']),
- ('Do you need a permit to see Gumbok Rangan?',['No Inner Line Permit is needed for this section of the Lungnak Valley. Check current road conditions with us before you go.']),
- ('Where should you stay to visit Gumbok Rangan?',['Stay at least two nights at YOLO Outdoors in Jispa (3,200m) first to acclimatise, then do the trip as a day out from your dome.']),
+ ('Where is Gumbok Rangan?',['Gumbok Rangan, also spelt Gonbo Rangjon or Gombo Rangjon, stands in the Lungnak valley of Zanskar, Ladakh. From Jispa you drive to Darcha, cross Shinku La and go about 18 km down the Zanskar side.']),
+ ('How high is Gonbo Rangjon peak?',['The summit is 5,520 m (18,110 ft) and the valley floor at its base is about 4,500 m. It stands alone as a single spire, with no ridge connected to it.']),
+ ('How far is Gumbok Rangan from Jispa?',['About 63 km by road, or about three and a half hours each way, because you cross a 5,091 m pass and parts of the road are unpaved.']),
+ ('How far is Gonbo Rangjon from Manali?',['About 155 km, through the Atal Tunnel, Keylong, Jispa, Darcha and Shinku La. It is too far and too high for a same-day return from Manali, so sleep in Lahaul first.']),
+ ('Is Gonbo Rangjon the same place as Shinku La?',['No. Shinku La is the 5,091 m pass between Lahaul and Zanskar. Gonbo Rangjon is a peak about 18 km beyond it, on the Zanskar side. A Shinku La day trip turns back at the pass; this trip carries on to the peak.']),
+ ('How do you get to Gumbok Rangan from Jispa?',['It is a full-day trip. We leave Jispa at 6:00 AM, drive through Darcha and over Shinku La, reach the first view of the peak by about 9:30 AM, walk the 3–4 km base circuit, have lunch by the river and are back by about 5:00 PM.']),
+ ('Can you climb Gumbok Rangan?',['No. The mountain is sacred to the Buddhist communities of the Lungnak and Zanskar valleys. Visitors walk the flat base circuit clockwise past mani walls and prayer flags.']),
+ ('When is the best time to visit Gumbok Rangan?',['June to October, when Shinku La is open. July and August have the most reliable roads; September has the clearest air.']),
+ ('Do you need a permit to see Gumbok Rangan?',['Indian citizens need no Inner Line Permit on this route. Carry original photo ID for the checkpoint at Darcha. Foreign nationals should check the current rules before travelling.']),
+ ('Where should you stay to visit Gumbok Rangan?',['Stay at least two nights at YOLO Outdoors in Jispa (3,200m) to acclimatise, then do the trip as a day out from your dome.']),
 ]}
 EXFAQ.update({
  'experience-manali-jispa.html':[

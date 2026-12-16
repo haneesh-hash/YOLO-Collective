@@ -151,3 +151,13 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - Checked in headless Chrome at 375 and 1280 px (the preview server was declined in this unattended run): no sideways scroll, no broken images, no console errors.
 - Found, not fixed: experience-manali-jispa FAQ still says Manali to Jispa is "About 140 km, 4 to 5 hours" (should be about 92 km, 3 to 4 hours; plan item F1).
 - Measure (from 1 Jan): GSC impressions and clicks for queries containing "atal tunnel"; engaged sessions on this page; clicks from it to outdoors.html and experience-manali-jispa.html.
+
+### 2026-12-16: Gumbok Rangan page (plan item F2)
+
+- **experience-gompa.html** corrected: the route now goes Jispa, Darcha, Shinku La (5,091 m), Lungnak valley (it never mentioned crossing the pass, and gave two hours for the 7 km to Darcha). 63 km, not 65. Altitude warning names the pass. Overclaims and stray emojis removed. Added a short answer under the title, "Updated 16 December 2026" byline, a distance table, FAQs on Manali distance and "is it the same as Shinku La", spellings Gonbo Rangjon / Gombo Rangjon, and dateModified data.
+- New links to it from jispa, outdoors, homepage footer, experience-shinku-la and experience-zanskar.
+- Bullet lists on all experience pages now show the bold heading properly, without the emojis run into the text (part of F10).
+- F1 still has its remainder open (other pages reading the facts sheet); F2 was taken first as F1 already had part 1 ticked.
+- Checked: build, JSON-LD parses, local links exist, booking and WhatsApp links present. **Not checked: mobile and desktop browser preview, console, horizontal scroll** (the preview server was declined on this run). Do that before pushing.
+- Still wanted from the owner: 3 to 5 own photos of the peak with dates.
+- Measure: GSC clicks and position for "gumbok rangan" / "gonbo rangjon" (baseline 6,468 impressions, position 11.5); first look 1 Jan.
