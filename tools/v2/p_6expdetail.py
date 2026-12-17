@@ -92,7 +92,7 @@ def exp_detail(fn):
 GUIDES={'experience-shinku-la.html':('blog-manali-to-shinku-la.html','Read the Manali to Shinku La road guide','Driving yourself? Distances, opening months, permits and altitude tips are in our full guide.'),
  'experience-manali-jispa.html':('blog-atal-tunnel-guide.html','Read the Atal Tunnel guide','Timings, rules in the tunnel and what to see on each side.'),
  'experience-gompa.html':('blog-lungnak-valley.html','Read the Lungnak Valley guide','The valley around Gonbo Rangjon: villages, the road from Jispa, Phugtal and when to go.'),
- 'experience-zanskar.html':('blog-lungnak-valley.html','Read the Lungnak Valley guide','Days two and three cross this valley: Gonbo Rangjon, Purne and the walk to Phugtal.'),
+ 'experience-zanskar.html':('blog-lungnak-valley.html','Read the Lungnak Valley guide','Days two and three cross this valley: Gonbo Rangjon, Purne and Phugtal.'),
  'experience-lahaul-winter.html':('atal-tunnel-road-status.html','Check the live road status board','Pass and tunnel status changes daily in winter; we update it from our team in Manali and Jispa.'),
  'experience-winter-spiti.html':('blog-manali-snow-guide.html','Where to see snow near Manali','Not ready for winter Spiti? Start with the snow near Manali and Lahaul.'),
  'experience-solang.html':('blog-manali-snow-guide.html','Where to see snow near Manali','Coming in winter?')}

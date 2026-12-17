@@ -170,3 +170,8 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - Checked at 375 and 1280 px in headless Chrome (preview server declined): no sideways scroll, no broken images, no console errors, JSON-LD parses, local links exist.
 - Open for the owner: Phugtal walk (Zanskar page says "Trek 12 km"; the post says 2 to 3 hours each way from Purne) and the Zanskar page calling Phugtal "12th-century" (sources disagree; the post gives no date); own photos of Lungnak (the cover is the existing Zanskar valley photo).
 - Measure (from 1 Jan): GSC impressions, clicks and position for "lungnak valley", "lungnak", "phugtal"; clicks from this page to experience-gompa and experience-zanskar.
+
+### 2026-12-17 (second round): Phugtal walk corrected
+
+- Owner: a road was built almost to Phugtal last year, so only about 1.5 km is left on foot. Updated the Lungnak post, the Zanskar Expedition page (was "Trek 12 km") and the experiences data. The post was pushed live on 17 Dec before this fix.
+- Still open: the Zanskar page's "12th-century" for Phugtal; owner to send photos of the valley.

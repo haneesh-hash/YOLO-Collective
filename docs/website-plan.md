@@ -27,7 +27,7 @@ Small, safe fixes; each one is a scheduled "improvement" run or can be done in o
 | ID | Fix | Why |
 |---|---|---|
 | F1 ☑ part 1 (9 Dec) | **One facts sheet** (`tools/v2/facts.py`): heights, distances, times, seasons, check-in time, Instagram handles, map points. Every page reads from it | Gumbok Rangan is ~4,000, ~5,000 and 5,520 m on different pages; Suraj Tal is listed higher than Baralacha La; Jispa is "140 km" from Manali in one place and 92 in another. **Part 1 done 9 Dec:** `tools/v2/facts.py` exists and gen.py reads it; Suraj Tal, Jispa distance and Keylong distance fixed. **Remaining:** make the other pages read the sheet instead of typed numbers (92 km, 3,200 m, phone, handles on posts and road page) (Deepak Tal and Suraj Tal heights settled 10 Dec) |
-| F2 ☑ (16 Dec, push pending) | **Gumbok Rangan page**: correct itinerary (via Darcha and Shinku La, real drive times), a 50-word answer at the top, author and "updated" date, links from jispa, outdoors and the homepage | Biggest search page (6,468 impressions, position 11.5) |
+| F2 ☑ (16 Dec) | **Gumbok Rangan page**: correct itinerary (via Darcha and Shinku La, real drive times), a 50-word answer at the top, author and "updated" date, links from jispa, outdoors and the homepage | Biggest search page (6,468 impressions, position 11.5) |
 | F3 | **Remove hidden FAQ data** on jispa, manali and kasol, or show those FAQs on the page | Google's rules: data must match what visitors see; some answers are wrong |
 | F4 | **Remove leftover Kasol stay data** (kasol.html lodging markup, About text, old journal "crypto accepted at Kasol" post) | Kasol Homes is off the site |
 | F5 | **Homes Manali rating 4.9 · 87**: name the source or remove it | No source; Google listings only exist for Outdoors and Social |
@@ -60,10 +60,10 @@ Then new posts in this order (target search in brackets):
 
 | Week | Posts |
 |---|---|
-| 1 | ~~Atal Tunnel guide (atal tunnel timing/permit)~~ built 14 Dec, awaiting push · ~~Manali in January (manali in january)~~ done 10 Dec |
+| 1 | ~~Atal Tunnel guide (atal tunnel timing/permit)~~ done 14 Dec · ~~Manali in January (manali in january)~~ done 10 Dec |
 
 Note (6 Dec 2026): atal-tunnel-road-status.html is live with road status, live weather and an FAQ on permit, distance and winter. The week 1 Atal Tunnel guide must link to it and cover what it does not (history, timings, what to see at each portal), not repeat it.
-| 2 | ~~Lungnak Valley (lungnak valley), moved up on GSC demand~~ built 17 Dec, awaiting push · Rohtang Pass permit 2027 · Sissu travel guide |
+| 2 | ~~Lungnak Valley (lungnak valley), moved up on GSC demand~~ done 17 Dec · Rohtang Pass permit 2027 · Sissu travel guide |
 | 3 | Glass domes and glamping near Manali · Manali–Leh road status 2027 (update monthly) |
 | 4 | Rebuild the Manali guide (now position 22, 0 clicks): retitle as a travel guide, 1,500+ words · Rebuild jispa.html as the Jispa travel guide |
 | 5–8 | Lahaul cluster: places to visit in Lahaul · Suraj Tal and Deepak Tal · Baralacha La · altitude sickness on the Leh road · Manali to Zanskar via Shinku La · Phugtal |
