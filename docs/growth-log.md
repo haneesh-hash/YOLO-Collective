@@ -174,4 +174,4 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 ### 2026-12-17 (second round): Phugtal walk corrected
 
 - Owner: a road was built almost to Phugtal last year, so only about 1.5 km is left on foot. Updated the Lungnak post, the Zanskar Expedition page (was "Trek 12 km") and the experiences data. The post was pushed live on 17 Dec before this fix.
-- Still open: the Zanskar page's "12th-century" for Phugtal; owner to send photos of the valley.
+- "12th-century" removed from the Zanskar page and experiences data (sources disagree; owner agreed). Indexing of the Lungnak post requested in Search Console on 17 Dec. Owner to send photos of the valley.
