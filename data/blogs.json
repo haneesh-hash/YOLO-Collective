@@ -493,5 +493,18 @@
       "Responsible Travel: Himachal Pradesh's ecosystems are fragile. Carry your waste out of remote areas, avoid single-use plastics, support local businesses, and stay on marked trails. The mountains will be here long after us — let's keep it that way.",
       "Himachal Pradesh is not a destination you cross off a list. It is one you return to — each time with a different question and a different part of you that needs answering. Come for the views. Stay for what they do to you."
     ]
+  },
+  {
+    "id": 24,
+    "featured": false,
+    "category": "Road Guides",
+    "tag": "Zanskar",
+    "date": "December 17, 2026",
+    "readTime": "9 min read",
+    "title": "Lungnak Valley: Gonbo Rangjon, Villages & the Walk to Phugtal",
+    "excerpt": "The first valley of Zanskar beyond Shinku La. How to reach it from Jispa, what you pass on the way down, the walk to Phugtal, when to go and where to sleep.",
+    "image": "assets/images/v2/zanskar.jpg",
+    "imageAlt": "A wide Zanskar valley with fields below bare mountains",
+    "page": "blog-lungnak-valley.html"
   }
 ]

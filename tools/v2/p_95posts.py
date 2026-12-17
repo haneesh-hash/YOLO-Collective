@@ -59,12 +59,13 @@ def post(fn,seo_title,desc,k,alt,eyebrow,h1,sub,fx,read,article,F,related,ctah,c
     if PROD and fn in EXTRA_LD and '"BlogPosting"' not in s:s=s.replace('</head>',''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in EXTRA_LD[fn])+'</head>',1)
     open(p,'w').write(s)
 
-SHK='blog-manali-to-shinku-la.html';SNOW='blog-manali-snow-guide.html';OFF='blog-offbeat-places-near-manali.html';JAN='blog-manali-in-january.html';ATAL='blog-atal-tunnel-guide.html'
+SHK='blog-manali-to-shinku-la.html';SNOW='blog-manali-snow-guide.html';OFF='blog-offbeat-places-near-manali.html';JAN='blog-manali-in-january.html';ATAL='blog-atal-tunnel-guide.html';LUNG='blog-lungnak-valley.html'
 POSTS[SHK]=('Manali to Shinku La: the road guide','blog_hero','Route, distances, permits and Gonbo Rangjon')
 POSTS[SNOW]=('Where to see snow near Manali this winter','winter','Solang, Sethan, Sissu and what is open')
 POSTS[OFF]=('Offbeat places near Manali','hampta','Quiet villages, waterfalls and the other side of the tunnel')
 POSTS[JAN]=('Manali in January: weather, snow and what is open','oldmanali','What to expect, what to pack and where to stay')
 POSTS[ATAL]=('Atal Tunnel guide: timings, rules and what to see','atal','History, rules and both portals')
+POSTS[LUNG]=('Lungnak Valley: Zanskar beyond Shinku La','zanskar','Gonbo Rangjon, the villages and Phugtal')
 WAQ=lambda t:WA+'?text='+quote(t)
 
 # ======================= 1. MANALI TO SHINKU LA =======================
@@ -113,7 +114,7 @@ A=f'''<p>Five years ago almost nobody drove to Shinku La. Today it is one of the
 {tip('Our rule for guests:','we do not send anyone to Shinku La on the same day they arrive from Manali. Arrive, rest by the river, look at the stars, and go up the next morning.')}
 {h2('gonbo','Beyond the pass: Gonbo Rangjon and Lungnak')}
 <p>Most people take their photos at the top and turn around. Keep going for about 18 km down the Zanskar side and you reach the most striking mountain on the whole route: <a href="experience-gompa.html">Gonbo Rangjon</a>, also spelt Gumbok Rangan. It is a single tower of rock rising straight out of the flat floor of the Lungnak valley, with no ridge connected to it. The base sits at about 4,500 m, and the summit rises to 5,520 m (18,110 ft).</p>
-<p>The peak is sacred to the Buddhist communities of Lungnak and Zanskar. Visitors walk the flat circuit at its base, clockwise, past mani walls and prayer flags. Nobody climbs it. Further north the road follows the Kurgiakh river through the first Zanskari villages towards Purne, the turn for the cave monastery of Phugtal, and on to Padum.</p>
+<p>The peak is sacred to the Buddhist communities of Lungnak and Zanskar. Visitors walk the flat circuit at its base, clockwise, past mani walls and prayer flags. Nobody climbs it. Further north the road follows the Kurgiakh river through the first Zanskari villages towards Purne, the turn for the cave monastery of Phugtal, and on to Padum. Our <a href="blog-lungnak-valley.html">Lungnak valley guide</a> covers the villages and the Phugtal walk.</p>
 {fig('ladakh','A wide high-altitude valley of fields below snow peaks in Ladakh','North of the pass the landscape turns fully Ladakhi: dry, wide and very high.')}
 {h2('itinerary','Three ways to plan it')}
 <h3>1. Day trip from Jispa (the easy one)</h3>
@@ -392,3 +393,83 @@ post(ATAL,'Atal Tunnel Guide: Timings, Length, Permit and What to See (2027)',
  'Stay the night beyond the tunnel','Old Manali or the orchards before you go, a glass dome in Jispa once you are through. Tell us your dates and we will tell you what the road is doing.',
  btn('Book a stay','index.html#book')+btn('Ask about the road on WhatsApp',WAQ("Hi YOLO, I'm planning to drive through the Atal Tunnel. Can you help with the road and a stay?"),True,True),
  date='2026-12-14',datestr='14 December 2026')
+
+# ======================= 6. LUNGNAK VALLEY =======================
+A=f'''<p><strong>The short answer:</strong> the Lungnak (also written Lungnag) valley is the southern side of Zanskar in Ladakh, the first country you enter after crossing <a href="{SHK}">Shinku La</a> from Lahaul. It is where you find the lone peak of Gonbo Rangjon, villages such as Kargyak, Testa and Purne, and the walk to Phugtal monastery. From Jispa you can reach Gonbo Rangjon and return in a long day. To see Phugtal properly, plan at least one night in the valley. The road is a summer road, and as of December 2026 it is closed for winter.</p>
+<p>We run <a href="outdoors.html">YOLO Outdoors in Jispa</a>, the Lahaul village where most trips into Lungnak begin, and we take guests over the pass in summer. This guide is about the valley itself: what is where, how long it takes, and how to visit without rushing or getting sick.</p>
+{toc([('glance','Lungnak at a glance'),('where','Where the Lungnak valley is'),('reach','Getting there from Jispa'),('route','Down the valley, stop by stop'),('gonbo','Gonbo Rangjon'),('phugtal','The walk to Phugtal'),('when','When to go'),('stay','Where to sleep and what to carry'),('plan','One day, two days or a week'),('faq','Questions people ask')])}
+{h2('glance','Lungnak at a glance')}
+{tbl(['',''],[['Where','South-eastern Zanskar, Ladakh, just over Shinku La from Lahaul'],['Way in from Himachal','Jispa, Darcha, Shinku La (5,091 m)'],['Main places','Gonbo Rangjon, Kargyak, Testa, Purne, Phugtal'],['Jispa to Gonbo Rangjon','About 63 km, about 3½ hours'],['Season by road','Roughly June to early October'],['Permit','No Inner Line Permit for Indian citizens (carry photo ID)'],['Fuel','Fill up at Tandi, before Keylong'],['Phone and cash','Expect no signal and no ATM after Darcha']]).replace('class="tbl"','class="tbl fit"')}
+<style>.post .tbl.fit table{{min-width:0}}</style>
+{h2('where','Where the Lungnak valley is')}
+<p>Zanskar is a high, dry region of Ladakh, shaped roughly around three river valleys that meet near Padum, its main town. Lungnak is the south-eastern one. Two streams feed it. The Kargyak river (you will also see Kargiakh or Kurgiakh) comes down from near Shinku La. The Tsarap comes from the direction of Baralacha La, further east. They join below Purne village, and from there the river runs north-west through a narrow gorge towards Padum.</p>
+<p>For a traveller coming from Himachal the important point is simple. You do not have to reach Padum, or even spend a night, to be in Zanskar. Ten minutes past the top of Shinku La you are already heading down into Lungnak.</p>
+<p>A note on names, because maps disagree. Lungnak and Lungnag are the same valley. Gonbo Rangjon, Gombo Rangjon and Gumbok Rangan are the same mountain. Purne is often written Purney, and Phugtal as Phuktal. Zanskar itself was part of Kargil district until 2026, when it became a district of its own with its headquarters at Padum, so older pages still say Kargil.</p>
+{fig('zanskar','A wide Zanskar valley with a patchwork of fields below bare brown mountains','Zanskar from above: green fields wherever water reaches, bare mountain everywhere else.')}
+{h2('reach','Getting there from Jispa')}
+<p>From the Manali side you drive through the <a href="{ATAL}">Atal Tunnel</a>, past Sissu, Tandi and Keylong, to <a href="jispa.html">Jispa</a>. That is about 92 km and three to four hours. Seven kilometres beyond Jispa, at Darcha, the Zanskar road leaves the Manali to Leh highway and starts climbing.</p>
+{tbl(['Stretch','Distance','Driving time'],[['Manali to Jispa','about 92 km','3 to 4 hr'],['Jispa to Darcha','7 km','15 min'],['Darcha to Shinku La','about 38 km','1½ to 2 hr'],['Shinku La to Gonbo Rangjon','about 18 km','about 1 hr'],['Jispa to Gonbo Rangjon','about 63 km','about 3½ hr'],['Shinku La to Padum','about 102 km','5 to 6 hr']]).replace('class="tbl"','class="tbl fit"')}
+<p>Treat the times as dry-weather times. The road is largely built but still rough in places, snow-melt streams run across it, and they rise through the afternoon. A vehicle with good ground clearance, a driver who knows the road, or both, make a real difference. The full details of the climb, the checkpost and the pass are in our <a href="{SHK}">Manali to Shinku La guide</a>.</p>
+{tip('Do not try this from Manali in one day.','It is about 155 km to Gonbo Rangjon and a jump of more than 3,000 m to the pass. Sleep in Lahaul first.')}
+{h2('route','Down the valley, stop by stop')}
+<p>This is the order you meet things in as you come down from the pass towards Padum.</p>
+<h3>The descent from Shinku La</h3>
+<p>North of the pass the colours change quickly. Lahaul's dark rock and grass give way to pale, wide, open country. There are few buildings for a long stretch, and the river grows beside you as side streams come in.</p>
+<h3>Gonbo Rangjon</h3>
+<p>About 18 km below the pass, a single tower of rock stands up from the flat valley floor. It is the sight most people come for, and it has its own section below.</p>
+<h3>Kargyak</h3>
+<p>Kargyak, at about 4,120 m, is usually described as the first village in Zanskar after Shinku La. It is a small farming village of whitewashed houses, on the old walking route between Darcha and Padum that trekkers used long before there was a road. Treat it as someone's home rather than a viewpoint: ask before photographing people, and do not walk across fields.</p>
+<h3>Testa</h3>
+<p>Further down, at about 3,980 m, Testa sits on a level shelf above the Kargyak river. It is another small village, and a good example of how life here is arranged around the short growing season.</p>
+<h3>Purne</h3>
+<p>Purne is where the Kargyak and Tsarap rivers meet, and it is the practical base of the lower valley. Trekkers and pilgrims stop here because it is the usual starting point for Phugtal, and it has homestays and simple places to stay. It is lower than the upper villages, which helps with sleep.</p>
+<h3>On to Padum</h3>
+<p>Beyond Purne the road follows the Lungnak river through its gorge, past villages in the Ichar and Raru area, and opens into the broad central valley around Padum. From there you can visit the monasteries of Karsha, Stongdey and Sani.</p>
+{fig('blog_hero','A jeep on a gravel stretch below bare mountains on a high Himalayan road','Long empty stretches are normal on this side. Carry what you need, including water and warm layers.')}
+{h2('gonbo','Gonbo Rangjon')}
+<p>Gonbo Rangjon rises to <strong>5,520 m (18,110 ft)</strong> from a base of about 4,500 m, with no ridge joining it to the mountains around it. The communities of Lungnak and Zanskar hold it sacred. Nobody visiting with us climbs it, and you should not either.</p>
+<p>What you can do is walk. A flat path leads towards the base, past mani walls and prayer flags, and a 3 to 4 km round trip is enough to see how the peak changes as you move. Walk the sacred circuit clockwise and keep mani walls on your right. At this height, walk slowly even though the ground is level.</p>
+<p>If you only have one day in Zanskar, make it this one. Our <a href="experience-gompa.html">Gonbo Rangjon day trip</a> leaves Jispa at 6 am and is back by about 5 pm. It costs ₹3,999 per person with four guests, with the 4x4, driver-guide, fuel, breakfast and lunch; your night at Outdoors is separate.</p>
+{h2('phugtal','The walk to Phugtal')}
+<p>Phugtal monastery is built into the mouth of a huge cave in a cliff above the Tsarap, with rooms stacked down the rock beneath it. The cave was a place of retreat long before the present buildings; today it is a working monastery of the Gelug school, with monks and a school to support.</p>
+<p>It sits in a side valley, so you cannot drive to the door. The usual way is on foot from Purne, about two to three hours each way along the river gorge, crossing a footbridge. The path is narrow in places with steep drops, and there is very little shade. It is a moderate walk that feels harder than it sounds because you are close to 4,000 m.</p>
+<ul><li>Start early, carry at least two litres of water and wear shoes with grip.</li>
+<li>Dress modestly, take your shoes off where asked and ask before photographing monks or prayer rooms.</li>
+<li>There is a basic guest house by the monastery, but beds are limited. Do not count on one without arranging it.</li>
+<li>Allow a full day, not a dash between two long drives, if you are not used to the altitude.</li></ul>
+<p>Coming from Jispa, this is why Phugtal is not a day trip. Our <a href="experience-zanskar.html">seven-day Zanskar Expedition</a> drives to Purne one day and walks to Phugtal the next before carrying on to Padum.</p>
+{h2('when','When to go')}
+<p>The valley's visiting season is set by the pass.</p>
+{tbl(['Months','What it is like'],[['November to April','Shinku La is closed by snow. Do not plan a road trip into Lungnak.'],['May','The pass may open with limits, such as 4x4 only and fixed hours. Very cold, deep snow at the top.'],['June','The road usually opens properly. Streams run high in the afternoon.'],['July and August','The most reliable road. Fields are green and villages are busy.'],['September','Our favourite: clear air, harvest colours and fewer vehicles.'],['October','Beautiful and cold. An early snowfall can close the pass with little warning.']]).replace('class="tbl"','class="tbl fit"')}
+<p>Even in July, mornings are cold and the sun is fierce by noon. Bring a warm layer, a windproof jacket, a hat, sunglasses and sunscreen.</p>
+{h2('stay','Where to sleep and what to carry')}
+<p>Accommodation in Lungnak is simple: village homestays, a few camps, and basic rooms around Purne. Expect shared meals, early nights, limited power and toilets that may not be what you are used to. That is part of the reason to stay. In summer, ask ahead if you can, because a small village has only a few beds.</p>
+<p>Altitude matters more here than comfort. Jispa is at 3,200 m, Kargyak at about 4,120 m. Going straight from Manali to a night in the upper valley is how people end up with a bad headache far from a hospital. Spend at least one night in Jispa or Keylong first, and two if you are going on for several days. If someone has a severe headache, vomits or gets confused, go down.</p>
+<ul><li><strong>Documents:</strong> original photo ID and vehicle papers for the Darcha checkpost. Foreign nationals should check the current rules before travelling.</li>
+<li><strong>Money and fuel:</strong> enough cash for the whole trip and a full tank from Tandi.</li>
+<li><strong>Power and maps:</strong> a charged power bank and offline maps. Tell someone at home you will be out of reach.</li>
+<li><strong>Health:</strong> your own medicines, water and some food in case a stream holds you up.</li>
+<li><strong>Rubbish:</strong> bring it back with you. These villages have no way to deal with it.</li></ul>
+{h2('plan','One day, two days or a week')}
+<h3>One day from Jispa</h3>
+<p>Cross Shinku La early, see Gonbo Rangjon, eat by the river and be back over the pass before the streams rise. You will have seen the upper valley, not all of it.</p>
+<h3>Two or three days</h3>
+<p>Drive to Purne with a stop at Gonbo Rangjon, sleep there, walk to Phugtal the next morning, then either stay a second night or head back towards Jispa if the road and your legs allow. This suits people who have their own vehicle and have already acclimatised.</p>
+<h3>A week</h3>
+<p>Add Padum and the monasteries, and keep one spare day for weather. Our expedition runs from mid-June to September, with three nights in Jispa and three in Zanskar homestays and camps, from ₹35,999 per person plus taxes, for four to eight guests.</p>
+{fig('j_autumn','Glass domes beside the Bhaga river at Jispa in autumn','YOLO Outdoors in Jispa: the night before Lungnak, and the hot meal after it.')}'''
+F=[('Where is the Lungnak valley?',['In south-eastern Zanskar, Ladakh, on the north side of Shinku La. From Himachal you reach it through Jispa and Darcha. Its river flows north-west to Padum.']),
+ ('How far is the Lungnak valley from Jispa?',['Shinku La, the way in, is about 45 km from Jispa. Gonbo Rangjon, inside the valley, is about 63 km, or about three and a half hours.']),
+ ('Can I visit the Lungnak valley in a day?',['You can reach Gonbo Rangjon from Jispa and return in one long day in summer. You cannot fit in the walk to Phugtal as well; plan at least one night in the valley for that.']),
+ ('How do I get to Phugtal monastery?',['Drive to Purne in the Lungnak valley, then walk about two to three hours each way along the Tsarap gorge. There is a basic guest house by the monastery with limited beds.']),
+ ('When is the Lungnak valley open?',['By road from Himachal, roughly June to early October, when Shinku La is open. As of December 2026 the pass is closed for winter.']),
+ ('Do I need a permit for the Lungnak valley?',['Indian citizens need no Inner Line Permit on the Darcha to Shinku La route. Carry original photo ID for the checkpost. Foreign nationals should check the current rules.'])]
+post(LUNG,'Lungnak Valley, Zanskar: Gonbo Rangjon, Villages & Phugtal (2027)',
+ 'A guide to the Lungnak (Lungnag) valley in Zanskar: how to reach it from Jispa over Shinku La, Gonbo Rangjon, Kargyak, Purne, Phugtal and when to go.',
+ 'zanskar','A wide Zanskar valley with fields below bare mountains','Journal · Valley guide','Lungnak Valley',
+ 'The first valley of Zanskar beyond Shinku La: a sacred rock tower, small villages and the walk to a monastery in a cliff.',
+ [('From Jispa','63 km'),('Way in','Shinku La'),('Season','Jun – Oct'),('Peak','5,520 m')],'9 min read',A,F,
+ [SHK,('experience-gompa.html','j_snowriver','Gonbo Rangjon day trip','The lone sacred peak beyond the pass'),('experience-zanskar.html','zanskar','The Zanskar Expedition','Seven days to Phugtal and Padum')],
+ 'See Lungnak from Jispa','Acclimatise by the river at YOLO Outdoors, then cross Shinku La with a driver who knows the road. Trips run in summer; tell us your dates.',
+ btn('See the Zanskar Expedition','experience-zanskar.html')+btn('Ask about Lungnak on WhatsApp',WAQ("Hi YOLO, I'm planning a trip to the Lungnak valley. Can you help with the road and a stay?"),True,True),
+ date='2026-12-17',datestr='17 December 2026')

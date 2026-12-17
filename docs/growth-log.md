@@ -161,3 +161,12 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - Checked: build, JSON-LD parses, local links exist, booking and WhatsApp links present. Browser preview done the same day at 375 px and desktop: no console errors, no horizontal scroll, JSON-LD parses, links present.
 - Still wanted from the owner: 3 to 5 own photos of the peak with dates.
 - Measure: GSC clicks and position for "gumbok rangan" / "gonbo rangjon" (baseline 6,468 impressions, position 11.5); first look 1 Jan.
+
+### 2026-12-17: journal post "Lungnak Valley"
+
+- New **blog-lungnak-valley.html** (about 2,100 words, FAQ of 6, BlogPosting + FAQPage + Breadcrumb schema, in sitemap, llms.txt and blog.html). Target search: "lungnak valley" (101 impressions, position 9.8, no page of its own; 13 Dec snapshot). It jumped ahead of Rohtang permit and Sissu for that reason.
+- Links in: Gumbok Rangan page (replaces its Shinku La guide card), Zanskar Expedition page, Shinku La post.
+- Distances and prices are the site's own figures. Village altitudes, rivers, Phugtal walk time and the 2026 Zanskar district come from Wikipedia (Kargyak, Testa, Purne, Phugtal Monastery, Zanskar).
+- Checked at 375 and 1280 px in headless Chrome (preview server declined): no sideways scroll, no broken images, no console errors, JSON-LD parses, local links exist.
+- Open for the owner: Phugtal walk (Zanskar page says "Trek 12 km"; the post says 2 to 3 hours each way from Purne) and the Zanskar page calling Phugtal "12th-century" (sources disagree; the post gives no date); own photos of Lungnak (the cover is the existing Zanskar valley photo).
+- Measure (from 1 Jan): GSC impressions, clicks and position for "lungnak valley", "lungnak", "phugtal"; clicks from this page to experience-gompa and experience-zanskar.
