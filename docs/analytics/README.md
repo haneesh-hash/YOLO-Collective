@@ -16,5 +16,8 @@ Sources (yolobackpackers Google account, authuser=1):
 | 2026-12-03 (baseline) | 260 | 283 | 288 | | | | 311 | |
 | 2026-12-06 | 296 | 286 | 357 | 161 | 50 | 3,260 | 305 | 27 |
 | 2026-12-13 | 365 | 324 | 401 | 152 | 71 | 3,620 | 311 | 30 |
+| 2026-12-18 | 368 | 313 | 425 | 151 | 65 | 3,520 | 288* | 32 |
+
+*The 3-month window moved on (from 17 Sep), so it is not comparable with the baseline window.
 
 Targets (2× baseline): engaged sessions 520, India users 566, key events 576, GSC clicks (3 months) 620.
