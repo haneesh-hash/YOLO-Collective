@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-18T14:05:00+05:30",
+  "updated": "2026-12-21T00:00:54+05:30",
   "source": "YOLO team in Manali and Jispa",
-  "fresh_hours": 82,
-  "note": "Regular cars can go up to Solang. After Solang the road is open for 4x4 vehicles only. Sunny weather is expected until 21 Dec, so this stays the same.",
+  "fresh_hours": 12,
+  "note": "Regular cars can go up to Solang. After Solang the road is open for 4x4 vehicles only.",
   "segments": {
     "manali-solang": {
       "status": "open",
