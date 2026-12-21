@@ -489,6 +489,7 @@ A=f'''<p><strong>The short answer:</strong> to drive a vehicle up to Rohtang Pas
 <ul><li><strong>Rohtang Pass Permit</strong>, the normal one for a day visit. This is the one almost everyone needs. Each vehicle can get at most three of these in a week (counted Tuesday to Monday).</li>
 <li><strong>Special Rohtang Pass Permit</strong>, listed for private vehicles only. It has its own small quota of 60 petrol and 40 diesel vehicles a day, it can be issued only once to a vehicle in the whole season, and it asks for your address details as well. Read the conditions on the portal before you choose it.</li></ul>
 <p>Taxi drivers in Manali do this every day in season. If you are hiring a car with a driver, ask whether the permit is already in the fare and who is booking it, so that nobody books twice and nobody forgets.</p>
+<p>Driving <strong>over the pass</strong> and down the far side into Lahaul also needs a permit. Its conditions are not the same as the day-visit permit, so check the portal or ask us before you plan that route.</p>
 <p>You do <strong>not</strong> need a Rohtang permit for the Atal Tunnel, for Solang Valley, or for the road through the tunnel to Sissu, Keylong and Jispa. The same portal also issues permits for Hamta Pass, which is a separate trip; see our <a href="experience-hampta.html">Hampta Pass trek</a>.</p>
 {h2('apply','How to apply, step by step')}
 <ol><li><strong>Open the official site</strong>, rohtangpermits.hp.gov.in. Older guides and some booking apps still give an address ending in nic.in. Type the address yourself rather than following an ad, because several look-alike sites take a booking fee on top.</li>
@@ -524,7 +525,7 @@ A=f'''<p><strong>The short answer:</strong> to drive a vehicle up to Rohtang Pas
 <h3>Marhi</h3>
 <p>Roughly halfway between Manali and the pass, at about 3,360 m, Marhi is a row of seasonal dhabas where buses and taxis stop. It is the last place for hot food and a toilet before the top, and the first on the way down. Most of it closes for the winter.</p>
 <h3>The top</h3>
-<p>At 3,978 m Rohtang is the watershed between the Beas, which rises on the Kullu side, and the Chandra on the Lahaul side, which flows on to become the Chenab. Look south and you see the green Kullu valley; look north and the bare, brown mountains of Lahaul. That contrast is the real reason to come. What is on offer at the top changes from season to season, so ask your driver what is running that year before you pay anyone for rides or gear.</p>
+<p>At 3,978 m Rohtang is the watershed between the Beas, which rises on the Kullu side, and the Chandra on the Lahaul side, which flows on to become the Chenab. Look south and you see the green Kullu valley; look north and the bare, brown mountains of Lahaul. That contrast is the real reason to come. In season there are snow activities and adventure rides at the top, such as sledging, snow scooters and ski hire. Agree the price before you start.</p>
 <p>The air is thin. Most people are fine for a couple of hours, but do not run about, keep drinking water and come down if anyone gets a bad headache or feels sick. Children and older travellers feel it more.</p>
 {h2('tunnel','Rohtang or the Atal Tunnel?')}
 <p>People often mix these up, so here they are side by side.</p>
@@ -542,21 +543,22 @@ A=f'''<p><strong>The short answer:</strong> to drive a vehicle up to Rohtang Pas
 <p>For a Rohtang day out, sleep in Manali. <a href="social.html">YOLO Social</a> is two minutes from the Old Manali market, and <a href="homes-manali.html">YOLO Homes Manali</a> has quiet rooms in the orchards above it. If you want to see the other side properly, go through the tunnel and spend a night or two in a glass dome at <a href="outdoors.html">YOLO Outdoors in Jispa</a>, 3,200 m up beside the Bhaga river. Our <a href="experience-rohtang.html">Rohtang day trip</a> runs in season from about ₹1,200 per person in a shared car from Manali, on days the road and permits allow.</p>
 <p>The Jispa domes close from mid-January to the end of February; Social and Homes are open all year.</p>
 {fig('j_autumn','Glass domes beside the Bhaga river at Jispa in autumn','YOLO Outdoors in Jispa: the Lahaul side of the mountain, through the tunnel.')}
-<p class="by">Sources: the official permit portal rohtangpermits.hp.gov.in (permit information and refund pages, read on 21 December 2026); Wikipedia, "Rohtang Pass" and "Marhi". Figures can change; the portal has the final word.</p>'''
+<p class="by">Sources: the official permit portal rohtangpermits.hp.gov.in (permit information and refund pages, read on 21 December 2026); Wikipedia, "Rohtang Pass" and "Marhi". Figures can change; the portal has the final word.</p>
+<p class="by">Cover photo: snow at the top of Rohtang Pass by Anshul24Sharma, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons.</p>'''
 F=[('How do I get a Rohtang Pass permit?',['Apply online at rohtangpermits.hp.gov.in, the official Himachal portal. Choose the date (only the next two days can be booked), enter the vehicle and ID details, pay and print the permit. Permits are released at 10:00 and 16:00.']),
  ('What is the Rohtang permit fee?',['For a car, jeep or MUV it is ₹500 permit fee plus a ₹50 congestion charge. Buses and heavy vehicles pay ₹500 plus ₹100. The fee is not refunded once paid.']),
  ('Is Rohtang Pass closed on Tuesday?',['It used to be, for road maintenance. In December 2026 the official portal listed no weekly closure day. If the portal lets you book a Tuesday, you can go that day.']),
  ('Is Rohtang Pass open now?',['As of December 2026 it is closed for the winter. It usually opens to tourist vehicles some time in May and closes with the first heavy snow, often in November. Check our <a href="atal-tunnel-road-status.html">road status page</a>.']),
- ('Do I need a Rohtang permit for the Atal Tunnel or Lahaul?',['No. The Atal Tunnel needs no permit, and through it you can reach Sissu, Keylong and Jispa without going over the pass.']),
+ ('Do I need a Rohtang permit for the Atal Tunnel or Lahaul?',['Not for the tunnel. The Atal Tunnel needs no permit, and through it you can reach Sissu, Keylong and Jispa. Driving over Rohtang Pass into Lahaul does need a permit.']),
  ('How many vehicles are allowed to Rohtang each day?',['800 petrol and 400 diesel vehicles a day on the normal permit, with a small separate quota for the special permit. Each vehicle can get at most three normal permits a week.'])]
 ROH='blog-rohtang-pass-permit.html'
-POSTS[ROH]=('Rohtang Pass permit: how to apply, fees and rules','winter','Booking, the daily quota, Tuesdays and when it opens')
+POSTS[ROH]=('Rohtang Pass permit: how to apply, fees and rules','rohtang_top','Booking, the daily quota, Tuesdays and when it opens')
 post(ROH,'Rohtang Pass Permit 2027: How to Apply Online, Fees, Tuesday Rule',
  'How to get a Rohtang Pass permit online: the official site, ₹500 + ₹50 fee, daily quota and release times, the Tuesday rule, when Rohtang opens and Rohtang vs Atal Tunnel.',
- 'winter','Snow-covered mountains above a river valley in Lahaul at dusk','Journal · Permit guide','Rohtang Pass permit',
+ 'rohtang_top','Visitors on the snowfield at the top of Rohtang Pass, with snow peaks behind','Journal · Permit guide','Rohtang Pass permit',
  'What the official portal says, how to book it without a middleman, and when you do not need it at all.',
  [('Fee','₹500 + ₹50'),('Quota','1,200 a day'),('From Manali','51 km'),('Height','3,978 m')],'9 min read',A,F,
- [ATAL,SNOW,('experience-rohtang.html','winter','Rohtang day trip','Shared car from Manali, in season')],
+ [ATAL,SNOW,('experience-rohtang.html','rohtang_top','Rohtang day trip','Shared car from Manali, in season')],
  'Base yourself in Manali, or beyond the pass','Old Manali for an early start up the mountain, a glass dome in Jispa for the other side. Tell us your dates and we will tell you what the road is doing.',
  btn('Book a stay','index.html#book')+btn('Ask about Rohtang on WhatsApp',WAQ("Hi YOLO, I'm planning a trip to Rohtang Pass. Can you help with the permit, the road and a stay?"),True,True),
  date='2026-12-21',datestr='21 December 2026')

@@ -185,3 +185,10 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - Phase 1 conflict found, not fixed: experience-rohtang.html still says "closed every Tuesday" (twice) and "Snowfields year-round at summit"; the portal now lists no closure day, and the post says so. Fix in the next improvement run (F10 style), after the owner confirms.
 - Checked at 375 and 1280 px in headless Chrome (preview server needed an approval nobody could give in this unattended run): no sideways scroll, no broken images, no console errors except the local-only favicon 404, JSON-LD parses, local links exist. Also checked blog.html, experience-rohtang.html and the Atal Tunnel guide at 375 px.
 - Measure (from 1 Jan, mostly from May when the pass opens): GSC impressions and clicks for queries containing "rohtang"; clicks from this page to social.html, homes-manali.html and experience-rohtang.html.
+
+### 2026-12-21 (second round): Rohtang post, owner answers
+
+- Pushed live on 21 Dec (f06b36a); live files matched the commit.
+- Owner confirmed: ₹1,200 per person stays; driving over the pass into Lahaul needs a permit (added to the post and FAQ, no fee given as the portal does not list it); snow activities and adventure rides are on offer at the top (added: sledging, snow scooters, ski hire).
+- New cover photo: "Rohtand So Much Snow" by Anshul24Sharma, CC BY-SA 4.0, Wikimedia Commons (credited at the foot of the post), as tools/v2/src/pv/rohtang_top.jpg. Also used on the journal card.
+- Rechecked at 375 and 1280 px in headless Chrome: no sideways scroll, no broken images, JSON-LD parses.
