@@ -175,3 +175,13 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 
 - Owner: a road was built almost to Phugtal last year, so only about 1.5 km is left on foot. Updated the Lungnak post, the Zanskar Expedition page (was "Trek 12 km") and the experiences data. The post was pushed live on 17 Dec before this fix.
 - "12th-century" removed from the Zanskar page and experiences data (sources disagree; owner agreed). Indexing of the Lungnak post requested in Search Console on 17 Dec. Owner to send photos of the valley.
+
+### 2026-12-21: journal post "Rohtang Pass permit"
+
+- New **blog-rohtang-pass-permit.html** (about 2,400 words with FAQ, FAQ of 6, BlogPosting + FAQPage + Breadcrumb schema, in sitemap, llms.txt and blog.html). Target search: "rohtang pass permit", "rohtang permit online", "rohtang pass open", "rohtang pass closed on tuesday" (audit item #10, week 2).
+- Links in: guide card on experience-rohtang.html, a line in the Atal Tunnel guide (permit paragraph) and in the snow guide ("What is closed in winter"). Links out to experience-rohtang, the Atal Tunnel guide, the snow guide, road status, experience-hampta, social, homes-manali, outdoors.
+- Sources: the official portal rohtangpermits.hp.gov.in, read 21 Dec 2026 (fees ₹500 + ₹50 congestion, ₹100 for buses/HMV; 800 petrol + 400 diesel a day, released at 10:00 and 16:00; next 2 days only; 3 permits a week per vehicle; vehicle max 10 years; PUC and ID; printout compulsory; no refunds; special permit 60 petrol + 40 diesel, once a season; weekly closure day "NONE"); Wikipedia "Rohtang Pass" (51 km, 3,978 m, open May to November) and "Marhi" (3,360 m). Gulaba 20 km and the ₹1,200 shared-car price are the site's own figures.
+- Cover photo is the existing Lahaul winter photo (winter.jpg), captioned as Lahaul; there is no real photo of Rohtang on the site (rohtang.jpg is a dome interior).
+- Phase 1 conflict found, not fixed: experience-rohtang.html still says "closed every Tuesday" (twice) and "Snowfields year-round at summit"; the portal now lists no closure day, and the post says so. Fix in the next improvement run (F10 style), after the owner confirms.
+- Checked at 375 and 1280 px in headless Chrome (preview server needed an approval nobody could give in this unattended run): no sideways scroll, no broken images, no console errors except the local-only favicon 404, JSON-LD parses, local links exist. Also checked blog.html, experience-rohtang.html and the Atal Tunnel guide at 375 px.
+- Measure (from 1 Jan, mostly from May when the pass opens): GSC impressions and clicks for queries containing "rohtang"; clicks from this page to social.html, homes-manali.html and experience-rohtang.html.

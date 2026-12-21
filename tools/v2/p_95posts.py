@@ -171,7 +171,7 @@ A=f'''<p>Every December the same question floods our WhatsApp: <em>“Will there
 <li><strong>Sissu tourism closure:</strong> the Sissu panchayat has in recent winters closed the village to tourists for part of the coldest season. For this winter, a closure from <strong>20 January to 28 February 2027</strong> has been reported. Confirm locally before you plan around it.</li></ul>
 {tip('Staying in Lahaul this winter:','YOLO Outdoors in Jispa is open until mid-January, then closed until the end of February. Before mid-January you can sleep in a heated glass dome in the snow, beside a half-frozen river. Message us before booking so we can tell you what the tunnel road is doing.')}
 {h2('open','What is closed in winter')}
-<ul><li><strong>Rohtang Pass</strong> is closed from around November to May. You do not need it: the Atal Tunnel goes under it.</li>
+<ul><li><strong>Rohtang Pass</strong> is closed from around November to May. You do not need it: the Atal Tunnel goes under it. For summer, see our <a href="blog-rohtang-pass-permit.html">Rohtang permit guide</a>.</li>
 <li><strong>High passes</strong> (Shinku La, Baralacha La, Kunzum La) are all shut. Manali to Leh and Manali to Spiti via Kunzum are summer-only routes.</li>
 <li><strong>Paragliding</strong> at Solang usually pauses in heavy snow and resumes on clear days.</li>
 <li><strong>Treks</strong> like Hampta Pass and Bhrigu Lake are summer treks. In winter, stick to short snow walks with a local guide.</li></ul>
@@ -330,7 +330,7 @@ A=f'''<p><strong>The short answer:</strong> the Atal Tunnel is a 9.02 km road tu
 {tbl(['',''],[['Length','9.02 km'],['Where','Under Rohtang Pass, on the Manali to Leh highway (NH 3)'],['Height above sea level','About 3,000 to 3,100 m'],['From Manali','About 25 km to the south portal, past Palchan and Solang'],['Drive through','About 10 minutes'],['Speed','Roughly 40 to 60 km/h; follow the signs inside'],['Lanes','Two, one each way, in a single tube'],['Permit','None'],['Opened','3 October 2020'],['Built and run by','Border Roads Organisation (BRO)']]).replace('class="tbl"','class="tbl fit"')}
 {h2('timings','Timings, permit and rules')}
 <p>For regular traffic in good weather the tunnel works like any other stretch of highway: you drive up and go through, with no booking and no pass. That changes after snow, during an accident or when police are controlling a jam. Then they may stop traffic, let it through one way at a time, set a cut-off time, or allow only some kinds of vehicle. Those orders change by the day, which is why we do not print a fixed timetable here.</p>
-<p>You do <strong>not</strong> need the Rohtang permit to use the tunnel. That permit is only for driving over the old pass itself.</p>
+<p>You do <strong>not</strong> need the Rohtang permit to use the tunnel. That permit is only for driving over the old pass itself; how to get it is in our <a href="blog-rohtang-pass-permit.html">Rohtang permit guide</a>.</p>
 <p>Inside and around the tunnel, keep to these:</p>
 <ul><li><strong>Do not stop</strong> inside unless there is a real emergency. No photo stops, no parking, no U-turns.</li>
 <li><strong>Watch your speed.</strong> There are cameras inside. Signs show the limit, which is lower near the two ends.</li>
@@ -473,3 +473,90 @@ post(LUNG,'Lungnak Valley, Zanskar: Gonbo Rangjon, Villages & Phugtal (2027)',
  'See Lungnak from Jispa','Acclimatise by the river at YOLO Outdoors, then cross Shinku La with a driver who knows the road. Trips run in summer; tell us your dates.',
  btn('See the Zanskar Expedition','experience-zanskar.html')+btn('Ask about Lungnak on WhatsApp',WAQ("Hi YOLO, I'm planning a trip to the Lungnak valley. Can you help with the road and a stay?"),True,True),
  date='2026-12-17',datestr='17 December 2026')
+
+# ======================= 7. ROHTANG PASS PERMIT =======================
+# Sources (21 Dec 2026): rohtangpermits.hp.gov.in (Informatory screens, Refund policy), Wikipedia "Rohtang Pass" and "Marhi",
+# The Tribune on Tuesdays opening. Rohtang status from data/road-status.json. Prices and Gulaba distance from the site's own pages.
+A=f'''<p><strong>The short answer:</strong> to drive a vehicle up to Rohtang Pass (3,978 m, about 51 km from Manali) you need an online permit from the Himachal government portal, <strong>rohtangpermits.hp.gov.in</strong>. For a car, jeep or MUV it costs ₹500 plus a ₹50 congestion charge, it is good for one day there and back, and you can only book it for the next two days. About 1,200 permits are issued a day, in two batches at 10 am and 4 pm. The pass is a summer road, roughly May to November, and as of December 2026 it is <a href="atal-tunnel-road-status.html">closed for the season</a>. If you only want to get to Lahaul, you do not need it at all: the <a href="{ATAL}">Atal Tunnel</a> goes under the pass and needs no permit.</p>
+<p>We run <a href="social.html">YOLO Social</a> in Old Manali and <a href="outdoors.html">YOLO Outdoors</a> on the far side of the mountain in Jispa, so Rohtang is the pass we look up at every summer. The permit causes more confusion than the road. This guide sets out what the official portal actually says, and what we tell guests who ask.</p>
+{toc([('glance','The Rohtang permit at a glance'),('who','Who needs a permit'),('apply','How to apply, step by step'),('rules','Fees, quota and rules'),('tuesday','Is Rohtang closed on Tuesdays?'),('when','When Rohtang is open'),('drive','The drive up from Manali'),('tunnel','Rohtang or the Atal Tunnel?'),('tips','Tips from our team'),('faq','Questions people ask')])}
+{h2('glance','The Rohtang permit at a glance')}
+<style>.post .tbl.fit table{{min-width:0}}</style>
+{tbl(['',''],[['Official website','rohtangpermits.hp.gov.in (District Administration Kullu)'],['Cost for a car, jeep or MUV','₹500 permit fee + ₹50 congestion charge'],['Buses and heavy vehicles','₹500 permit fee + ₹100 congestion charge'],['Valid for','One day, there and back'],['Book how far ahead','Only the next two days'],['Daily quota','800 petrol and 400 diesel vehicles'],['When permits are released','10:00 and 16:00 (half the quota each time)'],['Vehicle age','Not more than 10 years from registration'],['Refunds','None once paid'],['Pass height','3,978 m (13,051 ft)'],['From Manali','About 51 km'],['Season','Roughly May to November; closed in winter']]).replace('class="tbl"','class="tbl fit"')}
+{h2('who','Who needs a permit')}
+<p>The permit is for the <strong>vehicle</strong>, not for each person. If you are driving your own car, or hiring a taxi, the car going up to the pass needs one. Passengers do not need separate passes, but each person should carry a valid photo ID, because the details on the permit are checked against real documents at the barrier.</p>
+<p>The portal offers two kinds of Rohtang permit:</p>
+<ul><li><strong>Rohtang Pass Permit</strong>, the normal one for a day visit. This is the one almost everyone needs. Each vehicle can get at most three of these in a week (counted Tuesday to Monday).</li>
+<li><strong>Special Rohtang Pass Permit</strong>, listed for private vehicles only. It has its own small quota of 60 petrol and 40 diesel vehicles a day, it can be issued only once to a vehicle in the whole season, and it asks for your address details as well. Read the conditions on the portal before you choose it.</li></ul>
+<p>Taxi drivers in Manali do this every day in season. If you are hiring a car with a driver, ask whether the permit is already in the fare and who is booking it, so that nobody books twice and nobody forgets.</p>
+<p>You do <strong>not</strong> need a Rohtang permit for the Atal Tunnel, for Solang Valley, or for the road through the tunnel to Sissu, Keylong and Jispa. The same portal also issues permits for Hamta Pass, which is a separate trip; see our <a href="experience-hampta.html">Hampta Pass trek</a>.</p>
+{h2('apply','How to apply, step by step')}
+<ol><li><strong>Open the official site</strong>, rohtangpermits.hp.gov.in. Older guides and some booking apps still give an address ending in nic.in. Type the address yourself rather than following an ad, because several look-alike sites take a booking fee on top.</li>
+<li><strong>Pick the permit type</strong>: the normal Rohtang Pass Permit unless you have a reason to use the special one.</li>
+<li><strong>Choose the date.</strong> Only the next two days can be booked. You cannot book a week ahead, so plan the day you go up once you are in or near Manali.</li>
+<li><strong>Be ready at release time.</strong> Half the day's permits open at 10:00 and the other half at 16:00. In June and over long weekends they go quickly.</li>
+<li><strong>Enter the vehicle and driver details</strong> exactly as on the documents: registration number, registration date, fuel type, the pollution (PUC) certificate and a photo ID. A mismatch means you are turned back at the barrier.</li>
+<li><strong>Pay online.</strong> The permit is issued only after the payment gateway confirms the payment.</li>
+<li><strong>Print it.</strong> The portal says a printout is compulsory. Do not rely on a screenshot on your phone; there is no network for long stretches of this road anyway.</li></ol>
+{tip('If the payment fails:','the portal says to wait 72 hours for an automatic refund, then email the refund address given on its Refund Policy page with your bank transaction ID, the transaction date, the permit date, the vehicle number and your mobile number. Successful bookings are not refunded, even if the road closes, so check the weather before you pay.')}
+{h2('rules','Fees, quota and rules')}
+<p>These are the figures on the official portal as of December 2026. They are set by the administration and can change, so check them again before you book.</p>
+{tbl(['Vehicle','Permit fee','Congestion charge'],[['Car or jeep','₹500','₹50'],['MUV','₹500','₹50'],['Bus or heavy vehicle','₹500','₹100']]).replace('class="tbl"','class="tbl fit"')}
+<ul><li><strong>The congestion charge</strong> is paid by every vehicle that crosses the Gulaba bridge, and it is valid for one day there and back.</li>
+<li><strong>Daily limit:</strong> 800 petrol and 400 diesel vehicles, released 400 petrol and 200 diesel at 10:00 and the same again at 16:00. The cap comes from National Green Tribunal orders aimed at cutting traffic and pollution on the pass.</li>
+<li><strong>Vehicle age:</strong> no more than 10 years from the registration date.</li>
+<li><strong>Documents to carry:</strong> the printed permit, a valid photo ID, a valid PUC certificate and the vehicle's registration papers.</li>
+<li><strong>Three a week:</strong> one vehicle can get at most three normal permits between a Tuesday and the following Monday.</li></ul>
+{h2('tuesday','Is Rohtang closed on Tuesdays?')}
+<p>For years the answer was yes. Tuesday was kept for road maintenance, and many guides, including some older pages of our own, still say so. That rule has since been relaxed, and when we checked in December 2026 the official portal listed <strong>no</strong> weekly closure day.</p>
+<p>The simple test is the date picker on the portal. If it lets you book the Tuesday, you can go that Tuesday. If you are planning a trip several days away, build in a spare day either way: snow, landslides or a heavy army convoy can close the road at short notice whatever the weekday.</p>
+{h2('when','When Rohtang is open')}
+<p>Rohtang has no fixed opening date. The Border Roads Organisation clears the snow each spring, and the administration opens the road to tourist vehicles once it is safe. The pass then stays open until the first heavy snow of autumn.</p>
+{tbl(['Months','What to expect'],[['December to April','Closed to tourist vehicles. In winter police often stop vehicles around Gulaba. Go to Solang, Gulaba or through the tunnel instead.'],['May','Usually opens some time in the month, with tall walls of snow beside the road. Permits are in high demand.'],['June','Peak season and the longest queues. Book the moment permits open.'],['July to September','Monsoon months. Rain, fog and landslides on the way up; less snow at the top.'],['October','Clear, cold and quieter. Fresh snow can arrive any week.'],['November','Often the month it closes. In 2026 snow shut it in November and it stays closed for the season.']]).replace('class="tbl"','class="tbl fit"')}
+<p>If you want snow, May and June are the months, plus October and November after a fresh fall. Through the summer the snow at the top shrinks to patches and slopes higher up; do not expect snowfields everywhere in August.</p>
+{fig('winter','Snow-covered mountains and terraced fields above a river in Lahaul at dusk','Lahaul in early winter, on the far side of the pass. When Rohtang is shut, the tunnel still gets you here.')}
+{h2('drive','The drive up from Manali')}
+<p>It is about 51 km from Manali to the top. Our day trip leaves at 5:30 am and, with a stop or two, reaches the top around 10 am; in June traffic can add a couple of hours. The road climbs in long bends out of the Beas valley, and the vegetation thins out as you go.</p>
+<h3>Palchan and Kothi</h3>
+<p>Just north of Manali the road to Rohtang splits from the road to Solang and the Atal Tunnel at Palchan. From here you are on the old pass road, climbing through Kothi with the Beas gorge below.</p>
+<h3>Gulaba</h3>
+<p>About 20 km from Manali, Gulaba is a wide, open slope and, at the Gulaba bridge, the place where the congestion charge is checked. In winter it is often as far up as vehicles are allowed, and it is a good snow spot in its own right; see our <a href="{SNOW}">snow guide</a>.</p>
+<h3>Marhi</h3>
+<p>Roughly halfway between Manali and the pass, at about 3,360 m, Marhi is a row of seasonal dhabas where buses and taxis stop. It is the last place for hot food and a toilet before the top, and the first on the way down. Most of it closes for the winter.</p>
+<h3>The top</h3>
+<p>At 3,978 m Rohtang is the watershed between the Beas, which rises on the Kullu side, and the Chandra on the Lahaul side, which flows on to become the Chenab. Look south and you see the green Kullu valley; look north and the bare, brown mountains of Lahaul. That contrast is the real reason to come. What is on offer at the top changes from season to season, so ask your driver what is running that year before you pay anyone for rides or gear.</p>
+<p>The air is thin. Most people are fine for a couple of hours, but do not run about, keep drinking water and come down if anyone gets a bad headache or feels sick. Children and older travellers feel it more.</p>
+{h2('tunnel','Rohtang or the Atal Tunnel?')}
+<p>People often mix these up, so here they are side by side.</p>
+{tbl(['','Rohtang Pass','Atal Tunnel'],[['What it is','A high pass, the old road over the mountain','A 9.02 km road tunnel under the same range'],['Height','3,978 m','About 3,000 to 3,100 m'],['From Manali','About 51 km','About 25 km to the south portal'],['Permit','Yes, online, for the vehicle','None'],['Season','Roughly May to November','Most of the year; can close after heavy snow'],['Good for','A day trip to the top and back','Getting to Sissu, Keylong, Jispa and Leh']])}
+<p>If your goal is Lahaul, use the tunnel. It is shorter, lower, open most of the year and has no permit. Keylong is about 71 km from Manali that way, against about 116 km over the pass. Rohtang is worth doing for its own sake, as a day out to stand on top of the range, but it is no longer the way to anywhere.</p>
+{fig('atal','The north portal of the Atal Tunnel below a green mountainside','The Atal Tunnel north portal. No permit, and open when Rohtang is not.')}
+{h2('tips','Tips from our team')}
+<ul><li><strong>Book on the first evening.</strong> Arrive in Manali, rest, then try the 16:00 release for the day after tomorrow. That also gives you a night at 2,050 m before going to nearly 4,000.</li>
+<li><strong>Leave early.</strong> Set off around 5:30 am. The queues build from mid-morning and the weather at the top is usually best before noon.</li>
+<li><strong>Dress for winter even in June.</strong> A warm jacket, gloves, a hat, sunglasses and shoes that can get wet. Snow at the top is soft and slushy by midday.</li>
+<li><strong>Carry water, snacks and cash.</strong> Do not count on an ATM or card payments above Manali, and the phone signal comes and goes.</li>
+<li><strong>Check the weather the night before</strong> and again in the morning. A permit is not refunded if the road closes.</li>
+<li><strong>Take your rubbish back.</strong> The pass takes up to 1,200 vehicles a day in season and has no way to clear what they leave.</li></ul>
+<h3>Where to stay</h3>
+<p>For a Rohtang day out, sleep in Manali. <a href="social.html">YOLO Social</a> is two minutes from the Old Manali market, and <a href="homes-manali.html">YOLO Homes Manali</a> has quiet rooms in the orchards above it. If you want to see the other side properly, go through the tunnel and spend a night or two in a glass dome at <a href="outdoors.html">YOLO Outdoors in Jispa</a>, 3,200 m up beside the Bhaga river. Our <a href="experience-rohtang.html">Rohtang day trip</a> runs in season from about ₹1,200 per person in a shared car from Manali, on days the road and permits allow.</p>
+<p>The Jispa domes close from mid-January to the end of February; Social and Homes are open all year.</p>
+{fig('j_autumn','Glass domes beside the Bhaga river at Jispa in autumn','YOLO Outdoors in Jispa: the Lahaul side of the mountain, through the tunnel.')}
+<p class="by">Sources: the official permit portal rohtangpermits.hp.gov.in (permit information and refund pages, read on 21 December 2026); Wikipedia, "Rohtang Pass" and "Marhi". Figures can change; the portal has the final word.</p>'''
+F=[('How do I get a Rohtang Pass permit?',['Apply online at rohtangpermits.hp.gov.in, the official Himachal portal. Choose the date (only the next two days can be booked), enter the vehicle and ID details, pay and print the permit. Permits are released at 10:00 and 16:00.']),
+ ('What is the Rohtang permit fee?',['For a car, jeep or MUV it is ₹500 permit fee plus a ₹50 congestion charge. Buses and heavy vehicles pay ₹500 plus ₹100. The fee is not refunded once paid.']),
+ ('Is Rohtang Pass closed on Tuesday?',['It used to be, for road maintenance. In December 2026 the official portal listed no weekly closure day. If the portal lets you book a Tuesday, you can go that day.']),
+ ('Is Rohtang Pass open now?',['As of December 2026 it is closed for the winter. It usually opens to tourist vehicles some time in May and closes with the first heavy snow, often in November. Check our <a href="atal-tunnel-road-status.html">road status page</a>.']),
+ ('Do I need a Rohtang permit for the Atal Tunnel or Lahaul?',['No. The Atal Tunnel needs no permit, and through it you can reach Sissu, Keylong and Jispa without going over the pass.']),
+ ('How many vehicles are allowed to Rohtang each day?',['800 petrol and 400 diesel vehicles a day on the normal permit, with a small separate quota for the special permit. Each vehicle can get at most three normal permits a week.'])]
+ROH='blog-rohtang-pass-permit.html'
+POSTS[ROH]=('Rohtang Pass permit: how to apply, fees and rules','winter','Booking, the daily quota, Tuesdays and when it opens')
+post(ROH,'Rohtang Pass Permit 2027: How to Apply Online, Fees, Tuesday Rule',
+ 'How to get a Rohtang Pass permit online: the official site, ₹500 + ₹50 fee, daily quota and release times, the Tuesday rule, when Rohtang opens and Rohtang vs Atal Tunnel.',
+ 'winter','Snow-covered mountains above a river valley in Lahaul at dusk','Journal · Permit guide','Rohtang Pass permit',
+ 'What the official portal says, how to book it without a middleman, and when you do not need it at all.',
+ [('Fee','₹500 + ₹50'),('Quota','1,200 a day'),('From Manali','51 km'),('Height','3,978 m')],'9 min read',A,F,
+ [ATAL,SNOW,('experience-rohtang.html','winter','Rohtang day trip','Shared car from Manali, in season')],
+ 'Base yourself in Manali, or beyond the pass','Old Manali for an early start up the mountain, a glass dome in Jispa for the other side. Tell us your dates and we will tell you what the road is doing.',
+ btn('Book a stay','index.html#book')+btn('Ask about Rohtang on WhatsApp',WAQ("Hi YOLO, I'm planning a trip to Rohtang Pass. Can you help with the permit, the road and a stay?"),True,True),
+ date='2026-12-21',datestr='21 December 2026')

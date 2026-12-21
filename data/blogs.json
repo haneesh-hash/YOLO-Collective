@@ -506,5 +506,18 @@
     "image": "assets/images/v2/zanskar.jpg",
     "imageAlt": "A wide Zanskar valley with fields below bare mountains",
     "page": "blog-lungnak-valley.html"
+  },
+  {
+    "id": 25,
+    "featured": false,
+    "category": "Road Guides",
+    "tag": "Rohtang",
+    "date": "December 21, 2026",
+    "readTime": "9 min read",
+    "title": "Rohtang Pass Permit: How to Apply Online, Fees & the Tuesday Rule",
+    "excerpt": "What the official portal says: the ₹500 + ₹50 fee, the daily quota and release times, documents, the Tuesday question, when Rohtang opens and when you need the tunnel instead.",
+    "image": "assets/images/v2/winter.jpg",
+    "imageAlt": "Snow-covered mountains above a river valley in Lahaul at dusk",
+    "page": "blog-rohtang-pass-permit.html"
   }
 ]
