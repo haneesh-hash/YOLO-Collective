@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-22T13:38:00+05:30",
+  "updated": "2026-12-22T13:45:04+05:30",
   "source": "YOLO team in Manali and Jispa",
-  "fresh_hours": 49,
-  "note": "All cars can go up to Solang. Beyond Solang to Jispa, 4x4 vehicles and regular cars with snow chains are allowed. Shinku La is open for 4x4 with snow chains.",
+  "fresh_hours": 12,
+  "note": "All cars can go up to the Atal Tunnel south portal, regular cars with snow chains. Through the tunnel and on to Sissu, Keylong and Jispa, only 4x4 vehicles. Shinku La is open for 4x4 with snow chains.",
   "segments": {
     "manali-solang": {
       "status": "open",
@@ -13,16 +13,16 @@
       "note": "Snow chains needed for regular 2WD cars"
     },
     "tunnel": {
-      "status": "open",
-      "note": "Snow chains needed for regular 2WD cars"
+      "status": "4x4",
+      "note": ""
     },
     "north-keylong": {
-      "status": "open",
-      "note": "Snow chains needed for regular 2WD cars"
+      "status": "4x4",
+      "note": ""
     },
     "keylong-jispa": {
-      "status": "open",
-      "note": "Snow chains needed for regular 2WD cars"
+      "status": "4x4",
+      "note": ""
     },
     "jispa-darcha": {
       "status": "4x4",
