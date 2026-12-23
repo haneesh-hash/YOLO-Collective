@@ -18,7 +18,7 @@ GUIDE_FAQ={
  ('How do I reach Manali from Delhi?',['Volvo buses run overnight, about 12 to 14 hours via Chandigarh. By car it is about 530 km. You can also fly to Bhuntar, 50 km from Manali, and take a taxi for about 1.5 hours.']),
  ('Should I stay in Old Manali or near Mall Road?',['Old Manali is the quieter side, with cafés, live music, bookshops and lanes to walk. Mall Road is the busy town centre, with the shops and the traffic.','Our own places are '+_l('YOLO Social','social.html')+' in Old Manali and '+_l('YOLO Homes Manali','homes-manali.html')+' in the orchards above it.']),
  ('When does it snow in Manali?',['January is the best month for snow in the town, followed by February. December is often dry in town, with snow higher up at Solang, Sethan or through the Atal Tunnel at Sissu. See '+_l('where to find snow near Manali','blog-manali-snow-guide.html')+'.']),
- ('Do I need a permit for Rohtang Pass or the Atal Tunnel?',['For Rohtang Pass, yes. For the Atal Tunnel, no. '+_l('How to get the Rohtang permit','blog-rohtang-pass-permit.html')+'.']),
+ ('Do I need a permit for Rohtang Pass or the Atal Tunnel?',['For Rohtang Pass, yes. It is open '+ROHTANG_SEASON+' and '+ROHTANG_WEEKLY+'. For the Atal Tunnel, no permit is needed. '+_l('How to get the Rohtang permit','blog-rohtang-pass-permit.html')+'.']),
  ('Can I visit Jispa from Manali?',[f'Yes. Jispa is about {MANALI_JISPA_KM} away, {MANALI_JISPA_TIME} through the Atal Tunnel. Stay at least a night, as the drive there and back fills a day. '+_l('Read the Jispa guide','jispa.html')+'.']),
 ],
 'kasol.html':[

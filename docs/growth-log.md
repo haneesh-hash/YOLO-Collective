@@ -200,5 +200,11 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - New links from the guides to the road status page, stargazing, snow guide, Rohtang permit post, Social, Homes Manali and the Jispa guide. Sitemap dates updated for the three pages.
 - Every figure was already on the site; nothing new was researched.
 - Checked in headless Chrome at 375 and 1280 px, opened from disk (the preview server needed an approval nobody could give): no sideways scroll, no broken images, no script errors, FAQs open and close, JSON-LD parses, all 18 questions and answers match the visible text, booking and WhatsApp links present.
-- Found, not fixed: manali.html says Rohtang is open "June to October", the permit post says roughly May to November. The LodgingBusiness data on these three guides is still there: Kasol is F4, Jispa and Manali are F6.
+- Still there: the LodgingBusiness data on these three guides. Kasol is F4, Jispa and Manali are F6.
 - Measure (from 1 Jan): GSC position and clicks for jispa.html (18.4), manali.html (33.4) and kasol.html (23.1), baseline 28 days in the 18 Dec snapshot; faq_open events on these pages.
+
+### 2026-12-23 (second round): Rohtang season and Tuesday rule, owner's answer
+
+- Owner: Rohtang is open from about 15 May to 10 December and is closed on Tuesdays. Pages disagreed before (June to October, May to October, May to November; Tuesday "used to be").
+- Corrected on manali.html, experience-rohtang.html, the experiences hub card, the Rohtang permit, January and snow posts, and three old journal stories. The season and Tuesday rule are in tools/v2/facts.py.
+- The permit post keeps one line saying the official portal listed no weekly closure day on 21 Dec 2026, after the season ended, and tells readers to check again. Recheck the portal in May.
