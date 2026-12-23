@@ -31,7 +31,7 @@ IM={'jispa_hero':('JispaHero.JPG',2200),'dusk':('IMG_9978 2.JPG',2200),'night':(
 # real photos of YOLO Outdoors, Jispa (sent by Haneesh)
 for _k in ['snowriver','loft','window','autumn','snowfall','deck','deckview','campus','campus_sun','swing','cottage','terrace','riverdomes']:IM['j_'+_k]=(S+'/src/pv/jispa/j_'+_k+'.jpg',2000)
 # YOLO Social room photos, self-hosted (they were hotlinked from Booking.com)
-for _k in ['standard','superior','deluxe']:IM['rm_'+_k]=(S+'/src/pv/social/rm_'+_k+'.jpg',1024)
+for _k in ['standard','superior','deluxe','rooftop','shared']:IM['rm_'+_k]=(S+'/src/pv/social/rm_'+_k+'.jpg',1024)
 for k,(f,w) in IM.items():
     o=f'{O}/{IMGREL}/{k}.jpg'
     if os.path.exists(o):continue

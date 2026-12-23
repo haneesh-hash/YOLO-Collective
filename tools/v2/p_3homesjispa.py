@@ -1,5 +1,5 @@
-HR=[("Private Room with Rooftop","King bed, your own rooftop with mountain views, an en-suite bathroom and good linen.","2 guests","2 rooms","homes_chairs","Rooftop"),
- ("Room with Shared Washroom","A cosy room with a queen bed, orchard views and warm wood, with a shared bathroom.","2 guests","3 rooms","homes_nook","")]
+HR=[("Private Room with Rooftop","King bed, your own rooftop with mountain views, an en-suite bathroom and good linen.","2 guests","2 rooms","rm_rooftop","Rooftop"),
+ ("Room with Shared Washroom","A cosy room with a queen bed, orchard views and warm wood, with a shared bathroom.","2 guests","3 rooms","rm_shared","")]
 ROOMTAG='Heated'
 DAY_H=[("6:30 AM","First light","The orchards glow amber as the sun reaches the peaks."),("8:00 AM","Orchard breakfast","Fresh eggs, apple preserves and local honey under the trees."),
  ("10:00 AM","Walk or rest","Hike to Jogini Falls, visit Hadimba Temple, or stay in the hammock."),("12:30 PM","Garden lunch","Slow-cooked Himachali food with greens from the garden."),
@@ -15,7 +15,7 @@ b=hero('homes_balcony','A guest on a wooden balcony looking over the Manali vall
  'Warm rooms, sunny balconies and quiet mornings above Old Manali.',
  facts(('Altitude','2,050 m'),('From','₹3,500 a night'),('Best','Mar–Jun, Sep–Nov'),('Rating','<i>★</i> 4.9 · 87 reviews on Google and Booking.com'))+bk('homes'),crumb=crumb(('Home','index.html'),('Homes','homes-hub.html'),('Manali',None)),wx=('35%','40%'))
 b+=sec('<div class="split"><div class="rv"><p class="eyebrow">The home</p><h2><span class="gt">The view from the nook</span></h2><p class="big" style="margin-top:22px">Mornings start with birdsong, afternoons stretch out, and evenings are quiet.</p><p>Tucked into old apple orchards, away from the busy square, with Old Manali a short walk down the hill.</p></div><div class="im rv">'+img('homes_nook','A warm wooden doorway opening onto a deck and the mountains')+'</div></div>')
-b+=sec(sh('Rooms','Two kinds of room. Booking is by WhatsApp, so a person confirms your dates.',rnav('hrooms'))+rooms('hrooms',HR,'#book','Ask about dates'),cls='tight')
+b+=sec(sh('Rooms','Two kinds of room. Tap a photo to see more. Booking is by WhatsApp, so a person confirms your dates.',rnav('hrooms'))+rooms('hrooms',HR,'#book','Ask about dates',gal=['homesroof','homesshared'],place='YOLO Homes, Manali'),cls='tight')
 b+=sec(sh('A slow day','',rnav('dayh'))+days('dayh',DAY_H,'var(--warm)','var(--warm-l)'),cls='tight')
 b+=sec('<div class="pg rv"><figure>'+img('homes_valley','Blossom and snow peaks above Manali')+'<figcaption>Spring above Manali</figcaption></figure><figure>'+img('homes_chairs','Balcony chairs')+'</figure><figure>'+img('social_hood','Houses on the hillside in Manali')+'</figure><figure>'+img('oldmanali','Old Manali village')+'</figure><figure>'+img('homes_nook','The nook')+'</figure></div>',cls='tight')
 b+=sec(sh('In the home')+amen(AM_H),cls='tight')
