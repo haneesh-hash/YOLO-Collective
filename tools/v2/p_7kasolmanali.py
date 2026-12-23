@@ -34,6 +34,7 @@ def guide(fn,k,alt,name,sub,F,intro_h,intro_big,intro_p,intro_img,stays,special,
     b+=sec(sh('Getting there')+cards(reach)+((RDLINK+RDJAN) if fn=='manali.html' else ''),cls='tight')
     b+=sec(sh('When to go')+cards(when),cls='tight')
     b+=sec(sh('Things to do nearby','We can arrange transport and a local guide for any of these.')+cards(todo)+'<div class="acts">'+tl('See all experiences','experience.html')+'</div>',cls='tight')
+    b+=guide_faq(fn)
     b+=cta(cta_h,'Stay with us and let the people who live here plan the rest.',btn('Book a stay',book)+btn('Ask on WhatsApp',WA,True,True)) if stays else \
        cta(cta_h,'Ask us on WhatsApp and we will help you plan the Parvati Valley, or stay with us in Manali on the way.',btn('Ask on WhatsApp',WA,False,True)+btn('YOLO stays in Manali','homes-hub.html',True))
     page(fn,name,sub,fn[:-5],b,book)

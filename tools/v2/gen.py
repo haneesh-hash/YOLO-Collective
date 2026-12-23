@@ -272,7 +272,6 @@ EXTRA_LD.update({
  'blog.html':{'@context':'https://schema.org','@type':'Blog','name':'YOLO Journal: stories and road notes from the Himalayas','url':'https://theyolocollective.com/blog.html','publisher':ORG},
 })
 HEADFIX={'outdoors.html':[('"checkinTime": "14:00"','"checkinTime": "13:00"'),('"checkinTime": "12:00"','"checkinTime": "13:00"')],  # check-in is 1 PM (owner, 6 Dec 2026)
- 'kasol.html':[(' YOLO Homes Kasol offers dedicated fibre internet, workstations, and a quiet environment designed for long-stay remote workers.','')],
  'homes-hub.html':[('YOLO Homes Kasol &amp; Manali','YOLO Homes Manali'),('YOLO Homes Kasol & Manali','YOLO Homes Manali')]}
 # Google Maps listings (Google Business Profiles) found on 2026-12-04. Neither YOLO Homes had a listing then.
 GMAPS={'outdoors':'https://maps.google.com/?cid=3920631386342378305','social':'https://maps.google.com/?cid=14817072646108475311'}

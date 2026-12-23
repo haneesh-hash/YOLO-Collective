@@ -192,3 +192,13 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - Owner confirmed: ₹1,200 per person stays; driving over the pass into Lahaul needs a permit (added to the post and FAQ, no fee given as the portal does not list it); snow activities and adventure rides are on offer at the top (added: sledging, snow scooters, ski hire).
 - New cover photo: "Rohtand So Much Snow" by Anshul24Sharma, CC BY-SA 4.0, Wikimedia Commons (credited at the foot of the post), as tools/v2/src/pv/rohtang_top.jpg. Also used on the journal card.
 - Rechecked at 375 and 1280 px in headless Chrome: no sideways scroll, no broken images, JSON-LD parses.
+
+### 2026-12-23: visible FAQs on the Jispa, Manali and Kasol guides (plan item F3)
+
+- The three guides carried FAQPage data for 15 questions no visitor could see. Some answers were wrong: heated domes "year-round" (they close mid-January to end of February) and a YOLO Homes stay in Kasol (off the site). That data is gone.
+- Each guide now has a visible "Questions people ask" section: Jispa 7, Manali 6, Kasol 5. The FAQPage data is made from the same text in tools/v2/p_0guidefaq.py, so they cannot drift apart. Google no longer shows FAQ rich results for sites like ours; the gain is useful text and honest data.
+- New links from the guides to the road status page, stargazing, snow guide, Rohtang permit post, Social, Homes Manali and the Jispa guide. Sitemap dates updated for the three pages.
+- Every figure was already on the site; nothing new was researched.
+- Checked in headless Chrome at 375 and 1280 px, opened from disk (the preview server needed an approval nobody could give): no sideways scroll, no broken images, no script errors, FAQs open and close, JSON-LD parses, all 18 questions and answers match the visible text, booking and WhatsApp links present.
+- Found, not fixed: manali.html says Rohtang is open "June to October", the permit post says roughly May to November. The LodgingBusiness data on these three guides is still there: Kasol is F4, Jispa and Manali are F6.
+- Measure (from 1 Jan): GSC position and clicks for jispa.html (18.4), manali.html (33.4) and kasol.html (23.1), baseline 28 days in the 18 Dec snapshot; faq_open events on these pages.
