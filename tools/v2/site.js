@@ -122,7 +122,7 @@ function fill(b){cur=b;var c=+b.dataset.rc,h='';t.textContent=b.dataset.rt;ct.te
  for(var n=0;n<c;n++)h+='<button type="button" aria-label="Open photo '+(n+1)+' of '+c+'"><img src="'+src(n,n>0)+'" alt="'+b.dataset.rt.replace(/"/g,'&quot;')+', photo '+(n+1)+' of '+c+'" loading="'+(n<5?'eager':'lazy')+'" decoding="async"></button>';
  g.innerHTML='<div class="rg-in">'+h+'</div>';g.scrollTop=0;
  rp.innerHTML=b.dataset.rp?'From <b>₹'+b.dataset.rp+'</b><small>a night + taxes</small>':'<b>'+b.dataset.rt+'</b>';
- wa.href=WA+encodeURIComponent('Hi YOLO, I saw the '+b.dataset.rt+' photos. Is it free on my dates?');bk.href=b.dataset.bk||'#book';
+ wa.href=WA+encodeURIComponent('Hi YOLO, I saw the '+b.dataset.rt+(b.dataset.pl?' ('+b.dataset.pl+')':'')+' photos. Is it free on my dates?');bk.href=b.dataset.bk||'#book';
  [].forEach.call(g.querySelectorAll('button'),function(x,n){x.addEventListener('click',function(){view(n)})})}
 function open(b,push){back=document.activeElement;fill(b);if(!push){sh.style.transition='none';sh.offsetWidth}sh.classList.add('open');if(!push){sh.offsetWidth;sh.style.transition=''}document.documentElement.style.overflow='hidden';
  var hs='#photos-'+b.dataset.rg;if(location.hash!==hs){if(push){history.pushState({rg:1},'',hs);pushed=true}else history.replaceState(null,'',hs)}
@@ -137,7 +137,7 @@ function vclose(){lb.classList.remove('open')}
 bs.forEach(function(b){b.addEventListener('click',function(){open(b,true)})});
 sh.querySelector('.rg-x').addEventListener('click',close);
 bk.addEventListener('click',function(){pushed=false;history.replaceState(null,'',location.pathname+location.search);hide()});
-sb.addEventListener('click',function(){var u=location.origin+location.pathname+'#photos-'+cur.dataset.rg,tt=cur.dataset.rt+' at YOLO Outdoors, Jispa';
+sb.addEventListener('click',function(){var u=location.origin+location.pathname+'#photos-'+cur.dataset.rg,tt=cur.dataset.rt+' at '+(cur.dataset.pl||'YOLO Outdoors, Jispa');
  if(navigator.share){navigator.share({title:tt,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){sb.textContent='Link copied';setTimeout(function(){sb.textContent='Share'},2000)})}});
 lb.querySelector('.lx').addEventListener('click',vclose);lb.querySelector('.lp').addEventListener('click',function(){show(i-1)});lb.querySelector('.ln2').addEventListener('click',function(){show(i+1)});
 lb.addEventListener('click',function(e){if(e.target===lb)vclose()});

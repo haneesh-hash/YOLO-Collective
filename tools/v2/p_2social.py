@@ -1,12 +1,7 @@
 SR=[("Standard Room with Balcony","A comfortable double bed, an attached bathroom and your own balcony.","2 guests","3 rooms","rm_standard",""),
  ("Superior Room, Mountain View","Queen bed, attached bathroom, a wide balcony facing the peaks, and a desk in good light.","2 guests","Balcony","rm_superior","Mountain view"),
  ("Deluxe Room, Private Balcony","Our largest room: a king bed, a private balcony and the best furnishings in the house.","2 guests","Balcony","rm_deluxe","")]
-def srooms(i,R,book):
-    c=''
-    for n,d,g,u,src,ch in R:
-        chip=('<span class="chip">%s</span>'%ch) if ch else ''
-        c+=f'<article class="room"><div class="im">{img(src,n+" at YOLO Social",sizes="(min-width:900px) 420px, 85vw")}{chip}</div><div class="bd"><h3>{n}</h3><p>{d}</p><div class="meta"><span>{g}</span><span>{u}</span></div><div class="ft"><span style="color:var(--faint);font-size:14px">Attached bath</span><a class="btn" href="{book}">Check dates</a></div></div></article>'
-    return f'<div class="rail" id="{i}">{c}</div>'
+ROOMTAG='Attached bath'
 DAY_S=[("7:00 AM","Mountain morning","The sun reaches Old Manali first. Coffee is downstairs."),("9:00 AM","Work mode","Fast Wi-Fi, power backup and a proper desk in the co-working room."),
  ("11:00 AM","Café walk","Old Manali's lanes are full of cafés. Every corner has a story."),("1:00 PM","Shared lunch","The kitchen fills up. Share a table and a story."),
  ("3:00 PM","Adventure hour","Paragliding in Solang, rafting on the Beas, or a walk through the old town."),("5:00 PM","Rooftop","Watch the light turn the peaks gold."),
@@ -24,7 +19,7 @@ b=hero('social_hero','The YOLO Social building in Old Manali','YOLO Social · Ol
  'Balcony rooms, a café, a rooftop and a room to work, two minutes from the old market.',
  facts(('Altitude','2,050 m'),('From','₹799 a night'),('Open','All year'),('Rating',grate('social')))+bk('28180'),crumb=crumb(('Home','index.html'),('Stays',None)))
 b+=sec('<div class="split"><div class="rv"><p class="eyebrow">The house</p><h2>Arrive alone, leave with friends</h2><p class="big" style="margin-top:22px">Work from the café in the morning, swap stories on the rooftop at dusk, and let the evening decide itself.</p><p>Built for solo travellers, remote workers and anyone who likes company. Simple, clean rooms, and a common space that does the rest.</p></div><div class="im rv">'+img('oldmanali','Old Manali houses and the snow peaks behind')+'</div></div>')
-b+=sec(sh('Rooms','Three kinds of room, all with an attached bathroom and a balcony.',rnav('srooms'))+srooms('srooms',SR,'#book')+'',cls='tight')
+b+=sec(sh('Rooms','Three kinds of room, all with an attached bathroom and a balcony. Tap a photo to see more of the room.',rnav('srooms'))+rooms('srooms',SR,'#book',gal=['socialstandard','socialsuperior','socialdeluxe'],place='YOLO Social, Manali'),cls='tight')
 b+=sec(sh('A day at Social','',rnav('days'))+days('days',DAY_S,'#fff','#fff'),cls='tight')
 b+=band('social_wall','A painted wall in Old Manali','Old Manali on your doorstep','Cafés, apple orchards and the river are all a short walk away. The market is two minutes from the door.',tl('Read the Old Manali guide','blog.html'))
 b+=sec(sh('In the house')+amen(AM_S))

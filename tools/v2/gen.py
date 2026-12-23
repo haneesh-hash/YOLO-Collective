@@ -2,7 +2,7 @@ from urllib.parse import quote
 import os,re,json,shutil,html
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(S));A=R+'/assets/images'
-PROD=os.environ.get('PROD')=='1';VER='12'
+PROD=os.environ.get('PROD')=='1';VER='13'
 if PROD:O=os.environ.get('OUT',R);IMGREL='assets/images/v2';FONTREL='assets/fonts';CSS='v2.css?v='+VER;JS='v2.js?v='+VER;TRK='v2-track.js?v='+VER;ACSS='v2-app.css?v='+VER;AJS='v2-app.js?v='+VER
 else:O=R+'/.claude/v2-sample/site';IMGREL='img';FONTREL='fonts';CSS='site.css';JS='site.js';TRK='';ACSS='app.css';AJS='app.js'
 os.makedirs(O+'/'+IMGREL,exist_ok=True)
@@ -58,7 +58,7 @@ LOGO=re.sub(r'<\?xml.*?\?>','',LOGO).strip()
 WA='https://wa.me/'+WA_NUMBER;SF='https://bookingengine.stayflexi.com/?hotel_id='
 _SS={}
 # bump when a photo is replaced under the same name: images are cached for 7 days
-IMGV={'d_couples':'2','j_loft':'2','j_riverdomes':'2'}
+IMGV={'d_couples':'2','j_loft':'2','j_riverdomes':'2','rm_standard':'2','rm_superior':'2','rm_deluxe':'2'}
 def vq(k):return f'?v={IMGV[k]}' if k in IMGV else ''
 _DIM={}
 THUMB={'dusk','social_hero','homes_chairs'}  # shown at 88px in the stay picker sheet: add a 176w (2x) copy
@@ -335,7 +335,7 @@ def sh(h,lede='',right='',eb=''):
     e=('<p class="eyebrow">%s</p>'%eb) if eb else '';l=('<p class="lede">%s</p>'%lede) if lede else ''
     return f'<div class="sh rv"><div>{e}<h2><span class="gt">{h}</span></h2>{l}</div>{right}</div>'
 def rnav(i):return f'<div class="rnav" data-rail="{i}"><button data-d="0" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div>'
-def rooms(i,R,book,label='Check dates',gal=None):
+def rooms(i,R,book,label='Check dates',gal=None,place=''):
     c=''
     for j,r in enumerate(R):
         n,d,g,u,k,ch=r[:6];pr=r[6] if len(r)>6 else ''
@@ -343,7 +343,7 @@ def rooms(i,R,book,label='Check dates',gal=None):
         chip=('<span class="chip">%s</span>'%ch) if ch else ''
         tag=f'<span class="rp">From <b>₹{pr}</b><small>a night + taxes</small></span>' if pr else f'<span style="color:var(--faint);font-size:14px">{ROOMTAG}</span>'
         pic=f'{img(k,n+" room")}{chip}'
-        if gk and RG.get(gk):pic=f'<button type="button" class="rgo" data-rg="{gk}" data-rc="{RG[gk]}" data-rt="{E(n)}" data-rp="{pr}" data-bk="{book}" data-base="{IMGREL}/rooms/" aria-label="See all {RG[gk]} photos of {E(n)}">{pic}<span class="rgn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>{RG[gk]} photos</span></button>'
+        if gk and RG.get(gk):pic=f'<button type="button" class="rgo" data-rg="{gk}" data-rc="{RG[gk]}" data-rt="{E(n)}" data-rp="{pr}" data-pl="{E(place)}" data-bk="{book}" data-base="{IMGREL}/rooms/" aria-label="See all {RG[gk]} photos of {E(n)}">{pic}<span class="rgn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>{RG[gk]} photos</span></button>'
         aid=f' id="dome-{gk}"' if gk else ''
         c+=f'<article class="room"{aid}><div class="im">{pic}</div><div class="bd"><h3>{n}</h3><p>{d}</p><div class="meta"><span>{g}</span><span>{u}</span></div><div class="ft">{tag}<a class="btn" href="{book}">{label}</a></div></div></article>'
     return f'<div class="rail" id="{i}">{c}</div>'
