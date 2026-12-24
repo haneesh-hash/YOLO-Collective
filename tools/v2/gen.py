@@ -335,6 +335,12 @@ def sh(h,lede='',right='',eb=''):
     e=('<p class="eyebrow">%s</p>'%eb) if eb else '';l=('<p class="lede">%s</p>'%lede) if lede else ''
     return f'<div class="sh rv"><div>{e}<h2><span class="gt">{h}</span></h2>{l}</div>{right}</div>'
 def rnav(i):return f'<div class="rnav" data-rail="{i}"><button data-d="0" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div>'
+# Room-card alt text by photo name; cards not listed keep "<room name> room".
+ROOMALT={'homes_chairs':'Wooden balcony with two chairs over Old Manali and snow peaks, YOLO Homes',
+ 'rm_shared':'Queen bed with a fur-print blanket in a green wood-panelled room, YOLO Homes Manali',
+ 'd_couples':'Glass domes and a white deck above the Bhaga River, Jispa',
+ 'd_vista':'Armchair and floor-to-ceiling dome glass facing the river at dusk',
+ 'j_loft':'Loft lounge with sofa, chairs and stairs up to the sleeping level'}
 def rooms(i,R,book,label='Check dates',gal=None,place=''):
     c=''
     for j,r in enumerate(R):
@@ -342,7 +348,7 @@ def rooms(i,R,book,label='Check dates',gal=None,place=''):
         gk=gal[j] if gal and j<len(gal) else None
         chip=('<span class="chip">%s</span>'%ch) if ch else ''
         tag=f'<span class="rp">From <b>₹{pr}</b><small>a night + taxes</small></span>' if pr else f'<span style="color:var(--faint);font-size:14px">{ROOMTAG}</span>'
-        pic=f'{img(k,n+" room")}{chip}'
+        pic=f'{img(k,ROOMALT.get(k,n+" room"))}{chip}'
         if gk and RG.get(gk):pic=f'<button type="button" class="rgo" data-rg="{gk}" data-rc="{RG[gk]}" data-rt="{E(n)}" data-rp="{pr}" data-pl="{E(place)}" data-bk="{book}" data-base="{IMGREL}/rooms/" aria-label="See all {RG[gk]} photos of {E(n)}">{pic}<span class="rgn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>{RG[gk]} photos</span></button>'
         aid=f' id="dome-{gk}"' if gk else ''
         c+=f'<article class="room"{aid}><div class="im">{pic}</div><div class="bd"><h3>{n}</h3><p>{d}</p><div class="meta"><span>{g}</span><span>{u}</span></div><div class="ft">{tag}<a class="btn" href="{book}">{label}</a></div></div></article>'

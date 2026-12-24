@@ -226,3 +226,11 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - The Sissu post went live on 24 Dec (9691259); live files matched the commit.
 - Owner confirmed on 24 Dec that Sissu closes to tourists from 20 January 2027. The Sissu guide, snow guide (text and FAQ), January post and Atal Tunnel guide now say so. The earlier "20 January to 28 February 2027 has been reported" is gone: the reopening date is not confirmed, so the posts say that and give 28 February as the end of the 2025 and 2026 closures.
 - When the reopening date is known, update these four posts together.
+
+### 2026-12-24 (from the office): Clearer photo descriptions on room and stay cards
+
+- New photo descriptions (the hidden text read aloud to visitors using screen readers) are now on five room cards: the Rooftop and Shared Washroom rooms on the Homes Manali page, and the Couples' Retreat, Riverside Vista and Dome Loft on the Outdoors page. They use your exact words.
+- On the Manali guide page, the YOLO Social card now describes its photo using your words. The Homes card there is unchanged.
+- I left the Family & Friends dome as it is. The new text says "King bed", but the website says this room has a double and a single bed, and the photo can't show the bed size.
+- I left the Cottage as it is. The new text says the window looks onto a snowy valley, but the photo shows a rocky slope and parked cars, not snow.
+- Pages: homes-manali.html, manali.html, outdoors.html.
