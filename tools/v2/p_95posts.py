@@ -165,7 +165,7 @@ A=f'''<p>Every December the same question floods our WhatsApp: <em>“Will there
 <p>The road towards Hamta village (the start of the Hampta Pass trek) climbs through deodar forest that looks like a Christmas card after a snowfall. In deep winter it is usually blocked partway, which is fine: walk the last stretch and you will probably have the snow to yourself.</p>
 {fig('j_snowriver','A glass dome on a snowy riverbank between white mountains in Lahaul','Fresh snow in Lahaul. North of the Atal Tunnel the snow is drier and lasts much longer than in Manali.')}
 {h2('tunnel','Atal Tunnel, Sissu and Lahaul')}
-<p>This is the big change of the last few years. Drive 25 km from Manali, go through the 9 km Atal Tunnel, and you come out in Lahaul, where winter is properly white. <strong>Sissu</strong>, just beyond the north portal, has a frozen waterfall and wide snowfields right by the road. Further on, <a href="jispa.html">Jispa</a> at 3,200 m sits in a deep, quiet valley that turns completely white.</p>
+<p>This is the big change of the last few years. Drive 25 km from Manali, go through the 9 km Atal Tunnel, and you come out in Lahaul, where winter is properly white. <strong>Sissu</strong>, just beyond the north portal, has a frozen waterfall and wide snowfields right by the road; see our <a href="blog-sissu-travel-guide.html">Sissu guide</a>. Further on, <a href="jispa.html">Jispa</a> at 3,200 m sits in a deep, quiet valley that turns completely white.</p>
 <ul><li><strong>No permit</strong> is needed for the Atal Tunnel. Timings, rules and what is at each end are in our <a href="{ATAL}">Atal Tunnel guide</a>.</li>
 <li><strong>After heavy snow</strong> the tunnel road closes for clearing, sometimes for a day or two. Police may allow only 4x4 vehicles or vehicles with snow chains for a while after it reopens.</li>
 <li><strong>Sissu tourism closure:</strong> the Sissu panchayat has in recent winters closed the village to tourists for part of the coldest season. For this winter, a closure from <strong>20 January to 28 February 2027</strong> has been reported. Confirm locally before you plan around it.</li></ul>
@@ -223,7 +223,7 @@ A=f'''<p>Mall Road, Hadimba temple, Solang, Rohtang. They are famous for good re
 <p>Instead of the busy highway, drive between Manali and Naggar on the left bank of the Beas through Jagatsukh and Arjun Gufa. Orchards, old temples, slate roofs and almost no traffic.</p>
 {h2('tunnel','Through the Atal Tunnel')}
 <p>The Atal Tunnel turned Lahaul into a day trip, and it is the biggest secret in plain sight near Manali. Twenty minutes after leaving Solang you are in a high, dry valley that looks more like Ladakh than Himachal.</p>
-<ul><li><strong>Sissu</strong>: a waterfall, a lake and wide fields right by the road. Check for winter closures between late January and February.</li>
+<ul><li><strong><a href="blog-sissu-travel-guide.html">Sissu</a></strong>: a waterfall, a lake and wide fields right by the road. Check for winter closures between late January and February.</li>
 <li><strong>Tandi</strong>: where the Chandra and Bhaga rivers meet to form the Chenab.</li>
 <li><strong>Jispa</strong>: a riverside village at 3,200 m with some of the darkest night skies in India. It is where we built <a href="outdoors.html">YOLO Outdoors</a>, and where <a href="experience-stargazing.html">stargazing</a> is part of every stay.</li>
 <li><strong>Deepak Tal</strong>: a quiet green lake just past Darcha on the Leh highway.</li>
@@ -363,7 +363,7 @@ A=f'''<p><strong>The short answer:</strong> the Atal Tunnel is a 9.02 km road tu
 {h2('north','The Lahaul side: what to see')}
 <p>The best moment is the exit. You go in among deodar forest and come out beside the Chandra river, under bare brown or white mountains, often in completely different weather. From near the north portal one road heads down the valley to Sissu and Keylong, and another heads up the valley to Koksar and Gramphu, the way to Spiti over Kunzum La in summer.</p>
 <h3>Sissu</h3>
-<p>The first village most people stop at, at about 3,100 m and roughly 40 km from Manali. Look across the river for the tall waterfall, walk by the lake near the helipad, and if you have time visit the temple of Raja Ghepan, the most important deity of Lahaul, in the neighbouring village of Shashin. Ask before you photograph inside any temple. In recent winters the panchayat has closed Sissu to tourists for the coldest weeks, and a closure from 20 January to 28 February 2027 has been reported, so check before you plan around it.</p>
+<p>The first village most people stop at (full details in our <a href="blog-sissu-travel-guide.html">Sissu guide</a>), at about 3,100 m and roughly 40 km from Manali. Look across the river for the tall waterfall, walk by the lake near the helipad, and if you have time visit the temple of Raja Ghepan, the most important deity of Lahaul, in the neighbouring village of Shashin. Ask before you photograph inside any temple. In recent winters the panchayat has closed Sissu to tourists for the coldest weeks, and a closure from 20 January to 28 February 2027 has been reported, so check before you plan around it.</p>
 <h3>Tandi and Keylong</h3>
 <p>At Tandi the Chandra and Bhaga rivers meet and become the Chenab. This is where you fill your tank, because there is no reliable fuel further along this road. Keylong, a few kilometres on, is the district headquarters, with ATMs, pharmacies and the last proper market. Kardang monastery looks down on the town from across the river.</p>
 <h3>Jispa</h3>
@@ -562,3 +562,82 @@ post(ROH,'Rohtang Pass Permit 2027: How to Apply Online, Fees, Tuesday Rule',
  'Base yourself in Manali, or beyond the pass','Old Manali for an early start up the mountain, a glass dome in Jispa for the other side. Tell us your dates and we will tell you what the road is doing.',
  btn('Book a stay','index.html#book')+btn('Ask about Rohtang on WhatsApp',WAQ("Hi YOLO, I'm planning a trip to Rohtang Pass. Can you help with the permit, the road and a stay?"),True,True),
  date='2026-12-21',datestr='21 December 2026')
+
+# ======================= 8. SISSU TRAVEL GUIDE =======================
+# Sources (24 Dec 2026): site's own pages (distances, times, fuel at Tandi, north portal ban); Wikipedia "Sissu" (3,120 m, Khwaling, Palden Lhamo Dhar,
+# Labrang Gompa, Gyephang Goh 5,870 m); The Tribune 3 and 19 Jan 2025 (2025 closure, helipad, rest of Lahaul open); Outlook Traveller 14 Jan 2026
+# (2026 closure 20 Jan to 28 Feb, Losar and Halda). No notice for 2027 was found, so the post gives past dates only.
+# Sissu to Keylong (31 km) and to Jispa (52 km) are the site's Manali distances subtracted.
+SIS='blog-sissu-travel-guide.html'
+POSTS[SIS]=('Sissu travel guide: lake, waterfall and winter closure','winter','The first village beyond the Atal Tunnel')
+A=f'''<p><strong>The short answer:</strong> Sissu is a village in Lahaul at about 3,120 m, roughly 40 km and an hour and a half from Manali through the Atal Tunnel. People come for the waterfall across the Chandra river, the small lake beside the helipad, and snow in winter. You need no permit. It works well as a day trip, with one catch: in 2025 and again in 2026 the village closed to tourists from mid or late January until 28 February, so check before you plan a trip in those weeks.</p>
+<p>We run <a href="outdoors.html">YOLO Outdoors in Jispa</a>, further up the same road, and two stays in Manali, so Sissu is on our way in both directions. This guide covers what there is to see, how long to give it, when to go, and when to leave the village alone.</p>
+{toc([('glance','Sissu at a glance'),('reach','How to reach Sissu from Manali'),('see','What to see in Sissu'),('winter','Sissu in winter: snow and the closure'),('when','Best time to visit'),('day','A day trip from Manali, hour by hour'),('stay','Where to stay'),('tips','Practical tips'),('faq','Questions people ask')])}
+{h2('glance','Sissu at a glance')}
+{tbl(['',''],[['Where','Lahaul valley, on the right bank of the Chandra river, Himachal Pradesh'],['Height','About 3,120 m (10,235 ft)'],['From Manali','About 40 km, 1½ hours on a clear day'],['Permit','None through the Atal Tunnel'],['Known for','The waterfall, the lake, winter snow, Raja Ghepan'],['Time needed','Two to three hours for the village; half a day with the drive'],['Best months','June to October for green fields and gold trees; December to mid-January for snow'],['Closed to tourists','20 January to 28 February in 2026. Dates for 2027 not confirmed when we wrote this'],['Last fuel','Tandi, further on towards Keylong']]).replace('class="tbl"','class="tbl fit"')}
+<style>.post .tbl.fit table{{min-width:0}}</style>
+{h2('reach','How to reach Sissu from Manali')}
+<p>There is one road and it is easy to follow. Leave Manali past Palchan and Solang, climb to the south portal of the <a href="{ATAL}">Atal Tunnel</a>, drive the 9 km under Rohtang, and turn down the valley on the other side. Sissu is a few kilometres beyond the north portal.</p>
+{tbl(['From Manali to','Distance','Time on a clear day'],[['Solang','about 14 km','30 to 40 min'],['Atal Tunnel, south portal','about 25 km','45 min'],['Sissu','about 40 km','1½ hr'],['Keylong','about 71 km','2 to 2½ hr'],['Jispa','about 92 km','3 to 4 hr']])}
+<p><strong>By car or taxi:</strong> any car can make the drive when the road is dry. After snow, police often let only 4x4 vehicles through, or ask for chains. Agree with a taxi driver before you leave whether the price covers waiting time and a stop at Solang.</p>
+<p><strong>By bus:</strong> Himachal's state buses (HRTC) between Manali and Keylong use this road and pass Sissu. There are only a few a day, times change with the season, and the service stops when snow closes the road. Ask at the Manali bus stand the day before, and ask about the last bus back.</p>
+<p><strong>Permit:</strong> none if you come through the tunnel. The Rohtang permit is only for driving over the old pass. If that is your plan, read our <a href="{ROH}">Rohtang permit guide</a>.</p>
+{tip('Do not stop at the tunnel mouth.','In April 2026 the district banned stopping, parking and gathering around the north portal because of avalanche risk. Treat it as still in force. Drive on to Sissu, which is only minutes away.')}
+{h2('see','What to see in Sissu')}
+<h3>The waterfall</h3>
+<p>You will see it before you reach the village: a long white drop down the cliff on the far side of the Chandra. Its local name is Palden Lhamo Dhar, after the goddess Palden Lhamo, and the monastery in nearby Labrang village is dedicated to her too. In summer it is loud with snowmelt. In deep winter it freezes.</p>
+<p>The best view is the free one, from the village side of the river, where you can see the whole fall at once. There is a footbridge across the Chandra and a rough path towards the base, but the rocks are slippery and guides disagree on how long the walk takes. Ask in the village whether the path is in use before you start. Do not climb or bathe at the fall: people here hold it sacred.</p>
+<h3>Sissu lake and the helipad</h3>
+<p>The lake is small and sits right next to the helipad, close to the road. On a still day it reflects the mountains. It is an easy, flat stop for children and older parents. Keep to the paths, and leave the helipad clear if anyone asks you to.</p>
+<p>In the season you may find a zipline across the river, ATV rides, and snow tubes and skis for hire in winter. Operators come and go, so we have not printed prices. Settle the price and the length of the ride first, and look at the harness and helmet before you pay.</p>
+<h3>Raja Ghepan at Shashin</h3>
+<p>Raja Ghepan, also written Gyephang, is the most important deity of Lahaul, and his home is Shashin, the village next to Sissu. The mountain east of Sissu, Gyephang Goh (5,870 m), carries his name. Every few years the deity is taken in procession through the valley.</p>
+<p>This is a living place of worship, not a viewpoint. We have read different accounts of whether visitors may go inside, so ask someone from the village first, dress modestly, and do not photograph the deity or the inside of the temple without permission.</p>
+<h3>Labrang and the fields</h3>
+<p>If you have an extra hour, spend it walking. The villages around Sissu, Labrang and Shashin among them, sit among fields and willows above the river. This is what most day visitors miss while they queue at the lake. Stay on the tracks, as the fields are people's income for the year.</p>
+{fig('atal','The north portal of the Atal Tunnel below a green mountainside in Lahaul','The Lahaul side of the Atal Tunnel in summer. Sissu is a few kilometres down the valley from here.')}
+{h2('winter','Sissu in winter: snow and the closure')}
+<h3>Is there snow?</h3>
+<p>Usually, yes. Lahaul gets drier, colder snow than Manali and keeps it longer, so Sissu is often white in December when Manali town is still green. For other places to find it, see our guide to <a href="{SNOW}">snow near Manali</a>.</p>
+<p>The road is the harder question. After a heavy fall the tunnel road can shut for a day or two while it is cleared, and then open to 4x4 vehicles first. Our team updates the <a href="atal-tunnel-road-status.html">live road status page</a>, which has a separate line for Sissu and the weather there. Look at it on the morning you leave, not the night before.</p>
+<h3>Why Sissu closes to tourists</h3>
+<p>Midwinter is when Lahaul holds its own festivals. Families are home, the farm work is done, and these are days of worship. The village council, together with the temple and monastery committees, has asked for quiet, and has stopped tourism in the panchayat area for those weeks:</p>
+{tbl(['Winter','Closed to tourists','What was reported'],[['2025','From mid-January to 28 February','All tourism activity in the Sissu panchayat, including the helipad'],['2026','20 January to 28 February','All tourism activity, for observances including Losar and Halda'],['2027','Not confirmed as of 24 December 2026','We found no published notice yet']])}
+<p>If the pattern holds, expect something similar in 2027, and do not book a room in Sissu for late January or February without calling the property first. We will update this page when the panchayat announces dates.</p>
+<p>In 2025 the local MLA said the closure covered only the Sissu panchayat area and that visitors were welcome in the rest of Lahaul and Spiti. So it is a closure of one village area, not of the valley. If you drive past in those weeks, keep going: no picnic stop, no loud music, no drone.</p>
+{h2('when','Best time to visit')}
+{tbl(['Months','What you get','Keep in mind'],[['April to May','Snow melting, waterfall building up, fewer people','Patches of old snow and mud; cold nights'],['June to September','Green fields, a full waterfall, long days','Busy weekends. Rain on the Manali side can bring landslides in July and August'],['October','Clear air, gold willows and poplars','Cold as soon as the sun drops'],['November','Quiet and brown, first snow possible','Call ahead to check what is open'],['December to mid-January','The best chance of snow with the village open','Road limits after snowfall; very cold; crowded around New Year'],['Mid-January to February','Deep winter','Closed to tourists in 2025 and 2026']])}
+<p>For one pick, we would choose a weekday in late September or early October. The road is at its easiest, the light is clear and the summer crowds have thinned. For snow, come in December or the first half of January and keep a spare day in Manali in case the road shuts. Our <a href="{JAN}">Manali in January</a> guide covers that side of the trip.</p>
+{h2('day','A day trip from Manali, hour by hour')}
+{tbl(['Time','Plan'],[['7:30 am','Check the road status, fill up and leave Manali'],['9:00 am','Through the tunnel and down to Sissu, before the queue builds'],['9:15 am','Tea and breakfast at a dhaba, looking at the waterfall'],['10:00 am','The lake, then a walk through the fields towards Shashin'],['12:00 noon','Turn back, or carry on to Tandi and Keylong if the road is good'],['1:30 pm','Lunch, with a stop at Solang on the way down'],['4:00 pm','Back in Manali before the road ices over']]).replace('class="tbl"','class="tbl fit"')}
+<p>In winter, treat the turn-back time as fixed. Roads above Manali start to refreeze from about 4 pm, and most people who get stuck are on their way back.</p>
+<p>If you go on to Keylong, about 31 km past Sissu, you will need the whole day. Beyond that, do not try to be back in Manali the same evening. Stay a night.</p>
+{h2('stay','Where to stay')}
+<p><strong>In Sissu:</strong> there are a few small hotels, homestays and camps. Staying gives you the lake in the early morning before the day visitors arrive. Phone ahead between November and April to check that a place is open.</p>
+<p><strong>In Manali, for a day trip:</strong> <a href="social.html">YOLO Social</a> is a sociable place in Old Manali with a café and rooftop, good if you want to share a taxi. <a href="homes-manali.html">YOLO Homes Manali</a> is quieter, in the orchards, and suits families.</p>
+<p><strong>In Jispa, to see more of Lahaul:</strong> about 52 km past Sissu, <a href="outdoors.html">YOLO Outdoors</a> has glass domes beside the Bhaga river at 3,200 m. It is almost the same height as Sissu but far from the day crowds. The domes are open until mid-January and closed from then to the end of February. Read more in our <a href="jispa.html">Jispa guide</a>.</p>
+{fig('j_autumn','Glass domes beside the Bhaga river at Jispa in autumn','Jispa in autumn, about 52 km past Sissu. Stay here if you want a night in Lahaul rather than a day.')}
+<p>If you would rather not drive, our <a href="experience-manali-jispa.html">Beyond the Tunnel trip</a> stops in Sissu on the way to Jispa and runs for two to four days. In snow season, look at <a href="experience-lahaul-winter.html">Lahaul in Winter</a>.</p>
+{h2('tips','Practical tips')}
+<ul><li><strong>Dress for a different place.</strong> Sissu is more than 1,000 m above Manali and the wind comes straight down the valley. Bring a warm layer and a windproof one, even in June.</li>
+<li><strong>Go gently.</strong> At 3,120 m you may feel short of breath or get a mild headache. Walk slowly and drink water. If someone feels properly unwell, head back down.</li>
+<li><strong>Fuel and cash.</strong> Fill up in Manali. The next pump is at Tandi. Carry cash. Keylong has ATMs, but it is another 31 km.</li>
+<li><strong>Take your rubbish back.</strong> A small village cannot deal with what a holiday weekend leaves behind.</li>
+<li><strong>Ask before you photograph</strong> people, homes and temples, and ask before you fly a drone anywhere near the helipad or a place of worship.</li></ul>
+{tip('Going today?','Check the <a href="atal-tunnel-road-status.html">road status from Manali to Sissu and Jispa</a> first. It shows what kind of vehicle can get through and when our team last checked.')}
+<p class="by">Tunnel photo: Atal Tunnel north portal by Jagseer S Sidhu, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons. Closure dates: The Tribune (January 2025) and Outlook Traveller (January 2026).</p>'''
+F=[('How far is Sissu from Manali?',['About 40 km through the Atal Tunnel, or roughly an hour and a half on a clear day. Allow much longer on winter weekends and around New Year, when queues build at the tunnel.']),
+ ('Is Sissu open for tourists in winter?',['Usually until mid-January, when the road allows. In 2025 and 2026 the panchayat then closed the village to tourists until 28 February for its winter festivals. We had found no confirmed dates for 2027 as of 24 December 2026, so ask locally before you book.']),
+ ('Is a permit required for Sissu?',['No, not if you come through the Atal Tunnel. The Rohtang permit applies only if you drive over Rohtang Pass. See our <a href="blog-rohtang-pass-permit.html">Rohtang permit guide</a>.']),
+ ('Does Sissu get snow, and when?',['Yes. Snow is likely from December and often stays on the ground for weeks. December to mid-January is the best window, because the village has closed to tourists after that in recent years.']),
+ ('Can I visit Sissu and come back to Manali the same day?',['Yes, it is an easy day trip. Leave by 7:30 am, spend the morning at the lake and in the villages, and start back around noon in winter so that you are down before the road refreezes.']),
+ ('Is Sissu or Jispa better for a night in Lahaul?',['Sissu is closer and suits a short visit. <a href="jispa.html">Jispa</a> is about 52 km further, quieter and darker at night, and a better base for Deepak Tal and Shinku La. The road to Jispa passes through Sissu, so you can see both.'])]
+post(SIS,'Sissu Travel Guide: Lake, Waterfall, Snow & Closure (2027)',
+ 'Sissu, Lahaul: distance from Manali, the lake and waterfall, snow, the best months, a day plan and the winter closure to tourists, from a team based nearby.',
+ 'winter','Snow-covered mountains above a river valley in Lahaul at dusk','Journal · Travel guide','Sissu travel guide',
+ 'The first village beyond the Atal Tunnel: a waterfall, a small lake and a lot of sky. How to visit well, and when to stay away.',
+ [('From Manali','40 km'),('Height','3,120 m'),('Permit','None'),('Time needed','Half a day')],'10 min read',A,F,
+ [ATAL,SNOW,('experience-manali-jispa.html','j_autumn','Beyond the Tunnel','Manali to Jispa, two to four days')],
+ 'See more of Lahaul than one stop','Start in Old Manali or the orchards, or wake up in a glass dome in Jispa. Tell us your dates and we will tell you what the road is doing.',
+ btn('Book a stay','index.html#book')+btn('Ask about Sissu on WhatsApp',WAQ("Hi YOLO, I'm planning a trip to Sissu. Can you help with the road and a stay?"),True,True),
+ date='2026-12-24',datestr='24 December 2026')

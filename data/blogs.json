@@ -519,5 +519,18 @@
     "image": "assets/images/v2/rohtang_top.jpg",
     "imageAlt": "Visitors on the snowfield at the top of Rohtang Pass, with snow peaks behind",
     "page": "blog-rohtang-pass-permit.html"
+  },
+  {
+    "id": 26,
+    "featured": false,
+    "category": "Travel Tips",
+    "tag": "Sissu",
+    "date": "December 24, 2026",
+    "readTime": "10 min read",
+    "title": "Sissu Travel Guide: Lake, Waterfall, Snow & the Winter Closure",
+    "excerpt": "The first village beyond the Atal Tunnel. How to get there from Manali, what to see, the best months, a day plan, and why the village closes to tourists in midwinter.",
+    "image": "assets/images/v2/winter.jpg",
+    "imageAlt": "Snow-covered mountains above a river valley in Lahaul at dusk",
+    "page": "blog-sissu-travel-guide.html"
   }
 ]

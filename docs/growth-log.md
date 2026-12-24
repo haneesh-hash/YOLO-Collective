@@ -208,3 +208,15 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - Owner: Rohtang is open from about 15 May to 10 December and is closed on Tuesdays. Pages disagreed before (June to October, May to October, May to November; Tuesday "used to be").
 - Corrected on manali.html, experience-rohtang.html, the experiences hub card, the Rohtang permit, January and snow posts, and three old journal stories. The season and Tuesday rule are in tools/v2/facts.py.
 - The permit post keeps one line saying the official portal listed no weekly closure day on 21 Dec 2026, after the season ended, and tells readers to check again. Recheck the portal in May.
+
+### 2026-12-24: journal post "Sissu travel guide"
+
+- New **blog-sissu-travel-guide.html** (about 2,300 words with FAQ, FAQ of 6, BlogPosting + FAQPage + Breadcrumb schema, in sitemap, llms.txt and blog.html). Target search: "sissu", "sissu in winter", "sissu manali distance" (audit item #4, week 2).
+- Why this topic: it was the next open item in Phase 3. The 18 Dec snapshot suggested Jispa night sky, but its queries are small (24 and 21 impressions) and experience-stargazing.html already answers them, so it did not jump the queue.
+- Links in: Atal Tunnel guide, snow guide, offbeat places post, Beyond the Tunnel and Lahaul in Winter pages. Links out to the same pages plus outdoors, social, homes-manali, jispa, road status, Rohtang permit and January posts.
+- Sources: the site's own distances and times (Sissu to Keylong 31 km and to Jispa 52 km are subtractions); Wikipedia "Sissu" (3,120 m, Palden Lhamo Dhar, Labrang Gompa, Gyephang Goh 5,870 m); The Tribune, 3 and 19 Jan 2025 (2025 closure); Outlook Traveller, 14 Jan 2026 (2026 closure, 20 Jan to 28 Feb).
+- **Conflict found, not fixed:** the snow guide (twice), January post and Atal Tunnel guide say a closure from "20 January to 28 February 2027 has been reported". The only source found for those dates is about 2026; no 2027 notice was found. The new post says 2027 is not confirmed. Waiting for the owner before changing the other three.
+- Left out as uncertain: activity prices, bus times, length of the walk to the waterfall, whether visitors may enter the Raja Ghepan temple, mobile coverage.
+- No photo of Sissu itself on the site: the cover is the existing Lahaul winter photo.
+- Checked at 375 and 1280 px in headless Chrome, opened from disk (the preview server needed an approval nobody could give): this post, blog.html and the five pages that link to it. No sideways scroll, no broken images, no script errors, JSON-LD parses. Fonts and the manifest are blocked when opened from disk, so those two were not checked.
+- Measure (from 8 Jan): GSC impressions, clicks and position for queries containing "sissu"; clicks from this page to outdoors.html and experience-manali-jispa.html. Update the closure table as soon as the 2027 dates are announced.

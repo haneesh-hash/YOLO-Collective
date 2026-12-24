@@ -90,10 +90,10 @@ def exp_detail(fn):
 # Extra FAQs answering the questions Search Console shows people typing (growth log: docs/growth-log.md). Facts only from the page itself.
 # Journal road guides (p_95posts.py) linked from the matching experience pages
 GUIDES={'experience-shinku-la.html':('blog-manali-to-shinku-la.html','Read the Manali to Shinku La road guide','Driving yourself? Distances, opening months, permits and altitude tips are in our full guide.'),
- 'experience-manali-jispa.html':('blog-atal-tunnel-guide.html','Read the Atal Tunnel guide','Timings, rules in the tunnel and what to see on each side.'),
+ 'experience-manali-jispa.html':('blog-atal-tunnel-guide.html','Read the Atal Tunnel guide','Your first stop in Lahaul is <a href="blog-sissu-travel-guide.html">Sissu</a>. For the tunnel itself: timings, rules and what to see on each side.'),
  'experience-gompa.html':('blog-lungnak-valley.html','Read the Lungnak Valley guide','The valley around Gonbo Rangjon: villages, the road from Jispa, Phugtal and when to go.'),
  'experience-zanskar.html':('blog-lungnak-valley.html','Read the Lungnak Valley guide','Days two and three cross this valley: Gonbo Rangjon, Purne and Phugtal.'),
- 'experience-lahaul-winter.html':('atal-tunnel-road-status.html','Check the live road status board','Pass and tunnel status changes daily in winter; we update it from our team in Manali and Jispa.'),
+ 'experience-lahaul-winter.html':('atal-tunnel-road-status.html','Check the live road status board','Planning a stop at Sissu? Read our <a href="blog-sissu-travel-guide.html">Sissu guide</a>. Pass and tunnel status changes daily in winter; we update it from our team in Manali and Jispa.'),
  'experience-winter-spiti.html':('blog-manali-snow-guide.html','Where to see snow near Manali','Not ready for winter Spiti? Start with the snow near Manali and Lahaul.'),
  'experience-rohtang.html':('blog-rohtang-pass-permit.html','Read the Rohtang permit guide','How to book the permit online, the fee, the daily quota and when the pass opens.'),
  'experience-solang.html':('blog-manali-snow-guide.html','Where to see snow near Manali','Coming in winter?')}
