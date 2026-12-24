@@ -220,3 +220,9 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - No photo of Sissu itself on the site: the cover is the existing Lahaul winter photo.
 - Checked at 375 and 1280 px in headless Chrome, opened from disk (the preview server needed an approval nobody could give): this post, blog.html and the five pages that link to it. No sideways scroll, no broken images, no script errors, JSON-LD parses. Fonts and the manifest are blocked when opened from disk, so those two were not checked.
 - Measure (from 8 Jan): GSC impressions, clicks and position for queries containing "sissu"; clicks from this page to outdoors.html and experience-manali-jispa.html. Update the closure table as soon as the 2027 dates are announced.
+
+### 2026-12-24 (second round): Sissu closure dates corrected
+
+- The Sissu post went live on 24 Dec (9691259); live files matched the commit.
+- Owner asked for the dates to be fixed: the snow guide (text and FAQ), January post and Atal Tunnel guide no longer say a 2027 closure "has been reported". They now give the 2026 dates (20 January to 28 February) and say 2027 was not confirmed as of 24 December 2026.
+- When the panchayat announces 2027 dates, update these three posts and the Sissu guide together.
