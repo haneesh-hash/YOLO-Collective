@@ -224,5 +224,5 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 ### 2026-12-24 (second round): Sissu closure dates corrected
 
 - The Sissu post went live on 24 Dec (9691259); live files matched the commit.
-- Owner asked for the dates to be fixed: the snow guide (text and FAQ), January post and Atal Tunnel guide no longer say a 2027 closure "has been reported". They now give the 2026 dates (20 January to 28 February) and say 2027 was not confirmed as of 24 December 2026.
-- When the panchayat announces 2027 dates, update these three posts and the Sissu guide together.
+- Owner confirmed on 24 Dec that Sissu closes to tourists from 20 January 2027. The Sissu guide, snow guide (text and FAQ), January post and Atal Tunnel guide now say so. The earlier "20 January to 28 February 2027 has been reported" is gone: the reopening date is not confirmed, so the posts say that and give 28 February as the end of the 2025 and 2026 closures.
+- When the reopening date is known, update these four posts together.
