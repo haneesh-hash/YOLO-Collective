@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-25T14:39:00+05:30",
+  "updated": "2026-12-26T15:47:00+05:30",
   "source": "YOLO team in Manali and Jispa",
-  "fresh_hours": 12,
-  "note": "The Atal Tunnel is closed today for all vehicles, and so is the road to Jispa. Regular cars can go up to Solang only.",
+  "fresh_hours": 20,
+  "note": "Regular cars can go up to Solang. Only 4x4 vehicles can go on to the Atal Tunnel south portal. The tunnel and the road to Jispa are closed.",
   "segments": {
     "manali-solang": {
       "status": "open",
       "note": ""
     },
     "solang-south": {
-      "status": "closed",
+      "status": "4x4",
       "note": ""
     },
     "tunnel": {
