@@ -11,7 +11,7 @@ DOMEFIX='''<style>/* heading in the closing call-to-action: keep the gradient cl
 </style>'''
 if PROD:
     h=open(S+'/src/hp/t7.html').read()
-    fonts=f"@font-face{{font-family:Inter;font-weight:300 800;font-display:swap;src:url({FONTREL}/inter-400-latin.woff2) format('woff2')}}@font-face{{font-family:Outfit;font-weight:100 900;font-display:swap;src:url({FONTREL}/outfit-300-latin.woff2) format('woff2')}}"+FBFACES
+    fonts=f"@font-face{{font-family:Inter;font-weight:400 500;font-display:swap;src:url({FONTREL}/inter-400-latin.woff2) format('woff2')}}@font-face{{font-family:Sora;font-weight:500 600;font-display:swap;src:url({FONTREL}/sora-latin.woff2) format('woff2')}}"+FBFACES
     imgs={k:f'{IMGREL}/home_{k}.jpg' for k in ['hero','outdoors','social','homes','night']}
     for k in ['d_couples','d_vista','d_loft','d_family','d_cottage']:srcset(k);imgs[k]=f'{IMGREL}/{k}.webp'+vq(k)
     srcset('j_loft');imgs['d_loft']=f'{IMGREL}/j_loft.webp'+vq('j_loft')
@@ -68,10 +68,10 @@ if PROD:
     # Wording avoids implying Jispa dome stays during the mid-Jan to end-Feb closure.
     COUPON_CSS='''<style>
 .wc{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;width:fit-content;max-width:100%;margin-top:26px;padding:8px 8px 8px 16px;background:rgba(10,10,10,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 24px 60px -30px rgba(244,168,94,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font:500 14px/1.3 Inter,"Inter fb",sans-serif;color:#fff}
-.wc .k{font:600 12px Inter,"Inter fb",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--warm-l)}
+.wc .k{font:500 12px Inter,"Inter fb",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--warm-l)}
 .wc .l{color:rgba(255,255,255,.92)}.wc .l2{display:none}
 .wc .s{color:rgba(255,255,255,.62);font-size:12px}
-.wc button{display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:1px dashed rgba(255,215,168,.75);background:rgba(244,168,94,.12);color:#fff;font:600 13px/1 Inter,"Inter fb",sans-serif;letter-spacing:.12em;cursor:pointer;transition:background .2s,border-color .2s}
+.wc button{display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:1px dashed rgba(255,215,168,.75);background:rgba(244,168,94,.12);color:#fff;font:500 13px/1 Inter,"Inter fb",sans-serif;letter-spacing:.12em;cursor:pointer;transition:background .2s,border-color .2s}
 .wc button:hover{background:rgba(244,168,94,.24);border-color:var(--warm-l)}
 .wc button .c,.wc button .d{grid-area:1/1;text-align:center}.wc button .d{visibility:hidden;letter-spacing:.04em;color:var(--sky-l)}
 .wc button.ok{border-style:solid;border-color:var(--sky);background:rgba(116,172,223,.16)}.wc button.ok .c{visibility:hidden}.wc button.ok .d{visibility:visible}

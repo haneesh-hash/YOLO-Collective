@@ -2,7 +2,7 @@ from urllib.parse import quote
 import os,re,json,shutil,html
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(S));A=R+'/assets/images'
-PROD=os.environ.get('PROD')=='1';VER='16'
+PROD=os.environ.get('PROD')=='1';VER='17'
 if PROD:O=os.environ.get('OUT',R);IMGREL='assets/images/v2';FONTREL='assets/fonts';CSS='v2.css?v='+VER;JS='v2.js?v='+VER;TRK='v2-track.js?v='+VER;ACSS='v2-app.css?v='+VER;AJS='v2-app.js?v='+VER
 else:O=R+'/.claude/v2-sample/site';IMGREL='img';FONTREL='fonts';CSS='site.css';JS='site.js';TRK='';ACSS='app.css';AJS='app.js'
 os.makedirs(O+'/'+IMGREL,exist_ok=True)
@@ -50,7 +50,7 @@ if PROD:
     open(O+'/v2.css','w').write(css+'\n'+open(S+'/app.css').read())  # one stylesheet: no second render-blocking request
     open(O+'/v2.js','w').write(open(S+'/site.js').read().replace('href="index.html#','href="/#'));shutil.copy(S+'/track.js',O+'/v2-track.js');shutil.copy(S+'/app.css',O+'/v2-app.css');shutil.copy(S+'/app.js',O+'/v2-app.js')
 else:
-    for n,w in [('inter',400),('inter',500),('outfit',300),('outfit',600),('outfit',800)]:shutil.copy(f'{R}/assets/fonts/{n}-{w}-latin.woff2',f'{O}/fonts/')
+    for n in ['inter-400-latin','sora-latin']:shutil.copy(f'{R}/assets/fonts/{n}.woff2',f'{O}/fonts/')
     open(O+'/site.css','w').write(css);shutil.copy(S+'/site.js',O+'/site.js');shutil.copy(S+'/app.css',O+'/app.css');shutil.copy(S+'/app.js',O+'/app.js')
 LOGO=re.sub(r'<!--.*?-->','',open(R+'/logo.svg').read(),flags=re.S).replace('#FFFFFF','currentColor').replace('<svg ','<svg class="logo" aria-hidden="true" ',1).replace('viewBox="0 0 600 300"','viewBox="70 60 480 250"')
 LOGO=re.sub(r'<\?xml.*?\?>','',LOGO).strip()
@@ -167,7 +167,7 @@ def tabbar(active,book,home='index.html',plan=None):
      +f'<div class="row2"><a class="g" href="homes-hub.html">All homes</a><a href="{book}">Book a stay</a></div></div></div>')
     return bar+sh
 APPHEAD='<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/images/v2/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="YOLO">'
-FBFACES=r'''@font-face{font-family:"Outfit fb";font-weight:100 450;src:local(Arial),local(Helvetica);size-adjust:98%;ascent-override:102%;descent-override:26.5%;line-gap-override:0%}@font-face{font-family:"Outfit fb";font-weight:451 900;src:local(Arial),local(Helvetica);size-adjust:94%;ascent-override:106%;descent-override:27.5%;line-gap-override:0%}@font-face{font-family:"Inter fb";font-weight:100 900;src:local(Arial),local(Helvetica);size-adjust:106.5%;ascent-override:91%;descent-override:22.5%;line-gap-override:0%}'''
+FBFACES=r'''@font-face{font-family:"Sora fb";font-weight:100 900;src:local(Arial),local(Helvetica);size-adjust:112.5%;ascent-override:86.2%;descent-override:25.8%;line-gap-override:0%}@font-face{font-family:"Inter fb";font-weight:100 900;src:local(Arial),local(Helvetica);size-adjust:106.5%;ascent-override:91%;descent-override:22.5%;line-gap-override:0%}'''
 # GA4: the dataLayer stub and config run at once (early events are queued); the 185 KB gtag.js itself loads after the page has finished loading and the browser is idle
 GA="""<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6RE836G3BX');addEventListener('load',function(){(window.requestIdleCallback||function(f){setTimeout(f,200)})(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-6RE836G3BX';document.head.appendChild(s)},{timeout:4000})});</script>"""
 LODGING={'LodgingBusiness','Campground','Hostel'}
@@ -345,7 +345,7 @@ def reels(i,ids,handle):
 def page(fn,title,desc,active,body,book='index.html#book',cls='',plan=None):
     if PROD:
         body=re.sub(r'(?s)<p class="note">.*?</p>','',body)
-        head=GA+'\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">\n<link rel="preload" href="'+FONTREL+'/outfit-300-latin.woff2" as="font" type="font/woff2" crossorigin>\n'+oldhead(fn,title,desc)
+        head=GA+'\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">\n<link rel="preload" href="'+FONTREL+'/sora-latin.woff2" as="font" type="font/woff2" crossorigin>\n'+oldhead(fn,title,desc)
         scripts=f'<script src="{TRK}" defer></script><script src="{JS}" defer></script>'
     else:
         head=f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>{E(title)}</title><meta name="description" content="{E(desc)}">'
@@ -360,7 +360,8 @@ def page(fn,title,desc,active,body,book='index.html#book',cls='',plan=None):
 # ---------- components ----------
 def hero(k,alt,eyebrow,h1,sub,extra='',short=False,crumb='',wx=None):
     st=f' style="--wx:{wx[0]};--wy:{wx[1]}"' if wx else ''
-    return f'<section class="ph{" short" if short else ""}{" stay" if 'class="bk' in extra else ""}"{st} aria-labelledby="h1"><div class="bg" data-par>{img(k,alt,True)}</div><div class="in">{crumb}<p class="eyebrow">{eyebrow}</p><h1 id="h1"><span class="gt">{h1}</span></h1><p class="sub">{sub}</p>{extra}</div></section>'
+    stay=" stay" if 'class="bk' in extra else ""  # kept out of the f-string: Python 3.9 on the office Mac cannot nest quotes there
+    return f'<section class="ph{" short" if short else ""}{stay}"{st} aria-labelledby="h1"><div class="bg" data-par>{img(k,alt,True)}</div><div class="in">{crumb}<p class="eyebrow">{eyebrow}</p><h1 id="h1"><span class="gt">{h1}</span></h1><p class="sub">{sub}</p>{extra}</div></section>'
 def crumb(*p):return '<p class="crumb">'+' / '.join(f'<a href="{u}">{t}</a>' if u else t for t,u in p)+'</p>'
 def facts(*f):return '<div class="facts">'+''.join(f'<div><span>{a}</span><b>{b}</b></div>' for a,b in f)+'</div>'
 def bk(hotel=None):

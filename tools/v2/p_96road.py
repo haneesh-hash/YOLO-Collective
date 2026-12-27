@@ -120,7 +120,7 @@ RS_CSS='''<style>
 .rs-opts input:checked+span{background:var(--sky);color:#000;box-shadow:inset 0 0 0 1px var(--sky);font-weight:500}
 .rs-opts input:focus-visible+span{outline:2px solid var(--sky);outline-offset:3px}
 .rs-res{padding:clamp(22px,3vw,34px);box-shadow:inset 0 0 0 1px var(--c),0 18px 60px -30px var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);transition:box-shadow .3s,background .3s}
-.rs-res .v{display:flex;align-items:center;gap:12px;font:600 clamp(28px,3vw,38px)/1.1 Outfit,"Outfit fb",sans-serif;letter-spacing:-.02em;color:#fff}
+.rs-res .v{display:flex;align-items:center;gap:12px;font:600 clamp(28px,3vw,38px)/1.1 Sora,"Sora fb",sans-serif;letter-spacing:-.02em;color:#fff}
 .rs-res .v i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
 .rs-res .vp{color:var(--dim);margin-top:12px;font-size:17px}
 .rs-res .btn{margin-top:20px}
@@ -134,7 +134,7 @@ RS_CSS='''<style>
 .rs-prof .stop{cursor:pointer}.rs-prof .hit{fill:transparent}
 .rs-prof .dot{fill:#000;stroke:#fff;stroke-width:2.5;transition:fill .2s}
 .rs-prof .stop:hover .dot{fill:var(--sky)}.rs-prof .stop.home .dot{stroke:var(--warm);fill:var(--warm)}
-.rs-prof .t{font:600 15px Outfit,"Outfit fb",sans-serif;fill:#fff}.rs-prof .sn{font:500 12px Inter,"Inter fb",sans-serif;fill:var(--sky-l)}
+.rs-prof .t{font:600 15px Sora,"Sora fb",sans-serif;fill:#fff}.rs-prof .sn{font:500 12px Inter,"Inter fb",sans-serif;fill:var(--sky-l)}
 .rs-prof .nm{font:400 13px Inter,"Inter fb",sans-serif;fill:var(--dim)}.rs-prof .home .nm{fill:var(--warm-l);font-weight:500}
 .rs-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font:400 13px Inter,"Inter fb",sans-serif;color:var(--faint)}
 .rs-key span{display:inline-flex;align-items:center;gap:7px}.rs-key i{width:10px;height:10px;border-radius:50%;background:var(--c)}
