@@ -260,3 +260,4 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - **S3:** homepage layout shift on a slow connection at 1350 px: 0.155 to under 0.001. The booking block grew upwards while the page was still arriving.
 - **S7:** sitemap.xml is written by the build. A page gets a new date only when its words change (tools/v2/sitemap-dates.json). New pages are added by themselves.
 - Checked: all sitemap pages and the 404 page at 375 and 1280 px in headless Chrome, outside services blocked. Not checked: a real iPhone.
+- **S8:** removed 11 unused files: hero.mp4, hero_original.mp4, hero_compressed_720p.mp4, hero_compressed_medium.mp4 (four copies of one clip), logo_v1.svg to logo_v6.svg, data/properties.json. Copies are in the project files. config.js stays: the admin page uses it and visitors cannot open it.

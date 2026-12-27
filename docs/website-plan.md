@@ -48,7 +48,7 @@ Small, safe fixes; each one is a scheduled "improvement" run or can be done in o
 | S5 ☑ (27 Dec) | Logo and nav link to `/` and 301 `/index.html` to `/` | Splits signals between two homepage URLs |
 | S6 ☑ (27 Dec) | Breadcrumb and trip markup on all 13 experience pages; one Organization entity linked by `@id` | 11 of 13 have none |
 | S7 ☑ (27 Dec) | Auto-generate `sitemap.xml` from the generator with real dates; add `llms.txt` | Hand-kept sitemap with identical dates |
-| S8 | Delete public leftovers: old hero videos (14–15 MB each), logo_v*.svg, old data/*.json, config.js | Clutter and wasted bandwidth |
+| S8 ☑ (27 Dec: videos, logo_v*.svg, properties.json) | Delete public leftovers: old hero videos (14–15 MB each), logo_v*.svg, old data/*.json, config.js | Clutter and wasted bandwidth |
 
 ## Phase 3: content (from mid-December, two posts a week)
 
