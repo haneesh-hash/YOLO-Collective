@@ -2,7 +2,7 @@ from urllib.parse import quote
 import os,re,json,shutil,html
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(S));A=R+'/assets/images'
-PROD=os.environ.get('PROD')=='1';VER='15'
+PROD=os.environ.get('PROD')=='1';VER='16'
 if PROD:O=os.environ.get('OUT',R);IMGREL='assets/images/v2';FONTREL='assets/fonts';CSS='v2.css?v='+VER;JS='v2.js?v='+VER;TRK='v2-track.js?v='+VER;ACSS='v2-app.css?v='+VER;AJS='v2-app.js?v='+VER
 else:O=R+'/.claude/v2-sample/site';IMGREL='img';FONTREL='fonts';CSS='site.css';JS='site.js';TRK='';ACSS='app.css';AJS='app.js'
 os.makedirs(O+'/'+IMGREL,exist_ok=True)
@@ -79,10 +79,15 @@ def srcset(k):
 def gallery(items):
     out='<div class="gal rv" data-gal>'
     for k,alt,cap,sz in items:
-        out+=f'<figure class="{sz}"><button type="button" class="gz" aria-label="View larger: {E(cap)}">'+img(k,alt,sizes='(max-width:759px) 84vw, '+('50vw' if sz=='w' else '25vw'))+f'</button><figcaption>{E(cap)}</figcaption></figure>'
+        out+=f'<figure class="{sz}"><button type="button" class="gz" aria-label="View larger: {E(cap)}">'+img(k,alt,sizes='(max-width:759px) 84vw, '+('(min-width:1320px) 635px, 48vw' if sz=='w' else '25vw'))+f'</button><figcaption>{E(cap)}</figcaption></figure>'
     return out+'</div>'
 FULL='100vw'
-CARD='(min-width:1000px) 33vw, (min-width:600px) 50vw, 100vw'  # sizes for card grids
+# the page is 1280 px wide at most, so say so: without the first entry a large screen asks for photos far bigger than their box
+# phones with 3x screens get the 800 px copy instead of 1200 px: no visible difference at card size, far less data
+PH3='(max-width:699px) and (min-resolution:2.5dppx) 62vw, '
+CARD=PH3+'(min-width:1320px) 400px, (min-width:1050px) 32vw, (min-width:700px) 48vw, 100vw'  # sizes for card grids
+FEATC=PH3+'(min-width:1320px) 747px, (min-width:1050px) 56vw, 100vw'  # the wide first card in a grid
+ROOMC='(min-width:480px) 400px, 84vw'  # room cards in a rail
 def img(k,alt,eager=False,sizes=None):
     # hero images fill the screen; other photos sit in half-width columns or card grids, so do not ask for a 100vw master
     if sizes is None:sizes='100vw' if eager else '(min-width:1000px) 45vw, 100vw'
@@ -379,7 +384,7 @@ def rooms(i,R,book,label='Check dates',gal=None,place=''):
         gk=gal[j] if gal and j<len(gal) else None
         chip=('<span class="chip">%s</span>'%ch) if ch else ''
         tag=f'<span class="rp">From <b>₹{pr}</b><small>a night + taxes</small></span>' if pr else f'<span style="color:var(--faint);font-size:14px">{ROOMTAG}</span>'
-        pic=f'{img(k,ROOMALT.get(k,n+" room"))}{chip}'
+        pic=f'{img(k,ROOMALT.get(k,n+" room"),sizes=ROOMC)}{chip}'
         if gk and RG.get(gk):pic=f'<button type="button" class="rgo" data-rg="{gk}" data-rc="{RG[gk]}" data-rt="{E(n)}" data-rp="{pr}" data-pl="{E(place)}" data-bk="{book}" data-base="{IMGREL}/rooms/" aria-label="See all {RG[gk]} photos of {E(n)}">{pic}<span class="rgn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>{RG[gk]} photos</span></button>'
         aid=f' id="dome-{gk}"' if gk else ''
         c+=f'<article class="room"{aid}><div class="im">{pic}</div><div class="bd"><h3>{n}</h3><p>{d}</p><div class="meta"><span>{g}</span><span>{u}</span></div><div class="ft">{tag}<a class="btn" href="{book}">{label}</a></div></div></article>'
@@ -451,5 +456,27 @@ def home_pass():
         t=LD_RE.sub(lambda m:'<script type="application/ld+json">'+json.dumps(_org(json.loads(m.group(1)),full),ensure_ascii=False)+'</script>',s)
         t=t.replace('href="index.html#','href="/#').replace('href="index.html"','href="/"')
         if t!=s:open(p,'w').write(t)
-if PROD:og_pass();home_pass()
+# sitemap.xml is written here (plan S7). A page gets a new date only when the words on it change: tools/v2/sitemap-dates.json keeps a fingerprint per page.
+def sitemap_pass():
+    import hashlib,datetime
+    PRIO={'index.html':'1.0','manali.html':'0.9','kasol.html':'0.9','jispa.html':'0.9','franchise.html':'0.6','work-with-us.html':'0.6',
+     **dict.fromkeys(['atal-tunnel-road-status.html','about.html','social.html','homes-manali.html','homes-hub.html','outdoors.html','experience.html','experience-lahaul-winter.html','experience-winter-spiti.html','experience-spiti-circuit.html'],'0.8')}
+    today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5,minutes=30))).strftime('%Y-%m-%d')
+    f=S+'/sitemap-dates.json';old=json.load(open(f)) if os.path.exists(f) else {};new={}
+    for p in sorted(glob.glob(O+'/*.html')):
+        n=os.path.basename(p);s=open(p).read()
+        if TRK not in s or n=='404.html' or re.search(r'<meta[^>]*name="robots"[^>]*noindex',s):continue
+        t=re.search(r'<title>(.*?)</title>',s,re.S).group(1)+(re.search(r'<meta\s+name="description"\s+content="([^"]*)"',s) or [0,''])[1]
+        m=re.sub(r'<(script|style)\b.*?</\1>','',s[s.index('<main'):s.index('</main>')],flags=re.S)
+        h=hashlib.sha256(re.sub(r'\s+',' ',t+re.sub(r'<[^>]+>',' ',m)).encode()).hexdigest()[:12]
+        o=old.get(n);new[n]={'hash':h,'date':o['date'] if o and o['hash'] in (h,'') else today}
+        if n==RS_FN:new[n]['date']=max(new[n]['date'],RS['updated'][:10])  # the road board updates itself
+    json.dump(new,open(f,'w'),indent=1);open(f,'a').write('\n')
+    order=sorted(new,key=lambda n:(-float(PRIO.get(n,'0.7')),n))
+    x='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    for n in order:
+        x+=f"    <url>\n        <loc>https://theyolocollective.com/{'' if n=='index.html' else n}</loc>\n        <lastmod>{new[n]['date']}</lastmod>\n"+('        <changefreq>daily</changefreq>\n' if n==RS_FN else '')+f"        <priority>{PRIO.get(n,'0.7')}</priority>\n    </url>\n"
+    open(O+'/sitemap.xml','w').write(x+'</urlset>\n')
+    print('sitemap:',len(new),'pages; new date:',[n for n in new if new[n]['date']!=(old.get(n) or {}).get('date')])
+if PROD:sitemap_pass();og_pass();home_pass()
 print('built',sorted(os.listdir(O)))

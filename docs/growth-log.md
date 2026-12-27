@@ -253,3 +253,10 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - **After 15 January 2027:** remove "Last night before the winter break: 15 January" from the outdoors.html description in gen.py and update the dates in the new post.
 - Checked: all sitemap pages and the 404 page at 375 and 1280 px in headless Chrome, outside services blocked; all 30 links on the new post work.
 - Measure (from 8 Jan): clicks for "is atal tunnel open today", outdoors.html and the January post; impressions for "glass dome manali" and "glamping near manali"; "/" and "/index.html" should merge in GA4.
+
+### 2026-12-27 (third batch): lighter photos, steadier homepage, automatic sitemap
+
+- **S2:** photo cards now tell the browser their real size (CARD, FEATC, ROOMC, PH3 in gen.py). All photos on a page, before and after: homepage on a 1440 px laptop 1,067 to 505 KB; experience.html on a 3x phone 1,939 to 1,182 KB; blog.html on a 3x phone 2,094 to 1,336 KB. Outdoors, Social and Homes Manali are unchanged on phones. The first journal card on a 1x laptop is slightly heavier (it was blurry before).
+- **S3:** homepage layout shift on a slow connection at 1350 px: 0.155 to under 0.001. The booking block grew upwards while the page was still arriving.
+- **S7:** sitemap.xml is written by the build. A page gets a new date only when its words change (tools/v2/sitemap-dates.json). New pages are added by themselves.
+- Checked: all sitemap pages and the 404 page at 375 and 1280 px in headless Chrome, outside services blocked. Not checked: a real iPhone.

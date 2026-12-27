@@ -27,7 +27,7 @@ POSTCSS='''<style>
 .rel a span{display:block;padding:16px 18px}.rel a b{display:block;font-size:20px;line-height:1.2}.rel a small{display:block;color:var(--faint);font-size:14px;margin-top:6px}
 </style>'''
 SITE='https://theyolocollective.com/'
-def fig(k,alt,cap):return f'<figure>{img(k,alt,sizes="(min-width:800px) 740px, 100vw")}<figcaption>{cap}</figcaption></figure>'
+def fig(k,alt,cap):return f'<figure>{img(k,alt,sizes=PH3+"(min-width:800px) 740px, 100vw")}<figcaption>{cap}</figcaption></figure>'
 def tbl(head,rows):return '<div class="tbl"><table><thead><tr>'+''.join(f'<th>{h}</th>' for h in head)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)+'</tbody></table></div>'
 def tip(t,b):return f'<div class="tip"><b>{t}</b> {b}</div>'
 def toc(items):return '<nav class="toc" aria-label="In this guide"><b>In this guide</b><ol>'+''.join(f'<li><a href="#{a}">{t}</a></li>' for a,t in items)+'</ol></nav>'
@@ -39,8 +39,8 @@ def post(fn,seo_title,desc,k,alt,eyebrow,h1,sub,fx,read,article,F,related,ctah,c
     body=f'<article class="post"><p class="by">By The YOLO Collective team, Jispa and Manali · Updated {datestr} · {read}</p>{article}'
     body+=h2('faq','Questions people ask')+faq(F)+'</article>'
     b+=sec(body)
-    rl=''.join(f'<a href="{u}"><div class="im">{img(POSTS[u][1],"",sizes="(min-width:900px) 33vw, 100vw")}</div><span><b>{POSTS[u][0]}</b><small>{POSTS[u][2]}</small></span></a>' for u in related if u in POSTS)
-    rl+=''.join(f'<a href="{u}"><div class="im">{img(kk,"",sizes="(min-width:900px) 33vw, 100vw")}</div><span><b>{t}</b><small>{s}</small></span></a>' for u,kk,t,s in [r for r in related if isinstance(r,tuple)])
+    rl=''.join(f'<a href="{u}"><div class="im">{img(POSTS[u][1],"",sizes=PH3+"(min-width:1320px) 310px, (min-width:900px) 30vw, (min-width:700px) 48vw, 100vw")}</div><span><b>{POSTS[u][0]}</b><small>{POSTS[u][2]}</small></span></a>' for u in related if u in POSTS)
+    rl+=''.join(f'<a href="{u}"><div class="im">{img(kk,"",sizes=PH3+"(min-width:1320px) 310px, (min-width:900px) 30vw, (min-width:700px) 48vw, 100vw")}</div><span><b>{t}</b><small>{s}</small></span></a>' for u,kk,t,s in [r for r in related if isinstance(r,tuple)])
     b+=sec(sh('Keep reading',eb='Journal')+f'<div class="rel">{rl}</div>',cls='tight')
     b+=cta(ctah,ctap,acts)
     EXTRA_LD[fn]=[

@@ -42,12 +42,12 @@ Small, safe fixes; each one is a scheduled "improvement" run or can be done in o
 | ID | Fix | Why |
 |---|---|---|
 | S1 ☑ | Fonts: one `@font-face` per family | ~112 KB downloaded twice on every page |
-| S2 | Image sizes: correct `sizes` in `img()`, srcsets on the homepage carousel, lazy thumbnails in the stays sheet | ~2.4 MB extra on blog.html desktop |
-| S3 | Homepage layout shift (0.078 on desktop) | Close to Google's 0.1 limit |
+| S2 ☑ (27 Dec) | Image sizes: correct `sizes` in `img()`, srcsets on the homepage carousel, lazy thumbnails in the stays sheet | ~2.4 MB extra on blog.html desktop |
+| S3 ☑ (27 Dec) | Homepage layout shift (0.078 on desktop) | Close to Google's 0.1 limit |
 | S4 ☑ | Load GA4 after the page is idle; Instagram reels click-to-load | Fewer long tasks on phones |
 | S5 ☑ (27 Dec) | Logo and nav link to `/` and 301 `/index.html` to `/` | Splits signals between two homepage URLs |
 | S6 ☑ (27 Dec) | Breadcrumb and trip markup on all 13 experience pages; one Organization entity linked by `@id` | 11 of 13 have none |
-| S7 | Auto-generate `sitemap.xml` from the generator with real dates; add `llms.txt` | Hand-kept sitemap with identical dates |
+| S7 ☑ (27 Dec) | Auto-generate `sitemap.xml` from the generator with real dates; add `llms.txt` | Hand-kept sitemap with identical dates |
 | S8 | Delete public leftovers: old hero videos (14–15 MB each), logo_v*.svg, old data/*.json, config.js | Clutter and wasted bandwidth |
 
 ## Phase 3: content (from mid-December, two posts a week)

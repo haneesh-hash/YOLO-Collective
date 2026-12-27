@@ -52,10 +52,10 @@ for i,p in enumerate(BL):
         try:body=json.loads(body)
         except Exception:body=[body]
     if p.get('page'):  # standalone post page (p_95posts.py): link to it, keep it out of the in-page reader
-        bi+=f'''<a href="{E(p['page'])}"{feat} data-cat="{E(c)}"><div class="im">{img(k,p.get('imageAlt') or p['title'],sizes=CARD)}<span class="chip">{E(c)}</span></div><div class="bd"><span class="m"><span>{E(p['date'])}</span><span>{E(p['readTime'])}</span></span><h3>{E(p['title'])}</h3><p>{E(p['excerpt'][:170])}…</p><span class="go2">Read →</span></div></a>'''
+        bi+=f'''<a href="{E(p['page'])}"{feat} data-cat="{E(c)}"><div class="im">{img(k,p.get('imageAlt') or p['title'],sizes=FEATC if i==0 else CARD)}<span class="chip">{E(c)}</span></div><div class="bd"><span class="m"><span>{E(p['date'])}</span><span>{E(p['readTime'])}</span></span><h3>{E(p['title'])}</h3><p>{E(p['excerpt'][:170])}…</p><span class="go2">Read →</span></div></a>'''
         continue
     PJ.append({'id':p['id'],'title':p['title'],'category':c,'date':p['date'],'readTime':p['readTime'],'img':(srcset(k),f'{IMGREL}/{k}.webp')[1],'alt':p.get('imageAlt') or p['title'],'body':body})
-    bi+=f'''<a href="#story-{E(str(p['id']))}" data-id="{E(str(p['id']))}"{feat} data-cat="{E(c)}"><div class="im">{img(k,p.get('imageAlt') or p['title'],sizes=CARD)}<span class="chip">{E(c)}</span></div><div class="bd"><span class="m"><span>{E(p['date'])}</span><span>{E(p['readTime'])}</span></span><h3>{E(p['title'])}</h3><p>{E(p['excerpt'][:170])}…</p><span class="go2">Read →</span></div></a>'''
+    bi+=f'''<a href="#story-{E(str(p['id']))}" data-id="{E(str(p['id']))}"{feat} data-cat="{E(c)}"><div class="im">{img(k,p.get('imageAlt') or p['title'],sizes=FEATC if i==0 else CARD)}<span class="chip">{E(c)}</span></div><div class="bd"><span class="m"><span>{E(p['date'])}</span><span>{E(p['readTime'])}</span></span><h3>{E(p['title'])}</h3><p>{E(p['excerpt'][:170])}…</p><span class="go2">Read →</span></div></a>'''
 fb='<div class="fbar rv" data-filter="bl" data-count="blcnt" data-one="story" data-many="stories"><button aria-pressed="true" data-c="all">All</button>'+''.join(f'<button aria-pressed="false" data-c="{E(c)}">{E(c)}</button>' for c in cats)+'</div>'
 b=hero('blog_hero','A jeep on a high mountain road under bare peaks','Journal','Stories from the mountains',
  'Guides, field notes and honest advice from the people who live and work in these valleys.','',True,crumb(('Home','index.html'),('Journal',None)),('70%','60%'))

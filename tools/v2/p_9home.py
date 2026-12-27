@@ -52,16 +52,17 @@ if PROD:
     h=h.replace('<div class="big" aria-hidden="true">YOLO</div>','<div class="big" aria-hidden="true" >'+BIGLOGO+'</div>')
     h,nq=re.subn(r'<section aria-labelledby="gh"[^>]*>.*?</section>\n*','',h,count=1,flags=re.S)
     assert nq==1 and 'Sample only' not in h
-    h=h.replace('</head>','<style>'+open(S+'/app.css').read()+'</style>'+APPHEAD+DOMEFIX+'<noscript><style>.pre .hero .sub,.pre .bk,.pre .wc,.pre .proof,.pre .eyebrow,.pre .hcard,.pre .hero h1 .ln>span,.rv{opacity:1!important;transform:none!important}</style></noscript></head>',1)
+    h=h.replace('</head>','<style>'+open(S+'/app.css').read()+'</style>'+APPHEAD+DOMEFIX+'<noscript><style>.pre .hero .sub,.pre .bk,.pre .wc,.pre .proof,.pre .eyebrow,.pre .hcard,.pre .hero h1 .ln>span,.rv{opacity:1!important;transform:none!important}.pre .hero .copy{visibility:visible!important}</style></noscript></head>',1)
     # log dates guests wanted while the domes are closed (runs after the page's own change handlers)
     DATESEEN="""<script>(()=>{const seen=new Set();['w','ci','co'].forEach(i=>{const x=document.getElementById(i);x&&x.addEventListener('change',()=>setTimeout(()=>{const m=document.getElementById('msg'),w=document.getElementById('w'),c=document.getElementById('ci').value;if(window.yoloTrack&&m&&w&&w.value==='28012'&&/close/.test(m.textContent)&&!seen.has(c)){seen.add(c);yoloTrack('dates_unavailable',{stay:'Outdoors Jispa',checkin:c,checkout:document.getElementById('co').value})}}))})})()</script>"""
     assert 'id="msg"' in h and 'id="w"' in h
     h=h.replace('</body>',tabbar('index','#book','#top')+f'\n<script src="{TRK}" defer></script><script src="{AJS}" defer></script>\n{DATESEEN}\n</body>',1)
     # real src/srcset in the HTML so the browser starts the hero download before any script runs
+    WIDE=PH3+'(min-width:1320px) 634px, (min-width:900px) 45vw, 100vw';HALF=PH3+'(min-width:1320px) 311px, (min-width:900px) 22vw, 100vw'  # the four-column card grid
     for k in ['hero','outdoors','social','homes','night']:
         t=f'<img data-i="{k}"';assert h.count(t)==1,k
-        n=HIMG.get(k,'home_'+k);h=h.replace(t,f'<img src="{IMGREL}/{n}.jpg" srcset="{srcset(n)}" sizes="100vw"'+('' if k=='hero' else ' loading="lazy"')+f' decoding="async" data-i="{k}"')
-    t='<img src="${IMG[d[2]]}"';assert h.count(t)==1;h=h.replace(t,'<img loading="lazy" decoding="async" src="${IMG[d[2]]}" srcset="${SS[d[2]]||\'\'}" sizes="(min-width:900px) 30vw, 75vw"')
+        n=HIMG.get(k,'home_'+k);sz={'outdoors':WIDE,'social':HALF,'homes':WIDE}.get(k,'100vw');h=h.replace(t,f'<img src="{IMGREL}/{n}.jpg" srcset="{srcset(n)}" sizes="{sz}"'+('' if k=='hero' else ' loading="lazy"')+f' decoding="async" data-i="{k}"')
+    t='<img src="${IMG[d[2]]}"';assert h.count(t)==1;h=h.replace(t,'<img loading="lazy" decoding="async" src="${IMG[d[2]]}" srcset="${SS[d[2]]||\'\'}" sizes="(min-width:528px) 380px, 72vw"')
     # ---- WINTERYOLO coupon card above the booking form (display only; the code itself lives in Stayflexi).
     # Removes itself from 1 Mar 2027 IST before first paint, so it never flashes or shifts the layout.
     # Wording avoids implying Jispa dome stays during the mid-Jan to end-Feb closure.
@@ -77,6 +78,8 @@ if PROD:
 .wc button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;grid-area:1/2}
 .wc+.bk{margin-top:14px}
 .pre .wc{opacity:0;transform:translateY(16px)}
+/* the block grows upwards while the page is still arriving; everything in it is invisible until .pre goes, so keep it out of layout-shift too */
+.pre .hero .copy{visibility:hidden}
 /* quicker entrance: the booking form is usable in under a second instead of ~1.5s */
 .go .hero .sub,.go .bk,.go .proof,.go .eyebrow,.go .hcard,.go .wc{transition-duration:.7s;transition-delay:.15s}.go .wc{transition-property:opacity,transform;transition-timing-function:var(--ease)}
 @media(max-width:999px){.wc{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:10px;margin-top:16px;padding:5px 5px 5px 14px;font-size:14px;white-space:nowrap}.wc .s,.wc .l1,.wc .k{display:none}.wc .l2{display:inline}.wc .l2 b{color:var(--warm-l);font-weight:600}.wc button{min-height:36px;padding:0 10px;font-size:12px;letter-spacing:.08em}.wc+.bk{margin-top:10px}}

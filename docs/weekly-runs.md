@@ -10,7 +10,7 @@ Site: https://theyolocollective.com, repo /Users/haneesh/yolowebsite26 (GitHub h
 
 ## How the site is built
 - The pages are generated. Edit only tools/v2/ (gen.py, p_*.py, site.css/js, track.js, src/) and data/, then build with `PROD=1 python3 tools/v2/gen.py` from the worktree root. Never hand-edit the root .html files.
-- Journal posts are built by tools/v2/p_95posts.py (copy the pattern of the three existing posts: at-a-glance table, first-hand advice, visible FAQ, "Updated" date, byline "By The YOLO Collective team, Jispa and Manali"). Add each new post to sitemap.xml and link it from blog.html and from the related stay/experience pages.
+- Journal posts are built by tools/v2/p_95posts.py (copy the pattern of the three existing posts: at-a-glance table, first-hand advice, visible FAQ, "Updated" date, byline "By The YOLO Collective team, Jispa and Manali"). sitemap.xml is written by the build (do not edit it by hand; commit tools/v2/sitemap-dates.json with it). Add each new post to llms.txt and link it from blog.html and from the related stay/experience pages.
 - After changing CSS or JS, bump VER in gen.py.
 - Facts confirmed by the owner: Gumbok Rangan 5,520 m, about 63 km / 3.5 h from Jispa; Outdoors check-in 1:00 PM, check-out 11:00 AM; Jispa domes closed mid-January to end of February; phone/WhatsApp +91 98161 52788; main Instagram @the.yolo.collective, Outdoors @yolo.outdoors; Google ratings Outdoors 4.1 (270), Social 4.3 (367); Homes Manali 4.9 (87, Google and Booking.com). YOLO Homes Kasol is off the site for now: never mention or link it. Do not invent prices, distances or claims; if unsure, check the existing pages or leave it out and list it as a question.
 - Write plainly, like a local host. No em dashes, no hype words.
