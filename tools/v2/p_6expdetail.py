@@ -111,7 +111,7 @@ EXFAQ={'experience-gompa.html':[
 ]}
 EXFAQ.update({
  'experience-manali-jispa.html':[
-  ('How far is Manali from Jispa?',['About 140 km by road, 4 to 5 hours of driving through the Atal Tunnel, Sissu, Tandi and Keylong, plus stops.']),
+  ('How far is Manali from Jispa?',['About '+MANALI_JISPA_KM+' by road, '+MANALI_JISPA_TIME+' of driving through the Atal Tunnel, Sissu, Tandi and Keylong, plus stops.']),
   ('Can I do Beyond the Tunnel in winter?',['Yes. The Atal Tunnel keeps the road open on most days, though snow can close it for a day or two. We check the road board every morning, and Jispa is closed from mid-January to the end of February. See our Lahaul in Winter trip for the 3 and 4 day winter version.']),
   ('Do I need a 4x4?',['In summer any car makes it to Jispa. In winter regular cars need snow chains, and only 4x4 vehicles are allowed on the Shinku La road.']),
   ('What is included in the price?',['A dome night with breakfast and dinner, a guide, and either our 4x4 or our lead vehicle for your own car. Prices are per person, twin sharing, plus taxes.']),

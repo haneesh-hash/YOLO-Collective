@@ -81,9 +81,9 @@ if PROD:
 .go .hero .sub,.go .bk,.go .proof,.go .eyebrow,.go .hcard,.go .wc{transition-duration:.7s;transition-delay:.15s}.go .wc{transition-property:opacity,transform;transition-timing-function:var(--ease)}
 @media(max-width:999px){.wc{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:10px;margin-top:16px;padding:5px 5px 5px 14px;font-size:14px;white-space:nowrap}.wc .s,.wc .l1,.wc .k{display:none}.wc .l2{display:inline}.wc .l2 b{color:var(--warm-l);font-weight:600}.wc button{min-height:36px;padding:0 10px;font-size:12px;letter-spacing:.08em}.wc+.bk{margin-top:10px}}
 /* phones: size the photo from the screen height so the whole booking form, button included, sits above the tab bar.
-   The text block overlaps the photo by 150px; 479px / 376px = text stack (with / without the subtitle) + tab bar. */
-@media(max-width:899px){.hbg{height:max(220px,calc(100svh - 479px - env(safe-area-inset-bottom)));min-height:0}}
-@media(max-width:899px) and (max-height:899px){.hero .sub{display:none}.hbg{height:max(220px,calc(100svh - 376px - env(safe-area-inset-bottom)))}}
+   The text block overlaps the photo by 150px; 503px / 400px = text stack (with / without the subtitle) + tab bar. */
+@media(max-width:899px){.hbg{height:max(220px,calc(100svh - 503px - env(safe-area-inset-bottom)));min-height:0}}
+@media(max-width:899px) and (max-height:899px){.hero .sub{display:none}.hbg{height:max(220px,calc(100svh - 400px - env(safe-area-inset-bottom)))}}
 /* tap size: the coupon copy button is a real control */
 @media(max-width:999px){.wc{padding:3px 3px 3px 14px}.wc button{min-height:44px}}
 /* 320px phones: coupon and date fields fit inside the screen */
@@ -108,5 +108,11 @@ b.addEventListener('click',()=>{if(navigator.clipboard&&window.isSecureContext)n
     h=h.replace('</head>',COUPON_CSS+'</head>',1)
     # headline reads "Live your adventure" to screen readers and search engines, not "Live youradventure"
     t='<span>Live your</span></span><span class="ln">';assert h.count(t)==1;h=h.replace(t,'<span>Live your</span></span> <span class="ln">')
+    # trust line under the booking bar (plan item F7). No figures: the owner has not settled which Outdoors rating to quote.
+    t='<b>₹10,000</b> a night</span>';assert h.count(t)==1
+    h=h.replace(t,t+'<span class="pr">Google reviews: <a href="'+GMAPS['outdoors']+'" target="_blank" rel="noopener" data-gmaps="outdoors">Outdoors</a> · <a href="'+GMAPS['social']+'" target="_blank" rel="noopener" data-gmaps="social">Social</a></span>')
+    # the same footer as every other page (phone, email, Google reviews)
+    h,nf=re.subn(r'(?s)<footer>.*?</footer>',lambda _:FOOT,h);assert nf==1
+    h=h.replace('</head>','<style>.proof a{color:#fff}@media(min-width:900px){footer .cols{grid-template-columns:repeat(4,1fr)}}</style></head>',1)
     assert '{{' not in h and 'noindex' not in h
     open(O+'/index.html','w').write(h)

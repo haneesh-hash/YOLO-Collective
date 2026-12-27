@@ -13,6 +13,7 @@ IG_OUTDOORS = 'https://www.instagram.com/yolo.outdoors/'
 
 # --- Jispa and the road (owner / journal posts / road status page) ---
 JISPA_ALT = '3,200 m'
+JISPA_GEO = (32.64, 77.18)          # same point as the footer and the road status page
 MANALI_JISPA_KM = '92 km'
 MANALI_JISPA_TIME = '3 to 4 hours'
 MANALI_KEYLONG_KM = '71 km'
@@ -47,4 +48,7 @@ FIXES = [
     ('4,950m', SURAJ_TAL_M.replace(' ', '')),  # every remaining 4,950m on the site is Suraj Tal
     ('approximately 140 km from Manali', 'about ' + MANALI_JISPA_KM + ' from Manali'),
     ('Jispa is 140km from Manali', 'Jispa is ' + MANALI_JISPA_KM + ' from Manali'),
+    ('Baralacha La (4,800 m)', 'Baralacha La (' + BARALACHA_M + ')'),
+    ('5,100m', SHINKU_LA_M.replace(' ', '')),  # every 5,100 on the old pages is Shinku La
+    ('5,100 metres', '5,091 metres'),
 ]

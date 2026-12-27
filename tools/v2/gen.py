@@ -2,7 +2,7 @@ from urllib.parse import quote
 import os,re,json,shutil,html
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(S));A=R+'/assets/images'
-PROD=os.environ.get('PROD')=='1';VER='13'
+PROD=os.environ.get('PROD')=='1';VER='14'
 if PROD:O=os.environ.get('OUT',R);IMGREL='assets/images/v2';FONTREL='assets/fonts';CSS='v2.css?v='+VER;JS='v2.js?v='+VER;TRK='v2-track.js?v='+VER;ACSS='v2-app.css?v='+VER;AJS='v2-app.js?v='+VER
 else:O=R+'/.claude/v2-sample/site';IMGREL='img';FONTREL='fonts';CSS='site.css';JS='site.js';TRK='';ACSS='app.css';AJS='app.js'
 os.makedirs(O+'/'+IMGREL,exist_ok=True)
@@ -165,6 +165,34 @@ APPHEAD='<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" 
 FBFACES=r'''@font-face{font-family:"Outfit fb";font-weight:100 450;src:local(Arial),local(Helvetica);size-adjust:98%;ascent-override:102%;descent-override:26.5%;line-gap-override:0%}@font-face{font-family:"Outfit fb";font-weight:451 900;src:local(Arial),local(Helvetica);size-adjust:94%;ascent-override:106%;descent-override:27.5%;line-gap-override:0%}@font-face{font-family:"Inter fb";font-weight:100 900;src:local(Arial),local(Helvetica);size-adjust:106.5%;ascent-override:91%;descent-override:22.5%;line-gap-override:0%}'''
 # GA4: the dataLayer stub and config run at once (early events are queued); the 185 KB gtag.js itself loads after the page has finished loading and the browser is idle
 GA="""<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6RE836G3BX');addEventListener('load',function(){(window.requestIdleCallback||function(f){setTimeout(f,200)})(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-6RE836G3BX';document.head.appendChild(s)},{timeout:4000})});</script>"""
+LODGING={'LodgingBusiness','Campground','Hostel'}
+# One structured-data entry per property, on its own page only (plan item F6). The guides and the homepage described the same
+# stays again, and Kasol described one that is off the site (F4).
+STAY_LD={'outdoors.html':{'@type':['LodgingBusiness','Campground'],'geo':{'@type':'GeoCoordinates','latitude':JISPA_GEO[0],'longitude':JISPA_GEO[1]},'checkinTime':'13:00'},
+ 'social.html':{'@type':'Hostel','name':'YOLO Social Old Manali','priceRange':'$','checkinTime':'13:00'},  # 1 PM, as the page's own FAQ says
+ 'homes-manali.html':{'@type':'LodgingBusiness'}}
+NO_STAY_LD={'index.html','jispa.html','manali.html','kasol.html'}
+LD_RE=re.compile(r'(?s)<script type="application/ld\+json">(.*?)</script>')
+def _nodes(d):return d['@graph'] if isinstance(d,dict) and '@graph' in d else d if isinstance(d,list) else [d]
+def one_stay(fn,x):
+    """Take the old stay entries out of a head tag; returns '' when nothing else is left in it."""
+    m=LD_RE.fullmatch(x)
+    if not m or fn not in NO_STAY_LD|set(STAY_LD):return x
+    d=json.loads(m.group(1));keep=[o for o in _nodes(d) if o.get('@type') not in LODGING]
+    if len(keep)==len(_nodes(d)):return x
+    if not keep:return ''
+    d={**d,'@graph':keep} if isinstance(d,dict) else keep
+    return '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False)+'</script>'
+def stay_ld(fn,s):
+    """The page's two old entries merged into one, with the corrections in STAY_LD and LD_PATCH."""
+    o={}
+    for m in LD_RE.finditer(s):
+        for n in _nodes(json.loads(m.group(1))):
+            if n.get('@type') in LODGING:o.update({k:v for k,v in n.items() if k!='aggregateRating' or k not in o})
+    o['telephone']='+'+WA_NUMBER
+    for p in list(LD_PATCH.get(fn,{}).values())[:1]:o.update({k:({**o.get(k,{}),**v} if isinstance(v,dict) else v) for k,v in p.items()})
+    o.update(STAY_LD[fn]);o['@id']='https://theyolocollective.com/'+fn+'#lodging';o['parentOrganization']={'@id':'https://theyolocollective.com/#organization','@type':'Organization','name':'The YOLO Collective','url':'https://theyolocollective.com/'}
+    return o
 def oldhead(fn,title,desc):
     """Keep the live page's SEO: title, description, social tags, canonical, structured data."""
     s=mainfile(fn)
@@ -205,6 +233,8 @@ def oldhead(fn,title,desc):
                         o[k]=old+[i for i in v if i not in old]
             return m.group(1)+json.dumps(d,ensure_ascii=False)+m.group(3)
         out=[patch(x) for x in out]
+    out=[y for y in (one_stay(fn,x) for x in out) if y]
+    if fn in STAY_LD:out.append('<script type="application/ld+json">'+json.dumps(stay_ld(fn,s),ensure_ascii=False)+'</script>')
     if fn in EXTRA_LD:out+=['<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in (EXTRA_LD[fn] if isinstance(EXTRA_LD[fn],list) else [EXTRA_LD[fn]])]
     out=[x.replace('property="twitter:','name="twitter:') for x in out]  # X/Twitter reads name=, some old pages used property=
     if not any('twitter:card' in x for x in out):
@@ -272,7 +302,8 @@ EXTRA_LD.update({
  'work-with-us.html':{'@context':'https://schema.org','@type':'WebPage','name':'Work with The YOLO Collective','url':'https://theyolocollective.com/work-with-us.html','publisher':ORG},
  'blog.html':{'@context':'https://schema.org','@type':'Blog','name':'YOLO Journal: stories and road notes from the Himalayas','url':'https://theyolocollective.com/blog.html','publisher':ORG},
 })
-HEADFIX={'outdoors.html':[('"checkinTime": "14:00"','"checkinTime": "13:00"'),('"checkinTime": "12:00"','"checkinTime": "13:00"')],  # check-in is 1 PM (owner, 6 Dec 2026)
+HEADFIX={'experience-stargazing.html':[('"latitude": "32.645"',f'"latitude": "{JISPA_GEO[0]}"'),('"longitude": "77.157"',f'"longitude": "{JISPA_GEO[1]}"')],
+ 'outdoors.html':[('"checkinTime": "14:00"','"checkinTime": "13:00"'),('"checkinTime": "12:00"','"checkinTime": "13:00"')],  # check-in is 1 PM (owner, 6 Dec 2026)
  'homes-hub.html':[('YOLO Homes Kasol &amp; Manali','YOLO Homes Manali'),('YOLO Homes Kasol & Manali','YOLO Homes Manali')]}
 # Google Maps listings (Google Business Profiles) found on 2026-12-04. Neither YOLO Homes had a listing then.
 GMAPS={'outdoors':'https://maps.google.com/?cid=3920631386342378305','social':'https://maps.google.com/?cid=14817072646108475311'}
@@ -324,7 +355,7 @@ def page(fn,title,desc,active,body,book='index.html#book',cls='',plan=None):
 # ---------- components ----------
 def hero(k,alt,eyebrow,h1,sub,extra='',short=False,crumb='',wx=None):
     st=f' style="--wx:{wx[0]};--wy:{wx[1]}"' if wx else ''
-    return f'<section class="ph{" short" if short else ""}"{st} aria-labelledby="h1"><div class="bg" data-par>{img(k,alt,True)}</div><div class="in">{crumb}<p class="eyebrow">{eyebrow}</p><h1 id="h1"><span class="gt">{h1}</span></h1><p class="sub">{sub}</p>{extra}</div></section>'
+    return f'<section class="ph{" short" if short else ""}{" stay" if 'class="bk' in extra else ""}"{st} aria-labelledby="h1"><div class="bg" data-par>{img(k,alt,True)}</div><div class="in">{crumb}<p class="eyebrow">{eyebrow}</p><h1 id="h1"><span class="gt">{h1}</span></h1><p class="sub">{sub}</p>{extra}</div></section>'
 def crumb(*p):return '<p class="crumb">'+' / '.join(f'<a href="{u}">{t}</a>' if u else t for t,u in p)+'</p>'
 def facts(*f):return '<div class="facts">'+''.join(f'<div><span>{a}</span><b>{b}</b></div>' for a,b in f)+'</div>'
 def bk(hotel=None):

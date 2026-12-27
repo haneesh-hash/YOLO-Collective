@@ -26,16 +26,16 @@ Small, safe fixes; each one is a scheduled "improvement" run or can be done in o
 
 | ID | Fix | Why |
 |---|---|---|
-| F1 ☑ part 1 (9 Dec) | **One facts sheet** (`tools/v2/facts.py`): heights, distances, times, seasons, check-in time, Instagram handles, map points. Every page reads from it | Gumbok Rangan is ~4,000, ~5,000 and 5,520 m on different pages; Suraj Tal is listed higher than Baralacha La; Jispa is "140 km" from Manali in one place and 92 in another. **Part 1 done 9 Dec:** `tools/v2/facts.py` exists and gen.py reads it; Suraj Tal, Jispa distance and Keylong distance fixed. **Remaining:** make the other pages read the sheet instead of typed numbers (92 km, 3,200 m, phone, handles on posts and road page) (Deepak Tal and Suraj Tal heights settled 10 Dec) |
+| F1 ☑ part 1 (9 Dec) | **One facts sheet** (`tools/v2/facts.py`): heights, distances, times, seasons, check-in time, Instagram handles, map points. Every page reads from it | Gumbok Rangan is ~4,000, ~5,000 and 5,520 m on different pages; Suraj Tal is listed higher than Baralacha La; Jispa is "140 km" from Manali in one place and 92 in another. **Part 1 done 9 Dec:** `tools/v2/facts.py` exists and gen.py reads it; Suraj Tal, Jispa distance and Keylong distance fixed. **Remaining:** make the other pages read the sheet instead of typed numbers (92 km, 3,200 m, phone, handles on posts and road page) (Deepak Tal and Suraj Tal heights settled 10 Dec). **27 Dec:** remaining wrong figures corrected (Shinku La 5,091 m, Baralacha La 4,890 m, Manali to Jispa 92 km); pages still hold some typed numbers, but these figures now agree |
 | F2 ☑ (16 Dec) | **Gumbok Rangan page**: correct itinerary (via Darcha and Shinku La, real drive times), a 50-word answer at the top, author and "updated" date, links from jispa, outdoors and the homepage | Biggest search page (6,468 impressions, position 11.5) |
 | F3 ☑ (23 Dec) | **Remove hidden FAQ data** on jispa, manali and kasol, or show those FAQs on the page | Google's rules: data must match what visitors see; some answers are wrong |
-| F4 | **Remove leftover Kasol stay data** (kasol.html lodging markup, About text, old journal "crypto accepted at Kasol" post) | Kasol Homes is off the site |
-| F5 | **Homes Manali rating 4.9 · 87**: name the source or remove it | No source; Google listings only exist for Outdoors and Social |
-| F6 | **Outdoors map point** (32.53 → about 32.645 N) and one entity per property in the structured data | Duplicate and contradictory business data confuses Google |
-| F7 | **Homepage trust**: a "4.1 ★ on Google · 270 reviews" line below the hero (not in the booking bar), the full footer with phone, email and Google reviews | Visual audit: the homepage has no proof at all |
-| F8 | **Outdoors reels**: clip them so they cannot widen the page on phones while loading | Page jumps to 1,372 px wide for 2–3 s |
-| F9 | **Booking button visible on phones** on Outdoors and Social (shrink the fact grid) | Button sits under the tab bar on a 375×812 screen |
-| F10 | Small bugs: Ladakh circuit WhatsApp text cut off by "&", "12 adventures" → 13, emoji and run-on bullets on experience pages, Instagram handle mismatch on contact.html, check-in time 12:00 vs 14:00 | Polish |
+| F4 ☑ (27 Dec) | **Remove leftover Kasol stay data** (kasol.html lodging markup, About text, old journal "crypto accepted at Kasol" post) | Kasol Homes is off the site |
+| F5 ☑ (label added after the 6 Dec answer; checked 27 Dec) | **Homes Manali rating 4.9 · 87**: name the source or remove it | No source; Google listings only exist for Outdoors and Social |
+| F6 ☑ (27 Dec) | **Outdoors map point** (32.53 → about 32.645 N) and one entity per property in the structured data | Duplicate and contradictory business data confuses Google |
+| F7 ☑ (27 Dec, links only: no rating figure until the owner settles it) | **Homepage trust**: a "4.1 ★ on Google · 270 reviews" line below the hero (not in the booking bar), the full footer with phone, email and Google reviews | Visual audit: the homepage has no proof at all |
+| F8 ☑ (reels are tap to play; clipping not tested with the live Instagram embed, 27 Dec) | **Outdoors reels**: clip them so they cannot widen the page on phones while loading | Page jumps to 1,372 px wide for 2–3 s |
+| F9 ☑ (27 Dec) | **Booking button visible on phones** on Outdoors and Social (shrink the fact grid) | Button sits under the tab bar on a 375×812 screen |
+| F10 ☑ (27 Dec) | Small bugs: Ladakh circuit WhatsApp text cut off by "&", "12 adventures" → 13, emoji and run-on bullets on experience pages, Instagram handle mismatch on contact.html, check-in time 12:00 vs 14:00 | Polish |
 
 ## Phase 2: speed and structure (weeks of 14 and 21 Dec)
 

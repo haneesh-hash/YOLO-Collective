@@ -234,3 +234,13 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - I left the Family & Friends dome as it is. The new text says "King bed", but the website says this room has a double and a single bed, and the photo can't show the bed size.
 - I left the Cottage as it is. The new text says the window looks onto a snowy valley, but the photo shows a rocky slope and parked cars, not snow.
 - Pages: homes-manali.html, manali.html, outdoors.html.
+
+### 2026-12-27: the open Phase 1 fixes in one batch (F1 figures, F4, F6, F7, F9, F10)
+
+- **Booking button on phones (F9):** on Outdoors, Social and Homes Manali it sat under the tab bar. Phones under 900 px tall now get a tighter fact grid without the sub-line; the homepage photo is 24 px shorter. At 375x667 and 375x812 the whole button is above the tab bar.
+- **Homepage (F7):** "Google reviews: Outdoors · Social" links under the booking form, and the same footer as every other page (phone, email, reviews). No rating figure: the owner has not settled which Outdoors rating to quote.
+- **Structured data (F6, F4):** one entry per stay, on its own page, instead of two; the extra stay entries on the homepage, Jispa, Manali and Kasol pages are gone. Outdoors map point is 32.64, 77.18 (was 32.53, 77.16). Social check-in is 1 PM, as its FAQ says (was 14:00).
+- **Kasol (F4):** About no longer says we have homes in the Parvati Valley (the 2019 timeline entry stays). The journal story on paying with cryptocurrency is removed, as the plan says.
+- **Figures (F1, F10):** Shinku La 5,091 m, Baralacha La 4,890 m, Manali to Jispa 92 km (one FAQ said 140).
+- Checked in headless Chrome, all sitemap pages and the 404 page at 375 and 1280 px, outside services blocked: no sideways scroll, broken images, script errors or invalid JSON-LD. Not checked: a real iPhone, a live Stayflexi booking, Instagram embeds.
+- Measure (from 8 Jan): booking_click from phones on outdoors.html, social.html and the homepage; baseline 177 booking clicks in the 28 days to 26 Dec.

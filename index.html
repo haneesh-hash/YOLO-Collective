@@ -13,62 +13,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/svg+xml" href="logo.svg?v=1771706725" />
 <link rel="canonical" href="https://theyolocollective.com/" />
-<script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@graph": [
-                    {
-                        "@type": "Organization",
-                        "@id": "https://theyolocollective.com/#organization",
-                        "name": "The YOLO Collective",
-                        "url": "https://theyolocollective.com",
-                        "logo": "https://theyolocollective.com/logo.svg",
-                        "contactPoint": {
-                            "@type": "ContactPoint",
-                            "telephone": "+919816152788",
-                            "contactType": "customer service"
-                        },
-                        "sameAs": ["https://www.instagram.com/the.yolo.collective"]
-                    },
-                    {
-                        "@type": "WebSite",
-                        "@id": "https://theyolocollective.com/#website",
-                        "url": "https://theyolocollective.com",
-                        "name": "The YOLO Collective | Curated Stays and Experiences",
-                        "publisher": {
-                            "@id": "https://theyolocollective.com/#organization"
-                        }
-                    },
-                    {
-                        "@type": "BreadcrumbList",
-                        "itemListElement": [
-                            {
-                                "@type": "ListItem",
-                                "position": 1,
-                                "name": "Home",
-                                "item": "https://theyolocollective.com/"
-                            }
-                        ]
-                    },
-                    {
-                        "@type": "LodgingBusiness",
-                        "@id": "https://theyolocollective.com/#lodging",
-                        "name": "The YOLO Collective",
-                        "description": "Experience the pulse of the Himalayas with The YOLO Collective. Choose from social hostels in Manali, luxury glamping in Jispa, or riverside retreats in Kasol.",
-                        "url": "https://theyolocollective.com",
-                        "telephone": "+919816152788",
-                        "image": "https://theyolocollective.com/assets/images/IMG_3229.webp",
-                        "priceRange": "$$",
-                        "address": {
-                            "@type": "PostalAddress",
-                            "addressLocality": "Manali",
-                            "addressRegion": "Himachal Pradesh",
-                            "addressCountry": "IN"
-                        }
-                    }
-                ]
-            }
-        </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://theyolocollective.com/#organization", "name": "The YOLO Collective", "url": "https://theyolocollective.com", "logo": "https://theyolocollective.com/logo.svg", "contactPoint": {"@type": "ContactPoint", "telephone": "+919816152788", "contactType": "customer service"}, "sameAs": ["https://www.instagram.com/the.yolo.collective"]}, {"@type": "WebSite", "@id": "https://theyolocollective.com/#website", "url": "https://theyolocollective.com", "name": "The YOLO Collective | Curated Stays and Experiences", "publisher": {"@id": "https://theyolocollective.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://theyolocollective.com/"}]}]}</script>
 <style>
 @font-face{font-family:Inter;font-weight:300 800;font-display:swap;src:url(assets/fonts/inter-400-latin.woff2) format('woff2')}@font-face{font-family:Outfit;font-weight:100 900;font-display:swap;src:url(assets/fonts/outfit-300-latin.woff2) format('woff2')}@font-face{font-family:"Outfit fb";font-weight:100 450;src:local(Arial),local(Helvetica);size-adjust:98%;ascent-override:102%;descent-override:26.5%;line-gap-override:0%}@font-face{font-family:"Outfit fb";font-weight:451 900;src:local(Arial),local(Helvetica);size-adjust:94%;ascent-override:106%;descent-override:27.5%;line-gap-override:0%}@font-face{font-family:"Inter fb";font-weight:100 900;src:local(Arial),local(Helvetica);size-adjust:106.5%;ascent-override:91%;descent-override:22.5%;line-gap-override:0%}
 :root{--sky:#74ACDF;--sky-d:#5A95C4;--sky-l:#A3CAEA;--glow:rgba(116,172,223,.35);--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.55);--glass:rgba(255,255,255,.045);--g:20px;--max:1280px;--ease:cubic-bezier(.16,1,.3,1)}
@@ -421,6 +366,15 @@ footer .big .biglogo .l{stroke:rgba(116,172,223,.9);filter:drop-shadow(0 0 18px 
  .ph .crumb,.ph .eyebrow,.ph .sub{text-shadow:0 1px 12px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
  .ph .crumb,.ph .crumb a{color:rgba(255,255,255,.82)}
 }
+/* stay pages on phones: a tighter fact grid and no sub-line, so the booking button sits above the tab bar (plan item F9) */
+@media(max-width:999px) and (max-height:899px) and (min-height:501px){
+ .ph.stay{padding-top:96px;padding-bottom:calc(16px + 66px + env(safe-area-inset-bottom));min-height:100svh}
+ .ph.stay .sub{display:none}
+ .ph.stay .facts{margin-top:18px}
+ .ph.stay .facts>div{padding:8px 12px}
+ .ph.stay .facts b{display:block;font-size:15px;line-height:1.3;letter-spacing:0}
+}
+@media(max-width:999px) and (max-height:700px) and (min-height:501px){.ph.stay .crumb{display:none}.ph.stay{padding-top:84px}}
 /* phone on its side: a slimmer bar with icon and label side by side */
 @media(max-width:999px) and (max-height:500px){
  body{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
@@ -486,9 +440,9 @@ footer .big .biglogo .l{stroke:rgba(116,172,223,.9);filter:drop-shadow(0 0 18px 
 .go .hero .sub,.go .bk,.go .proof,.go .eyebrow,.go .hcard,.go .wc{transition-duration:.7s;transition-delay:.15s}.go .wc{transition-property:opacity,transform;transition-timing-function:var(--ease)}
 @media(max-width:999px){.wc{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:10px;margin-top:16px;padding:5px 5px 5px 14px;font-size:14px;white-space:nowrap}.wc .s,.wc .l1,.wc .k{display:none}.wc .l2{display:inline}.wc .l2 b{color:var(--warm-l);font-weight:600}.wc button{min-height:36px;padding:0 10px;font-size:12px;letter-spacing:.08em}.wc+.bk{margin-top:10px}}
 /* phones: size the photo from the screen height so the whole booking form, button included, sits above the tab bar.
-   The text block overlaps the photo by 150px; 479px / 376px = text stack (with / without the subtitle) + tab bar. */
-@media(max-width:899px){.hbg{height:max(220px,calc(100svh - 479px - env(safe-area-inset-bottom)));min-height:0}}
-@media(max-width:899px) and (max-height:899px){.hero .sub{display:none}.hbg{height:max(220px,calc(100svh - 376px - env(safe-area-inset-bottom)))}}
+   The text block overlaps the photo by 150px; 503px / 400px = text stack (with / without the subtitle) + tab bar. */
+@media(max-width:899px){.hbg{height:max(220px,calc(100svh - 503px - env(safe-area-inset-bottom)));min-height:0}}
+@media(max-width:899px) and (max-height:899px){.hero .sub{display:none}.hbg{height:max(220px,calc(100svh - 400px - env(safe-area-inset-bottom)))}}
 /* tap size: the coupon copy button is a real control */
 @media(max-width:999px){.wc{padding:3px 3px 3px 14px}.wc button{min-height:44px}}
 /* 320px phones: coupon and date fields fit inside the screen */
@@ -497,7 +451,7 @@ footer .big .biglogo .l{stroke:rgba(116,172,223,.9);filter:drop-shadow(0 0 18px 
 @media(max-width:899px) and (max-height:640px){.hero .eyebrow{display:none}.hero h1{font-size:clamp(34px,11vw,44px);line-height:.95}.hbg{height:max(150px,calc(100svh - 340px - env(safe-area-inset-bottom)))}.wc{margin-top:10px}.wc+.bk{margin-top:8px}}
 /* phone on its side: eyebrow and coupon step aside, the form lays out in one row */
 @media(max-width:999px) and (max-height:500px) and (min-width:560px){.hero .eyebrow,.hero .wc{display:none}.hero h1{font-size:clamp(26px,4.4vw,34px)}.hero h1 .ln{display:inline-block}.hero .copy{margin-top:-60px}.hbg{height:200px}.bk{grid-template-columns:1fr 1.7fr auto}.bk .btn{min-height:44px;padding:0 20px}}
-</style></head>
+</style><style>.proof a{color:#fff}@media(min-width:900px){footer .cols{grid-template-columns:repeat(4,1fr)}}</style></head>
 <body class="pre">
 <a class="skip" href="#main">Skip to content</a>
 <a class="skip" href="#main">Skip to content</a>
@@ -560,7 +514,7 @@ b.addEventListener('click',()=>{if(navigator.clipboard&&window.isSecureContext)n
   </form>
   <p class="msg" id="msg" role="status"></p>
   <div class="proof">
-   <span class="pr">Domes from <b>₹10,000</b> a night</span>
+   <span class="pr">Domes from <b>₹10,000</b> a night</span><span class="pr">Google reviews: <a href="https://maps.google.com/?cid=3920631386342378305" target="_blank" rel="noopener" data-gmaps="outdoors">Outdoors</a> · <a href="https://maps.google.com/?cid=14817072646108475311" target="_blank" rel="noopener" data-gmaps="social">Social</a></span>
   </div>
  </div>
 </section>
@@ -650,11 +604,13 @@ b.addEventListener('click',()=>{if(navigator.clipboard&&window.isSecureContext)n
     </g>
 </svg><p style="margin-top:18px;max-width:22em">Stays and experiences in Himachal Pradesh.</p><p class="coords">Jispa, Lahaul · 32.64° N, 77.18° E · 3,200 m</p></div>
  <div class="cols">
-  <div><b>Stays</b><a href="outdoors.html">Outdoors, Jispa</a><a href="social.html">Social, Old Manali</a><a href="homes-hub.html">Homes</a></div>
-  <div><b>Explore</b><a href="experience.html">Experiences</a><a href="experience-gompa.html">Gonbo Rangjon day trip</a><a href="blog.html">Journal</a><a href="about.html">About us</a></div>
-  <div><b>Company</b><a href="franchise.html">Franchise</a><a href="work-with-us.html">Work with us</a><a href="https://www.instagram.com/the.yolo.collective">Instagram</a></div>
+  <div><b>Stays</b><a href="outdoors.html">Outdoors, Jispa</a><a href="social.html">Social, Old Manali</a><a href="homes-hub.html">Homes</a><a href="homes-manali.html">Homes, Manali</a></div>
+  <div><b>Explore</b><a href="experience.html">Experiences</a><a href="experience-stargazing.html">Stargazing</a><a href="jispa.html">Jispa guide</a><a href="atal-tunnel-road-status.html">Atal Tunnel status</a><a href="blog.html">Journal</a></div>
+  <div><b>Company</b><a href="about.html">About us</a><a href="franchise.html">Franchise</a><a href="work-with-us.html">Work with us</a></div>
+  <div><b>Talk to us</b><a href="tel:+919816152788">+91 98161 52788</a><a href="mailto:hello@theyolocollective.com">hello@theyolocollective.com</a><a href="https://www.instagram.com/the.yolo.collective">Instagram</a><a href="https://www.instagram.com/yolo.outdoors/">Instagram, Outdoors</a></div>
+  <div><b>Reviews on Google</b><a href="https://maps.google.com/?cid=3920631386342378305" target="_blank" rel="noopener">YOLO Outdoors, Jispa</a><a href="https://maps.google.com/?cid=14817072646108475311" target="_blank" rel="noopener">YOLO Social, Old Manali</a></div>
  </div>
- <div class="big" aria-hidden="true" ><svg class="biglogo" aria-hidden="true" focusable="false" viewBox="70 60 480 250" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgf" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="300"><stop offset="0" stop-color="rgba(255,255,255,.2)"/><stop offset="1" stop-color="rgba(255,255,255,.04)"/></linearGradient><linearGradient id="bgs" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="300"><stop offset="0" stop-color="rgba(116,172,223,.75)"/><stop offset="1" stop-color="rgba(116,172,223,.22)"/></linearGradient></defs>
+ <div class="big" aria-hidden="true"><svg class="biglogo" aria-hidden="true" focusable="false" viewBox="70 60 480 250" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgf" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="300"><stop offset="0" stop-color="rgba(255,255,255,.2)"/><stop offset="1" stop-color="rgba(255,255,255,.04)"/></linearGradient><linearGradient id="bgs" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="300"><stop offset="0" stop-color="rgba(116,172,223,.75)"/><stop offset="1" stop-color="rgba(116,172,223,.22)"/></linearGradient></defs>
     
     
     <g transform="translate(80, 50)">
@@ -770,6 +726,6 @@ function month(k){MB.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const 
 MB.forEach((b,i)=>b.onclick=()=>month(i));month(now.getMonth());$('#ms').scrollLeft=MB[now.getMonth()].offsetLeft-60;
 </script>
 <nav class="tabbar" aria-label="Quick menu"><a href="#top" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><button type="button" id="staysBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ssheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg><span>Stays</span></button><a class="bk2" href="#book"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><span>Book</span></a><a href="experience.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explore</span></a><a href="https://wa.me/919816152788?text=Hi%20YOLO%2C%20I%20have%20a%20question." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></svg><span>Chat</span></a></nav><div class="ssheet" id="ssheet" role="dialog" aria-modal="true" aria-label="Choose a stay" aria-hidden="true"><div class="scrim"></div><div class="panel"><span class="grab" aria-hidden="true"></span><h2>Where would you like to stay?</h2><a class="st" href="outdoors.html"><img src="assets/images/v2/dusk.jpg" srcset="assets/images/v2/dusk-176.webp 176w, assets/images/v2/dusk-480.webp 480w, assets/images/v2/dusk-800.webp 800w, assets/images/v2/dusk-1200.webp 1200w, assets/images/v2/dusk-1600.webp 1600w, assets/images/v2/dusk.webp 2000w" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>YOLO Outdoors</b><small>Glass domes · Jispa</small></span><em>from ₹10,000</em></a><a class="st" href="social.html"><img src="assets/images/v2/social_hero.jpg" srcset="assets/images/v2/social_hero-176.webp 176w, assets/images/v2/social_hero-480.webp 480w, assets/images/v2/social_hero-800.webp 800w, assets/images/v2/social_hero-1200.webp 1200w, assets/images/v2/social_hero-1600.webp 1600w, assets/images/v2/social_hero.webp 2000w" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>YOLO Social</b><small>Social stay · Old Manali</small></span><em>from ₹799</em></a><a class="st" href="homes-manali.html"><img src="assets/images/v2/homes_chairs.jpg" srcset="assets/images/v2/homes_chairs-176.webp 176w, assets/images/v2/homes_chairs-480.webp 480w, assets/images/v2/homes_chairs-800.webp 800w, assets/images/v2/homes_chairs-1200.webp 1200w, assets/images/v2/homes_chairs.webp 1400w" sizes="88px" alt="" loading="lazy" width="88" height="66"><span><b>YOLO Homes Manali</b><small>Orchard rooms · Manali</small></span><em>from ₹3,500</em></a><div class="row2"><a class="g" href="homes-hub.html">All homes</a><a href="#book">Book a stay</a></div></div></div>
-<script src="v2-track.js?v=13" defer></script><script src="v2-app.js?v=13" defer></script>
+<script src="v2-track.js?v=14" defer></script><script src="v2-app.js?v=14" defer></script>
 <script>(()=>{const seen=new Set();['w','ci','co'].forEach(i=>{const x=document.getElementById(i);x&&x.addEventListener('change',()=>setTimeout(()=>{const m=document.getElementById('msg'),w=document.getElementById('w'),c=document.getElementById('ci').value;if(window.yoloTrack&&m&&w&&w.value==='28012'&&/close/.test(m.textContent)&&!seen.has(c)){seen.add(c);yoloTrack('dates_unavailable',{stay:'Outdoors Jispa',checkin:c,checkout:document.getElementById('co').value})}}))})})()</script>
 </body></html>
