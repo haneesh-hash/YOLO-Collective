@@ -41,12 +41,12 @@ Small, safe fixes; each one is a scheduled "improvement" run or can be done in o
 
 | ID | Fix | Why |
 |---|---|---|
-| S1 | Fonts: one `@font-face` per family | ~112 KB downloaded twice on every page |
+| S1 ☑ | Fonts: one `@font-face` per family | ~112 KB downloaded twice on every page |
 | S2 | Image sizes: correct `sizes` in `img()`, srcsets on the homepage carousel, lazy thumbnails in the stays sheet | ~2.4 MB extra on blog.html desktop |
 | S3 | Homepage layout shift (0.078 on desktop) | Close to Google's 0.1 limit |
-| S4 | Load GA4 after the page is idle; Instagram reels click-to-load | Fewer long tasks on phones |
-| S5 | Logo and nav link to `/` and 301 `/index.html` to `/` | Splits signals between two homepage URLs |
-| S6 | Breadcrumb and trip markup on all 13 experience pages; one Organization entity linked by `@id` | 11 of 13 have none |
+| S4 ☑ | Load GA4 after the page is idle; Instagram reels click-to-load | Fewer long tasks on phones |
+| S5 ☑ (27 Dec) | Logo and nav link to `/` and 301 `/index.html` to `/` | Splits signals between two homepage URLs |
+| S6 ☑ (27 Dec) | Breadcrumb and trip markup on all 13 experience pages; one Organization entity linked by `@id` | 11 of 13 have none |
 | S7 | Auto-generate `sitemap.xml` from the generator with real dates; add `llms.txt` | Hand-kept sitemap with identical dates |
 | S8 | Delete public leftovers: old hero videos (14–15 MB each), logo_v*.svg, old data/*.json, config.js | Clutter and wasted bandwidth |
 
@@ -64,7 +64,7 @@ Then new posts in this order (target search in brackets):
 
 Note (6 Dec 2026): atal-tunnel-road-status.html is live with road status, live weather and an FAQ on permit, distance and winter. The week 1 Atal Tunnel guide must link to it and cover what it does not (history, timings, what to see at each portal), not repeat it.
 | 2 | ~~Lungnak Valley (lungnak valley), moved up on GSC demand~~ done 17 Dec · ~~Rohtang Pass permit 2027 (rohtang pass permit)~~ done 21 Dec · ~~Sissu travel guide (sissu)~~ done 24 Dec |
-| 3 | Glass domes and glamping near Manali · Manali–Leh road status 2027 (update monthly) |
+| 3 | ~~Glass domes and glamping near Manali~~ done 27 Dec · Manali–Leh road status 2027 (update monthly) |
 | 4 | Rebuild the Manali guide (now position 22, 0 clicks): retitle as a travel guide, 1,500+ words · Rebuild jispa.html as the Jispa travel guide |
 | 5–8 | Lahaul cluster: places to visit in Lahaul · Suraj Tal and Deepak Tal · Baralacha La · altitude sickness on the Leh road · Manali to Zanskar via Shinku La · Phugtal |
 | 9–12 | Manali itinerary 3/5/7 days · workation in Manali · Old Manali guide · Malana · Kheerganga · Himachal stargazing calendar · Solang in winter |

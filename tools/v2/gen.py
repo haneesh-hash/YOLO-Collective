@@ -2,7 +2,7 @@ from urllib.parse import quote
 import os,re,json,shutil,html
 from PIL import Image
 S=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(os.path.dirname(S));A=R+'/assets/images'
-PROD=os.environ.get('PROD')=='1';VER='14'
+PROD=os.environ.get('PROD')=='1';VER='15'
 if PROD:O=os.environ.get('OUT',R);IMGREL='assets/images/v2';FONTREL='assets/fonts';CSS='v2.css?v='+VER;JS='v2.js?v='+VER;TRK='v2-track.js?v='+VER;ACSS='v2-app.css?v='+VER;AJS='v2-app.js?v='+VER
 else:O=R+'/.claude/v2-sample/site';IMGREL='img';FONTREL='fonts';CSS='site.css';JS='site.js';TRK='';ACSS='app.css';AJS='app.js'
 os.makedirs(O+'/'+IMGREL,exist_ok=True)
@@ -48,7 +48,7 @@ for _k in sorted(os.listdir(S+'/src/rooms')) if os.path.isdir(S+'/src/rooms') el
 css=open(S+'/site.css').read().replace('url(fonts/','url('+FONTREL+'/')
 if PROD:
     open(O+'/v2.css','w').write(css+'\n'+open(S+'/app.css').read())  # one stylesheet: no second render-blocking request
-    shutil.copy(S+'/site.js',O+'/v2.js');shutil.copy(S+'/track.js',O+'/v2-track.js');shutil.copy(S+'/app.css',O+'/v2-app.css');shutil.copy(S+'/app.js',O+'/v2-app.js')
+    open(O+'/v2.js','w').write(open(S+'/site.js').read().replace('href="index.html#','href="/#'));shutil.copy(S+'/track.js',O+'/v2-track.js');shutil.copy(S+'/app.css',O+'/v2-app.css');shutil.copy(S+'/app.js',O+'/v2-app.js')
 else:
     for n,w in [('inter',400),('inter',500),('outfit',300),('outfit',600),('outfit',800)]:shutil.copy(f'{R}/assets/fonts/{n}-{w}-latin.woff2',f'{O}/fonts/')
     open(O+'/site.css','w').write(css);shutil.copy(S+'/site.js',O+'/site.js');shutil.copy(S+'/app.css',O+'/app.css');shutil.copy(S+'/app.js',O+'/app.js')
@@ -274,7 +274,7 @@ SEO.update({
  'blog-sissu-travel-guide.html':('Sissu Travel Guide: Lake, Waterfall, Snow & Closure (2027)','Sissu, Lahaul: distance from Manali, the lake and waterfall, snow, the best months, a day plan and the winter closure to tourists, from a team based nearby.'),
  'blog-rohtang-pass-permit.html':('Rohtang Pass Permit 2027: How to Apply Online, Fees, Tuesday Rule','How to get a Rohtang Pass permit online: the official site, ₹500 + ₹50 fee, daily quota and release times, the Tuesday rule, when Rohtang opens and Rohtang vs Atal Tunnel.'),
  'blog-lungnak-valley.html':('Lungnak Valley, Zanskar: Gonbo Rangjon, Villages & Phugtal (2027)','A guide to the Lungnak (Lungnag) valley in Zanskar: how to reach it from Jispa over Shinku La, Gonbo Rangjon, Kargyak, Purne, Phugtal and when to go.'),
- 'blog-manali-in-january.html':('Manali in January: Weather, Snow & What to Expect (2027)','Manali in January: weather, how likely snow is, what is open and closed, what to pack and where to stay, from the team that runs stays in Old Manali and Jispa.'),
+ 'blog-manali-in-january.html':('Manali in January 2027: Snow, Weather, What\'s Open','Does it snow in Manali in January? Typical temperatures, what is open and closed, what to pack and where to stay, from our team in Old Manali.'),
  'blog-manali-snow-guide.html':('Where to See Snow Near Manali This Winter (2026–27 Guide)','Where to find snow near Manali in December, January and February: Solang, Sethan, Gulaba, the Atal Tunnel and Sissu, with what is closed and road tips.'),
  'franchise.html':('Franchise Opportunities | Partner with The YOLO Collective','Join The YOLO Collective. We are looking for partners to expand our experience-led hospitality network. Proven model, strong brand.'),
  'experience-manali-jispa.html':('Beyond the Tunnel: Manali to Jispa Drive, Any Season | YOLO','The Manali to Jispa drive through the Atal Tunnel, with a night beside the Bhaga river and a glass dome upgrade. 2, 3 or 4 days, any season.'),
@@ -291,7 +291,7 @@ SEO.update({
  'social.html':('YOLO Social Old Manali, formerly YOLO Backpackers | Hostel',SEO['social.html'][1]),
  'experience.html':('Manali, Lahaul & Spiti Trips: Drives, Treks, Winter | YOLO',SEO['experience.html'][1]),
  'blog-offbeat-places-near-manali.html':('Offbeat Places Near Manali: Villages & Waterfalls (2027)',SEO['blog-offbeat-places-near-manali.html'][1]),
- 'outdoors.html':('Where to Stay in Jispa, Lahaul & Spiti | YOLO Outdoors Glass Domes',"YOLO Outdoors is a stay in Jispa, Lahaul and Spiti district, Himachal Pradesh: heated glass domes on the Bhaga river at 3,200 m, private bathrooms, from ₹10,000 a night. Open Mar to mid-Jan."),
+ 'outdoors.html':('YOLO Outdoors Jispa: Heated Glass Dome Glamping, Lahaul','Six heated glass-front domes on the Bhaga river in Jispa, Lahaul, at 3,200 m. From ₹10,000 a night. Last night before the winter break: 15 January.'),  # drop the last sentence after 15 Jan 2027
 })
 EXTRA_LD={}
 ORG={'@type':'Organization','name':'The YOLO Collective','url':'https://theyolocollective.com/'}
@@ -433,5 +433,23 @@ def og_pass():
     print('share images set on',n,'pages')
 import glob
 for f in sorted(glob.glob(S+'/p_*.py')):exec(open(f).read())
-if PROD:og_pass()
+# One homepage address and one Organization (plan S5, S6): links go to /, and every page points to the homepage's full entry by @id
+ORGID='https://theyolocollective.com/#organization'
+ORGREF={'@type':'Organization','@id':ORGID,'name':'The YOLO Collective','url':'https://theyolocollective.com/'}
+def _org(n,full):
+    if isinstance(n,list):return [_org(x,full) for x in n]
+    if not isinstance(n,dict):return n
+    if n.get('@type')=='Organization' and n.get('name')=='The YOLO Collective' and not (full and n.get('@id')==ORGID):return dict(ORGREF)
+    n={k:_org(v,full) for k,v in n.items()}
+    if n.get('url')=='https://theyolocollective.com':n['url']+='/'
+    return n
+def home_pass():
+    for p in glob.glob(O+'/*.html'):
+        s=open(p).read()
+        if TRK not in s:continue  # old logo and poster sheets are not part of the site
+        full=os.path.basename(p)=='index.html'
+        t=LD_RE.sub(lambda m:'<script type="application/ld+json">'+json.dumps(_org(json.loads(m.group(1)),full),ensure_ascii=False)+'</script>',s)
+        t=t.replace('href="index.html#','href="/#').replace('href="index.html"','href="/"')
+        if t!=s:open(p,'w').write(t)
+if PROD:og_pass();home_pass()
 print('built',sorted(os.listdir(O)))

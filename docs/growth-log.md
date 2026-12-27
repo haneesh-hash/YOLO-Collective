@@ -244,3 +244,12 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - **Figures (F1, F10):** Shinku La 5,091 m, Baralacha La 4,890 m, Manali to Jispa 92 km (one FAQ said 140).
 - Checked in headless Chrome, all sitemap pages and the 404 page at 375 and 1280 px, outside services blocked: no sideways scroll, broken images, script errors or invalid JSON-LD. Not checked: a real iPhone, a live Stayflexi booking, Instagram embeds.
 - Measure (from 8 Jan): booking_click from phones on outdoors.html, social.html and the homepage; baseline 177 booking clicks in the 28 days to 26 Dec.
+
+### 2026-12-27 (second batch): one homepage address, new search titles, glass domes post
+
+- **S5, S6 (site fixer's draft):** every link to the homepage now goes to `/`, and `/index.html` redirects there (301, tracking tags kept; tested on a local Apache). Every page points to one Organization entry, which lives on the homepage. S1 and S4 were already done.
+- **Search titles and descriptions (SEO desk, from the 27 Dec snapshot):** atal-tunnel-road-status.html ("is atal tunnel open today": 438 impressions, position 9.1, 3 clicks), outdoors.html (most key events per view), blog-manali-in-january.html (564 impressions, position 8.7, 1 click).
+- **New post blog-glass-domes-near-manali.html** (journal desk's draft, with the dome details already on outdoors.html added). Linked from outdoors.html, experience-stargazing.html and blog.html; in sitemap and llms.txt. This was Monday 28 December's topic: the Monday run should take the next one.
+- **After 15 January 2027:** remove "Last night before the winter break: 15 January" from the outdoors.html description in gen.py and update the dates in the new post.
+- Checked: all sitemap pages and the 404 page at 375 and 1280 px in headless Chrome, outside services blocked; all 30 links on the new post work.
+- Measure (from 8 Jan): clicks for "is atal tunnel open today", outdoors.html and the January post; impressions for "glass dome manali" and "glamping near manali"; "/" and "/index.html" should merge in GA4.

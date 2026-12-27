@@ -2,6 +2,9 @@
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.theyolocollective\.com$ [NC]
 RewriteRule ^(.*)$ https://theyolocollective.com/$1 [R=301,L]
+# One homepage address (plan S5): /index.html -> /. THE_REQUEST is what the visitor asked for, so serving / from index.html does not loop.
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ https://theyolocollective.com/ [R=301,L]
 # The Ladakh Circuit page was merged into Ladakh from Jispa (Dec 2026)
 RewriteRule ^experience-ladakh-circuit\.html$ https://theyolocollective.com/experience-ladakh.html [R=301,L]
 # YOLO Homes Kasol is off the site for now (Dec 2026): its page goes to Homes Manali. 302 (temporary) so Google keeps the old URL for when it reopens.

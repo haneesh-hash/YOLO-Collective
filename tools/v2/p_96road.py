@@ -303,8 +303,8 @@ def rs_page():
     js=(RS_JS.replace('__DATA__',json.dumps(RS,ensure_ascii=False)).replace('__NAME__',json.dumps(RS_NAME))
         .replace('__STOP__',json.dumps([list(s) for s in RS_WX])).replace('__DEST__',json.dumps([[k,n,s,w] for k,n,s,w in RS_DEST])))
     b+=js
-    title='Atal Tunnel Road Status Today: Open or Closed? | YOLO'
-    desc='Is the Atal Tunnel open today? Live road status from Manali to Sissu, Keylong and Jispa, checked by our team in Lahaul, with snow and weather at every stop.'
+    title='Is Atal Tunnel Open or Closed Today? Live Road Status'
+    desc='Is Atal Tunnel open or closed today? Live road condition and snow from Manali to Sissu, Keylong and Jispa, checked by our team in Lahaul.'
     strip=lambda s:re.sub(r'<[^>]+>','',s)
     EXTRA_LD[RS_FN]=[
      {'@context':'https://schema.org','@type':'WebPage','name':'Atal Tunnel road status today','description':desc,'url':SITE+RS_FN,'inLanguage':'en-IN',

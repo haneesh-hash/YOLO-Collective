@@ -512,5 +512,18 @@
     "image": "assets/images/v2/winter.jpg",
     "imageAlt": "Snow-covered mountains above a river valley in Lahaul at dusk",
     "page": "blog-sissu-travel-guide.html"
+  },
+  {
+    "id": 27,
+    "featured": false,
+    "category": "Modern Sanctuary",
+    "tag": "Jispa",
+    "date": "December 27, 2026",
+    "readTime": "5 min read",
+    "title": "Glass Domes near Manali: A Night in Jispa",
+    "excerpt": "Six heated domes with glass fronts on the Bhaga river, beyond the Atal Tunnel. Which one to pick, what winter is like and how to get there.",
+    "image": "assets/images/v2/j_riverdomes.jpg",
+    "imageAlt": "White domes on the bank of the Bhaga River at sunset, Jispa",
+    "page": "blog-glass-domes-near-manali.html"
   }
 ]

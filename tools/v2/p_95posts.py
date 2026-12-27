@@ -311,8 +311,8 @@ F=[('Does it snow in Manali in January?',['Often, yes, but not every year. Janua
  ('Is the Atal Tunnel open in January?',['Usually yes, with no permit needed. It can close for a day or two after heavy snow while the road is cleared. Check <a href="atal-tunnel-road-status.html">today’s road status</a> before you go.']),
  ('Can I stay in Jispa in January?',['YOLO Outdoors is open until mid-January and closed from then until the end of February. Message us before booking so we can check the road for your dates.']),
  ('Is Manali crowded in January?',['Only around New Year. After the first week it quiets down, and the second half of January is one of the least crowded times of the year.'])]
-post(JAN,'Manali in January: Weather, Snow & What to Expect (2027)',
- 'Manali in January: weather, how likely snow is, what is open and closed, what to pack and where to stay, from the team that runs stays in Old Manali and Jispa.',
+post(JAN,"Manali in January 2027: Snow, Weather, What's Open",
+ 'Does it snow in Manali in January? Typical temperatures, what is open and closed, what to pack and where to stay, from our team in Old Manali.',
  'oldmanali','Old Manali rooftops under a snow-capped peak on a clear winter day','Journal · Month guide','Manali in January',
  'Cold, bright and quiet. What the weather is really like, whether it will snow, and what is open.',
  [('Altitude','2,050 m'),('Snow','Best chance'),('Rohtang','Closed'),('Crowds','Peak at New Year')],'9 min read',A,F,
@@ -641,3 +641,50 @@ post(SIS,'Sissu Travel Guide: Lake, Waterfall, Snow & Closure (2027)',
  'See more of Lahaul than one stop','Start in Old Manali or the orchards, or wake up in a glass dome in Jispa. Tell us your dates and we will tell you what the road is doing.',
  btn('Book a stay','index.html#book')+btn('Ask about Sissu on WhatsApp',WAQ("Hi YOLO, I'm planning a trip to Sissu. Can you help with the road and a stay?"),True,True),
  date='2026-12-24',datestr='24 December 2026')
+
+# ======================= 9. GLASS DOMES NEAR MANALI =======================
+# Every figure is from facts.py, the owner's confirmed list in the office, or the dome cards on outdoors.html. "Glamping" stays in titles and meta only.
+DOM='blog-glass-domes-near-manali.html'
+POSTS[DOM]=('Glass domes near Manali: a night in Jispa','j_snowfall','Six heated domes on the Bhaga river')
+A=f'''<p><strong>The short answer:</strong> our glass domes are in Jispa, in the Lahaul valley, {MANALI_JISPA_TIME} by road from Manali through the Atal Tunnel. There are six of them at {JISPA_ALT}, each heated, each with a glass front, on our own stretch of the Bhaga riverbank. Rates start at ₹10,000 a night. This winter the last night is 15 January 2027, and the domes then stay closed to the end of February.</p>
+<p>They are not in Manali itself, and that is the point of them. We run these domes, so this guide covers what we get asked most: which dome to pick, what winter is like, and how to get here.</p>
+{toc([('glance','The domes at a glance'),('why','Why a dome in Lahaul'),('pick','The six domes, and which to pick'),('winter','Winter in a dome'),('around','Around the domes'),('reach','Getting there'),('book','How to book'),('faq','Questions people ask')])}
+{h2('glance','The domes at a glance')}
+{tbl(['',''],[['Where','Jispa, Lahaul, Himachal Pradesh, on the Manali–Leh highway'],['Height',JISPA_ALT],['The domes','Six geodesic domes, 7 m across, heated, each with a glass front and its own bathroom'],['Also on site','One wooden cottage for groups'],['Season','Open about ten months; closed '+JISPA_CLOSED],['Last night this winter','15 January 2027'],['Check in and out',OUTDOORS_CHECKIN+' and '+OUTDOORS_CHECKOUT],['Price','From ₹10,000 a night'],['Book','<a href="outdoors.html#book">Online</a>, or WhatsApp '+PHONE_TXT]]).replace('class="tbl"','class="tbl fit"')}
+<style>.post .tbl.fit table{{min-width:0}}</style>
+{h2('why','Why a dome in Lahaul')}
+<p>Beyond the Atal Tunnel the valley opens up. The trees thin out, the mountains turn bare, and the air gets thin and clear. A glass front lets you stay in the middle of that and still be warm. The view is the first thing you see when you wake up, and the river runs just below.</p>
+{fig('j_window','The river and snowy cliffs through a dome window','The Bhaga and the cliffs opposite, from inside a dome.')}
+{h2('pick','The six domes, and which to pick')}
+{tbl(['Dome','Guests','Choose it for'],[['Couples’ Retreat (two)','2','A king bed facing the river and a clear ceiling panel'],['Riverside Vista (one)','2','The spot closest to the water, with floor-to-ceiling glass'],['Dome Loft (one)','2','Two levels: a sleeping loft, a reading nook and a skylight'],['Family &amp; Friends (two)','4','A double and single beds, with wide mountain views'],['The cottage','4','Wooden walls, several beds and a private deck']]).replace('class="tbl"','class="tbl fit"')}
+<p>You can see photos of each one on the <a href="outdoors.html#rooms">YOLO Outdoors page</a>. If you are not sure, send us your dates and who is coming, and we will tell you what is free.</p>
+{h2('winter','Winter in a dome')}
+<p>Nights in Jispa drop below zero from October. The domes are heated and the dome fabric is rated to -30°C, so the cold stays outside. Bring thermals, a down or fleece jacket, warm socks and a windproof layer for when you step out.</p>
+<p>We close every year from {JISPA_CLOSED}. If you want snow on the valley this winter, plan your stay up to the night of 15 January 2027.</p>
+{fig('j_snowfall','Domes in falling snow beside the river','Snowfall at the domes.')}
+<p>Staying lower down? Read <a href="{JAN}">Manali in January</a> and our <a href="{SIS}">Sissu guide</a>, which has this winter’s closure dates for the village.</p>
+{h2('around','Around the domes')}
+<ul><li><strong>The cafe</strong> is the A-frame with the blue roof. The kitchen cooks Himachali thalis, breakfasts and valley trout; <a href="jispamenu.html">see the menu</a>.</li>
+<li><strong>The fire pit</strong> is where people end up after dark.</li>
+<li><strong>The sky.</strong> There are no streetlights. The Milky Way is best from May to November; our <a href="experience-stargazing.html">stargazing page</a> says what you can see each season.</li>
+<li><strong>The village and the passes.</strong> Our <a href="jispa.html">Jispa guide</a> covers what is nearby.</li></ul>
+{h2('reach','Getting there')}
+<p>Drive up from Manali through the <a href="{ATAL}">Atal Tunnel</a>, past Sissu and Keylong. Leave by 7 or 8 in the morning and you arrive comfortably by noon. If you are coming from Delhi, sleep a night in Manali on the way: it breaks the journey and helps you get used to the height.</p>
+<p>In winter the road can change from one day to the next, and heavy snow can shut it for a day or two. Look at our <a href="atal-tunnel-road-status.html">road status page</a> before you set off, and keep a spare day.</p>
+{h2('book','How to book')}
+<p>Choose your dates on the <a href="outdoors.html#book">YOLO Outdoors page</a> and you will see the domes that are free, with the exact price. If you would rather talk to someone first, WhatsApp or call {PHONE_TXT}.</p>'''
+F=[('Are the glass domes in Jispa heated?',['Yes. Every dome is heated, and the dome fabric is rated to -30°C.']),
+ ('Are there glass domes in Manali itself?',['Ours are in Jispa, not in Manali town. The drive is '+MANALI_JISPA_TIME+' through the Atal Tunnel. In Manali we have rooms at <a href="social.html">YOLO Social</a> and <a href="homes-manali.html">YOLO Homes Manali</a>.']),
+ ('How much does a dome in Jispa cost?',['From ₹10,000 a night. The rate depends on the dome and your dates.']),
+ ('When are the Jispa domes closed?',['From '+JISPA_CLOSED+'. This winter the last night is 15 January 2027.']),
+ ('Do the domes have private bathrooms?',['Yes. Every dome has its own bathroom.']),
+ ('Is the road to Jispa open in winter?',['On most days, but it changes with the snow. Our <a href="atal-tunnel-road-status.html">road status page</a> shows the latest update from our team, and you can message us on the day you travel.'])]
+post(DOM,'Glass Domes and Glamping near Manali: Jispa, Lahaul',
+ 'Six heated, glass-front domes on the Bhaga river at Jispa, 3,200 m. Which dome to pick, what winter is like, prices and how to book.',
+ 'j_riverdomes','White domes on the bank of the Bhaga River at sunset, Jispa','Journal · Stays','Glass domes near Manali',
+ 'Six heated domes on the Bhaga river in Jispa, on the far side of the Atal Tunnel. Which one to pick, and when to come.',
+ [('Where','Jispa, Lahaul'),('Height',JISPA_ALT),('From','₹10,000 a night'),('Last night','15 January')],'5 min read',A,F,
+ [JAN,SIS,('experience-stargazing.html','night','Stargazing in Jispa','What you can see, month by month')],
+ 'Wake up on the Bhaga','Tell us your dates and who is coming. We will tell you which dome is free and what the road is doing.',
+ btn('Check dates','outdoors.html#book')+btn('Ask about the domes',WAQ("Hi YOLO, I'd like to stay in a glass dome in Jispa. Which ones are free?"),True,True),
+ date='2026-12-27',datestr='27 December 2026')
