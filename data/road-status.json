@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-27T01:09:14+05:30",
+  "updated": "2026-12-27T13:33:28+05:30",
   "source": "YOLO team in Manali and Jispa",
   "fresh_hours": 12,
-  "note": "The Atal Tunnel is open up to Jispa. 4x4 vehicles are allowed with booking. Regular cars can go up to Solang Valley only.",
+  "note": "The Atal Tunnel is open for 4x4 vehicles. After the tunnel, only people with a booking can go on to Jispa. Regular 4x2 cars can go up to Solang only. Shinku La is closed.",
   "segments": {
     "manali-solang": {
       "status": "open",
@@ -10,19 +10,19 @@
     },
     "solang-south": {
       "status": "4x4",
-      "note": "4x4 allowed with booking"
+      "note": ""
     },
     "tunnel": {
       "status": "4x4",
-      "note": "4x4 allowed with booking"
+      "note": ""
     },
     "north-keylong": {
       "status": "4x4",
-      "note": "4x4 allowed with booking"
+      "note": "Only with a booking"
     },
     "keylong-jispa": {
       "status": "4x4",
-      "note": "4x4 allowed with booking"
+      "note": "Only with a booking"
     },
     "jispa-darcha": {
       "status": "closed",
