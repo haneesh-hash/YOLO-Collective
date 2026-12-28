@@ -525,5 +525,18 @@
     "image": "assets/images/v2/j_riverdomes.jpg",
     "imageAlt": "White domes on the bank of the Bhaga River at sunset, Jispa",
     "page": "blog-glass-domes-near-manali.html"
+  },
+  {
+    "id": 28,
+    "featured": false,
+    "category": "Road Guides",
+    "tag": "Leh Highway",
+    "date": "December 28, 2026",
+    "readTime": "10 min read",
+    "title": "Manali to Leh Road Status 2027: When Will It Open?",
+    "excerpt": "Closed for the winter since 8 December. When the highway opened and closed in the last five years, what the first weeks are like, and which month to plan for.",
+    "image": "assets/images/v2/ladakh.jpg",
+    "imageAlt": "A wide high valley with green fields and snow peaks in Ladakh",
+    "page": "blog-manali-leh-road-status.html"
   }
 ]

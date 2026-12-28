@@ -96,6 +96,8 @@ GUIDES={'experience-shinku-la.html':('blog-manali-to-shinku-la.html','Read the M
  'experience-lahaul-winter.html':('atal-tunnel-road-status.html','Check the live road status board','Planning a stop at Sissu? Read our <a href="blog-sissu-travel-guide.html">Sissu guide</a>. Pass and tunnel status changes daily in winter; we update it from our team in Manali and Jispa.'),
  'experience-winter-spiti.html':('blog-manali-snow-guide.html','Where to see snow near Manali','Not ready for winter Spiti? Start with the snow near Manali and Lahaul.'),
  'experience-rohtang.html':('blog-rohtang-pass-permit.html','Read the Rohtang permit guide','How to book the permit online, the fee, the daily quota and when the pass opens.'),
+ 'experience-ladakh.html':('blog-manali-leh-road-status.html','Read the Manali to Leh road status','When the highway opens, when it closes, and what the last five years looked like.'),
+ 'experience-twin-lakes.html':('blog-manali-leh-road-status.html','Check the Manali to Leh road status','Both lakes are on the Leh highway past Darcha, so this trip runs only when that road is open.'),
  'experience-solang.html':('blog-manali-snow-guide.html','Where to see snow near Manali','Coming in winter?')}
 EXFAQ={'experience-gompa.html':[
  ('Where is Gumbok Rangan?',['Gumbok Rangan, also spelt Gonbo Rangjon or Gombo Rangjon, stands in the Lungnak valley of Zanskar, Ladakh. From Jispa you drive to Darcha, cross Shinku La and go about 18 km down the Zanskar side.']),

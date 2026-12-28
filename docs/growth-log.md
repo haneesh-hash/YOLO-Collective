@@ -261,3 +261,17 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - **S7:** sitemap.xml is written by the build. A page gets a new date only when its words change (tools/v2/sitemap-dates.json). New pages are added by themselves.
 - Checked: all sitemap pages and the 404 page at 375 and 1280 px in headless Chrome, outside services blocked. Not checked: a real iPhone.
 - **S8:** removed 11 unused files: hero.mp4, hero_original.mp4, hero_compressed_720p.mp4, hero_compressed_medium.mp4 (four copies of one clip), logo_v1.svg to logo_v6.svg, data/properties.json. Copies are in the project files. config.js stays: the admin page uses it and visitors cannot open it.
+
+### 2026-12-28: journal post "Manali to Leh road status 2027"
+
+- New **blog-manali-leh-road-status.html** (about 2,300 words with FAQ, FAQ of 6, BlogPosting + FAQPage + Breadcrumb schema, in sitemap, llms.txt and blog.html). Target search: "manali leh road status", "manali leh highway open", "manali leh highway opening date 2027" (audit item #2, week 3).
+- Why this topic: next open item in Phase 3. The 27 Dec snapshot suggested "Jispa in winter" for today (about 21 impressions in 28 days); it stays the best candidate for Thursday 31 December, as the glass domes post is already done.
+- **Update once a month** (next: end of January; every week from March). What to change is listed in the comment above the post in tools/v2/p_95posts.py.
+- Links in: Ladakh trip, Twin Lakes trip, Shinku La post, snow guide. Not yet linked from the road status page: another run has unfinished edits to tools/v2/p_96road.py. Add a line there when that work lands.
+- Sources: The Tribune (27 Mar, 25 and 26 Apr 2022; 26 Mar and 16 May 2023; 24 Apr and 19 Nov and 7 Dec 2024; 12 and 13 May, 21 and 30 Nov 2025; 12, 13 and 16 May and 9 Dec 2026); Outlook Traveller 24 Nov 2023; Himachal Guardian (PTI) 15 Oct 2026; Wikipedia "Leh-Manali Highway" (Nakee La, Lachulung La, fuel gap between Tandi and Karu); eaagman.hp.gov.in. Drive times are the site's own. "Plan for June" is our reading of past dates, and the post says so.
+- **Conflict found, not fixed:** eaagman.hp.gov.in says vehicles entering Lahaul and Spiti must apply for an e-pass. Our Atal Tunnel, Sissu and road status pages say no permit is needed. The new post tells readers to check the portal. Waiting for the owner.
+- Also found, not fixed: experience-twin-lakes.html puts Patseo before Deepak Tal; the order on the road looks to be the other way round.
+- Left out as uncertain: when civilians were first allowed in 2024, distances between stops beyond Baralacha La, the fuel pump at Keylong, police phone numbers from third-party sites.
+- Journal page: six cards, this one included, had no photo mapping in tools/v2/p_4exp.py, so five live cards showed a stand-in photo (the glass domes card had a light show). All now show the post's own cover.
+- Checked at 375 and 1280 px in headless Chrome from a local server (the preview pane needs an entry in the main checkout's launch file), outside services blocked: this post, blog.html and the four pages that link to it. No sideways scroll, no broken images, no script errors, JSON-LD parses, local links exist.
+- Measure (from 11 Jan, mostly from March): GSC impressions, clicks and position for queries containing "manali leh"; clicks from this page to outdoors.html and experience-ladakh.html.

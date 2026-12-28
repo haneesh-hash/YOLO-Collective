@@ -40,7 +40,7 @@ page('experience-stargazing.html','Stargazing at Jispa: the Milky Way from YOLO 
 # ---------------- JOURNAL ----------------
 BL=json.load(open(R+'/data/blogs.json'));BL=BL if isinstance(BL,list) else list(BL.values())[0]
 BIMG={'winterlahaul.JPG':'winter','malana.jpg':'malana','nubra.jpg':'nubra','IMG_3238.webp':'dusk'}
-BIMG.update({'v2/blog_hero.jpg':'blog_hero','v2/winter.jpg':'winter','v2/hampta.jpg':'hampta'})  # posts with their own page
+BIMG.update({'v2/blog_hero.jpg':'blog_hero','v2/winter.jpg':'winter','v2/hampta.jpg':'hampta','v2/ladakh.jpg':'ladakh','v2/j_riverdomes.jpg':'j_riverdomes','v2/oldmanali.jpg':'oldmanali','v2/atal.jpg':'atal','v2/zanskar.jpg':'zanskar','v2/rohtang_top.jpg':'rohtang_top'})  # posts with their own page
 FALL=['oldmanali','deck','night','kasol','homes_valley','exp_hero','dusk','nubra','social_wall','zanskar','hampta','tech','yolo2','rafting']
 cats=[];bi='';PJ=[]
 for i,p in enumerate(BL):

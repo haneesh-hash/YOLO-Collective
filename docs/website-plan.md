@@ -64,7 +64,7 @@ Then new posts in this order (target search in brackets):
 
 Note (6 Dec 2026): atal-tunnel-road-status.html is live with road status, live weather and an FAQ on permit, distance and winter. The week 1 Atal Tunnel guide must link to it and cover what it does not (history, timings, what to see at each portal), not repeat it.
 | 2 | ~~Lungnak Valley (lungnak valley), moved up on GSC demand~~ done 17 Dec · ~~Rohtang Pass permit 2027 (rohtang pass permit)~~ done 21 Dec · ~~Sissu travel guide (sissu)~~ done 24 Dec |
-| 3 | ~~Glass domes and glamping near Manali~~ done 27 Dec · Manali–Leh road status 2027 (update monthly) |
+| 3 | ~~Glass domes and glamping near Manali~~ done 27 Dec · ~~Manali–Leh road status 2027~~ done 28 Dec (**update monthly**, next end of January; weekly from March) |
 | 4 | Rebuild the Manali guide (now position 22, 0 clicks): retitle as a travel guide, 1,500+ words · Rebuild jispa.html as the Jispa travel guide |
 | 5–8 | Lahaul cluster: places to visit in Lahaul · Suraj Tal and Deepak Tal · Baralacha La · altitude sickness on the Leh road · Manali to Zanskar via Shinku La · Phugtal |
 | 9–12 | Manali itinerary 3/5/7 days · workation in Manali · Old Manali guide · Malana · Kheerganga · Himachal stargazing calendar · Solang in winter |
