@@ -25,6 +25,8 @@ GUMBOK_FROM_JISPA_KM = '63 km'
 BARALACHA_M = '4,890 m'
 SURAJ_TAL_M = '4,880 m'             # owner, 10 Dec 2026; just below Baralacha La; was 4,950 m on two pages
 DEEPAK_TAL_M = 'around 4,000 m'     # owner, 10 Dec 2026: keep it generic; was 4,270 m
+# Owner, 28 Dec 2026: pumps at Tandi and Keylong are both reliable, none beyond Keylong; no e-pass is needed for Lahaul;
+# on the Leh road Patseo comes before Deepak Tal.
 ROHTANG_SEASON = 'about 15 May to 10 December'   # owner, 23 Dec 2026; snow can shift both ends
 ROHTANG_WEEKLY = 'closed on Tuesdays'              # owner, 23 Dec 2026
 

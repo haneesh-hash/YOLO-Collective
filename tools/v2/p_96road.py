@@ -12,7 +12,7 @@ RS_RANK={'open':0,'unknown':1,'4x4':2,'closed':3}
 RS_STOP=[('manali','Manali',2050,32.2432,77.1892,'Start'),('solang','Solang',2480,32.3166,77.1569,'About 14 km from Manali'),
  ('south','South portal',3060,32.3690,77.1660,'Tunnel entrance, Manali side · about 25 km'),
  ('sissu','North portal and Sissu',3130,32.4800,77.1250,'Tunnel exit, Lahaul side'),
- ('keylong','Keylong',3080,32.5715,77.0320,'About 71 km from Manali · last fuel at Tandi'),
+ ('keylong','Keylong',3080,32.5715,77.0320,'About 71 km from Manali · last fuel on this road'),
  ('jispa','Jispa',3200,32.6400,77.1800,'About 92 km from Manali'),
  ('darcha','Darcha',3360,32.6750,77.2050,'About 7 km past Jispa · last village before the passes')]
 # stretch between stop i and i+1: id, name, line
@@ -285,7 +285,7 @@ def rs_page():
     T=[('Leave Manali early','The queue at the south portal builds from late morning, and the road is firmer before the sun is high. Aim to reach Solang by 8 or 9 am.'),
        ('Do not stop at the portals','Stopping inside the tunnel is not allowed, and cars stopping at the portals for photos and reels cause most of the jams. Park only where the police allow it.'),
        ('After fresh snow, think 4x4','After heavy snow the police often let only 4x4 vehicles go beyond Solang until the road is cleared. Local 4x4 taxis run from Manali.'),
-       ('Fill up in Tandi','Tandi, just before Keylong, has the last reliable fuel on this route. Keylong has ATMs, pharmacies and the last proper market.'),
+       ('Fill up in Tandi or Keylong','There are pumps at Tandi and in Keylong, and none after that. Keylong also has ATMs, pharmacies and the last proper market.'),
        ('Carry warm layers and water','If the road shuts behind you, you can wait for hours. Keep a jacket, water and something to eat in the car, and charge your phone.'),
        ('Check before you come back','Most people get stuck on the way back. Check this page again or message us before you start back to Manali.')]
     b+=sec(sh('Before you drive',eb='Good to know')+'<div class="rs-tips rv">'+''.join(f'<div><h3>{h}</h3><p>{p}</p></div>' for h,p in T)+'</div>',cls='tight')

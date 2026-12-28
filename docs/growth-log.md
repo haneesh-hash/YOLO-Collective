@@ -275,3 +275,11 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - Journal page: six cards, this one included, had no photo mapping in tools/v2/p_4exp.py, so five live cards showed a stand-in photo (the glass domes card had a light show). All now show the post's own cover.
 - Checked at 375 and 1280 px in headless Chrome from a local server (the preview pane needs an entry in the main checkout's launch file), outside services blocked: this post, blog.html and the four pages that link to it. No sideways scroll, no broken images, no script errors, JSON-LD parses, local links exist.
 - Measure (from 11 Jan, mostly from March): GSC impressions, clicks and position for queries containing "manali leh"; clicks from this page to outdoors.html and experience-ladakh.html.
+
+### 2026-12-28 (second round): owner's answers on the Leh road post
+
+- The post went live on 28 Dec (7dd1b18); live files matched the commit.
+- **E-pass:** owner says none is needed for Lahaul. The line about the e-Aagman portal is out of the post; the other pages already said no permit. (The portal's own text still asks vehicles entering the district to apply, so recheck it before the season.)
+- **Fuel:** owner says the Keylong pump is reliable. "Last fuel at Tandi" is now "Tandi or Keylong" on the Leh, Shinku La, Lungnak, Sissu and Atal Tunnel posts, the road status page and Beyond the Tunnel. Outdoors already said so.
+- **Order of stops:** Patseo, then Deepak Tal. The Twin Lakes page was right; the Leh post is corrected.
+- Still open: when tourists were first allowed to drive to Leh in spring 2024.
