@@ -283,3 +283,11 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - **Fuel:** owner says the Keylong pump is reliable. "Last fuel at Tandi" is now "Tandi or Keylong" on the Leh, Shinku La, Lungnak, Sissu and Atal Tunnel posts, the road status page and Beyond the Tunnel. Outdoors already said so.
 - **Order of stops:** Patseo, then Deepak Tal. The Twin Lakes page was right; the Leh post is corrected.
 - Still open: when tourists were first allowed to drive to Leh in spring 2024.
+
+### 2026-12-29 (from the office): New rooftop photo on the YOLO Social page
+
+- On the YOLO Social page, the painted-wall photo in the "Old Manali on your doorstep" section is now the rooftop terrace photo with trees in blossom and the valley behind.
+- I opened the rooftop photo first, and it shows what the new description says.
+- I didn't change any other photos, including the building photo at the top and the "Old Manali houses" photo you plan to swap next.
+- The painted-wall photo still appears on the Experiences page, because the draft only asked for the change on the Social page.
+- Pages: social.html.
