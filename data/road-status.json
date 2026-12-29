@@ -1,36 +1,36 @@
 {
-  "updated": "2026-12-28T10:11:00+05:30",
+  "updated": "2026-12-29T15:43:27+05:30",
   "source": "YOLO team in Manali and Jispa",
-  "fresh_hours": 48,
-  "note": "The Atal Tunnel is open for 4x4 vehicles. After the tunnel, only people with a booking can go on to Jispa. Regular 4x2 cars can go up to Solang only. Shinku La is closed.",
+  "fresh_hours": 12,
+  "note": "Snowstorm today. The road is open only up to Solang. Everything after Solang, including the Atal Tunnel and the road to Jispa, is closed.",
   "segments": {
     "manali-solang": {
       "status": "open",
       "note": ""
     },
     "solang-south": {
-      "status": "4x4",
-      "note": ""
+      "status": "closed",
+      "note": "Closed for snowstorm"
     },
     "tunnel": {
-      "status": "4x4",
-      "note": ""
+      "status": "closed",
+      "note": "Closed for snowstorm"
     },
     "north-keylong": {
-      "status": "4x4",
-      "note": "Only with a booking"
+      "status": "closed",
+      "note": "Closed for snowstorm"
     },
     "keylong-jispa": {
-      "status": "4x4",
-      "note": "Only with a booking"
+      "status": "closed",
+      "note": "Closed for snowstorm"
     },
     "jispa-darcha": {
       "status": "closed",
-      "note": "Closed today"
+      "note": "Closed for snowstorm"
     },
     "darcha-shinku": {
       "status": "closed",
-      "note": "Closed today"
+      "note": "Closed for snowstorm"
     },
     "darcha-sarchu": {
       "status": "closed",
