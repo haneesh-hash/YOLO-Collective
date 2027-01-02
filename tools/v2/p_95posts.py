@@ -765,3 +765,49 @@ post(LEH,'Manali to Leh Road Status 2027: Opening Date, Is It Open?',
  'Start the Leh road from Jispa','A night by the Bhaga river before the high passes, or a warm place to wait when they are shut. Tell us your dates and we will tell you what the road is doing.',
  btn('Book a stay','outdoors.html#book')+btn('Ask about the Leh road',WAQ("Hi YOLO, I'm planning to drive from Manali to Leh. Can you tell me about the road and a stay in Jispa?"),True,True),
  date='2026-12-28',datestr='28 December 2026')
+
+# ======================= 11. IS JISPA OPEN IN WINTER =======================
+# Facts: office facts.md and facts.py only. No price, rating, network, WiFi or road tips. Reopening date not confirmed: "reopening dates to follow".
+# The snow line text describes p_96road.py: Open-Meteo, next 24 hours, shown from 0.5 cm, fetched when the page opens and kept for up to 15 minutes.
+# UPDATE AFTER 15 JANUARY 2027: change the short answer, the "Right now" table, FAQ 1 and 2, and datestr.
+JWI='blog-jispa-in-winter.html'
+POSTS[JWI]=('Is Jispa open in winter?','j_snowriver','What is open now, and when the domes close')
+A=f'''<p><strong>The short answer:</strong> yes, until 15 January. Our six glass domes at YOLO Outdoors in Jispa, at {JISPA_ALT} on NH-3, are open through December and up to the night of 15 January 2027. After that we close until the end of February, with reopening dates to follow. The Swiss camps are closed until 15 May 2027. Whether you can drive up on a given day depends on the snow, and our <a href="atal-tunnel-road-status.html">road status page</a> has the latest.</p>
+<p>This page is only about now: what is open this winter, how the road is reported, and when the domes close. For the guided winter drive, see <a href="experience-lahaul-winter.html">Lahaul in Winter</a>. For the village and what is nearby, see our <a href="jispa.html">Jispa guide</a>. To choose a dome, read <a href="{DOM}">which glass dome to pick</a>.</p>
+{toc([('now','What is open right now'),('when','December or January'),('dome','Winter in a dome'),('road','The road, and the snow line'),('close','When the domes close and reopen'),('camp','At the domes in winter'),('book','Check dates'),('faq','Questions people ask')])}
+{h2('now','What is open right now')}
+{tbl(['At YOLO Outdoors, Jispa','This winter'],[['The six glass domes','<strong>Open.</strong> The last night is 15 January 2027'],['16 January to the end of February','Closed. Reopening dates to follow'],['Swiss camps','Closed until 15 May 2027'],['The road to Jispa','Changes with the snow. See our <a href="atal-tunnel-road-status.html">road status page</a>'],['Sissu, on the way','Has its own winter closure. Dates are in our <a href="'+SIS+'#winter">Sissu guide</a>']]).replace('class="tbl"','class="tbl fit"')}
+<style>.post .tbl.fit table{{min-width:0}}</style>
+{h2('when','December or January')}
+<p>Winter in Jispa is quiet. The valley turns white and the Bhaga runs slow under the ice.</p>
+<p>In December the domes are open all month. In January they are open up to the night of 15 January 2027. If that is your night, you check out on the morning of 16 January, by {OUTDOORS_CHECKOUT}. Once we close, there is no dome to come back to until the spring, so plan your stay before then.</p>
+{fig('j_snowriver','Snow on the riverbank and domes under a grey sky in Jispa','Winter on the Bhaga at Jispa.')}
+{h2('dome','Winter in a dome')}
+<p>Every dome is heated and has a glass front, and the dome fabric is rated to -30°C. You stay warm inside and still watch the snow on the valley. The domes stand on our own stretch of the Bhaga riverbank. The six domes and the differences between them are in our <a href="{DOM}">glass domes guide</a>.</p>
+{h2('road','The road, and the snow line')}
+<p>Up here, the road decides the day. We do not give road advice on this page. Our <a href="atal-tunnel-road-status.html">road status page</a> has the latest.</p>
+<p><strong>What the snow line means.</strong> On that page, every stop on the road shows one short line next to its temperature, such as “❄ 6 cm in 24 h”. That is the snow forecast at that stop for the next 24 hours, from the Open-Meteo forecast for that place and its altitude. It is fetched when you open the page and is never more than 15 minutes old when the page opens. When less than half a centimetre is forecast, the line shows the weather now instead, such as “Clear sky”. Tap a stop to see today, tomorrow and the day after, with each day’s snow forecast.</p>
+<p>The snow line is a forecast. It is not a measurement and not a road report. Whether a stretch is open comes from the coloured road and the tiles at the top of the page.</p>
+{h2('close','When the domes close and reopen')}
+<p>We are open ten months of the year. This winter the last night is 15 January 2027, and we stay closed until the end of February. Reopening dates are still to follow, and we will add them here when they are set. The Swiss camps open again on 15 May 2027.</p>
+{h2('camp','At the domes in winter')}
+<ul><li><strong>The YOLO cafe</strong> is the A-frame with the blue roof.</li>
+<li><strong>The fire pit</strong> is the bonfire spot after dark.</li>
+<li><strong>The sky.</strong> On a clear night, step out onto the riverbank. Our <a href="experience-stargazing.html">stargazing page</a> says what you can see each season.</li></ul>
+{h2('book','Check dates')}
+<p>Pick your nights on the <a href="outdoors.html#book">YOLO Outdoors page</a>. You will see which domes are free up to 15 January, with the price for your dates. Booking goes through Stayflexi.</p>'''
+F=[('Is Jispa open or closed in winter?',['Our domes in Jispa are open through December and up to the night of 15 January 2027. From 16 January to the end of February they are closed. Reopening dates to follow.']),
+ ('Is Jispa open in January?',['Yes, until 15 January. That is the last night at our domes this winter. After that we are closed until the end of February.']),
+ ('Is the road to Jispa open now?',['It changes with the snow. Our <a href="atal-tunnel-road-status.html">road status page</a> has the latest.']),
+ ('What does the snow line on your road status page mean?',['It is the snow forecast for the next 24 hours at that stop, from Open-Meteo. It is fetched when you open the page and is never more than 15 minutes old when the page opens. It is a forecast, not a road report. Whether the road is open comes from the coloured road and the tiles at the top of the page.']),
+ ('Are the domes warm enough in winter?',['Every dome is heated, and the dome fabric is rated to -30°C.']),
+ ('Are the Swiss camps open in winter?',['No. The Swiss camps are closed until 15 May 2027. In winter we offer the glass domes, up to 15 January.'])]
+post(JWI,'Is Jispa Open in Winter? December and January Guide',
+ 'Is Jispa open in winter? What is open in December and January, how the road is reported, and when the Jispa glass domes and glamping close and reopen.',
+ 'j_snowriver','Snow on the riverbank and domes under a grey sky in Jispa','Journal · Winter','Is Jispa open in winter?',
+ 'What is open in December and January, how to read the road, and when the domes close.',
+ [('Domes','Open to 15 January'),('Closed','To end of February'),('Height',JISPA_ALT),('Swiss camps','From 15 May 2027')],'4 min read',A,F,
+ [DOM,SIS,('experience-lahaul-winter.html','j_snowriver','Lahaul in Winter','Snow in Sissu, silence in Jispa')],
+ 'Your last winter nights on the Bhaga','The domes are open up to the night of 15 January. Pick your dates and see what is free.',
+ btn('Check dates','outdoors.html#book'),
+ date='2026-12-31',datestr='31 December 2026')

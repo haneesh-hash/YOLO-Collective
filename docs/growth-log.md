@@ -291,3 +291,11 @@ GA4 → Traffic acquisition → dimension "Session campaign" shows each one sepa
 - I didn't change any other photos, including the building photo at the top and the "Old Manali houses" photo you plan to swap next.
 - The painted-wall photo still appears on the Experiences page, because the draft only asked for the change on the Social page.
 - Pages: social.html.
+
+### 2027-01-02 (from the office): New journal post: Is Jispa open in winter
+
+- I added a new journal post, "Is Jispa open in winter?" It covers what is open this December and January, says the domes' last night is 15 January 2027 and that they stay closed to the end of February, and says the Swiss camps are closed until 15 May 2027. It also explains the snow line on the road status page and has six common questions with answers.
+- I took "updated by our team in Manali and Jispa" out everywhere it appeared. Wherever the post mentions the road, it now only says the road status page has the latest. The snow line part and the snow line question now point to "the coloured road and the tiles at the top of the page", without saying who sets them.
+- The post has its own new page and now shows on the journal page. It is also listed for search engines and AI assistants.
+- The reopening date after February is left as "reopening dates to follow" because it isn't confirmed yet. I checked the winter riverbank photo, and it matches its description.
+- Pages: blog-jispa-in-winter.html, blog.html.

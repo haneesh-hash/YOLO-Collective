@@ -538,5 +538,18 @@
     "image": "assets/images/v2/ladakh.jpg",
     "imageAlt": "A wide high valley with green fields and snow peaks in Ladakh",
     "page": "blog-manali-leh-road-status.html"
+  },
+  {
+    "id": 29,
+    "featured": false,
+    "category": "Travel Tips",
+    "tag": "Jispa",
+    "date": "December 31, 2026",
+    "readTime": "4 min read",
+    "title": "Is Jispa Open in Winter? December and January Guide",
+    "excerpt": "What is open in Jispa this winter, how to read the road and the snow line, and when the domes close after the night of 15 January.",
+    "image": "assets/images/v2/j_snowriver.jpg",
+    "imageAlt": "Snow on the riverbank and domes under a grey sky in Jispa",
+    "page": "blog-jispa-in-winter.html"
   }
 ]
